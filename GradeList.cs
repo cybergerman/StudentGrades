@@ -4,9 +4,9 @@ using System.Linq;
 using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
-using StudentGrades_BACKUP;
+using StudentGrades;
 
-namespace StudentGrades_BACKUP
+namespace StudentGrades
 {
     public class GradeList
     {

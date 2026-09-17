@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using StudentGrades_BACKUP;
+using StudentGrades;
 
-namespace StudentGrades_BACKUP
+namespace StudentGrades
 {
 
     public class Teacher : User
