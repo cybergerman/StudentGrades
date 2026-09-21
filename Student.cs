@@ -12,8 +12,7 @@ namespace StudentGrades
         private int id = 0;
         private string name;
         private string email;
-        //private dynamic int как работает dynamic?
-        //???статические поля хранятся в классе(общак?), не статические в экземплярах?
+        
 
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override string Role => "student";

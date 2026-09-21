@@ -10,23 +10,13 @@ namespace StudentGrades
 {
     public class GradeList
     {
-        //TODO 
-        /*
-         * 1. Полностью перенести логику словаря оценок из Students в класс GradeList.
-         
-         */
-
-        /* Внутри методов класса мы можем работать с его полями
-         * даже не передавая его в качестве аргументов
-         * 
-         
-         
-         */
+       
         private Dictionary<Student, Dictionary<Group, List<int>>> grades = new Dictionary<Student, Dictionary<Group, List<int>>>();
-
-
-
-
+        /*ВАЖНО
+         * Внутри класса GradeList метод AddGrade 
+         * помимо работы с аргументами внутри метода
+         * мы можем использовать поля класса: например словарь grades
+         */
         public void AddGrade(Student student, Group group, int grade)//?может оценка не будет аргументом, а будет выставляться внутри метода??
         {
             //Если студента ещё нет в словаре
@@ -46,8 +36,7 @@ namespace StudentGrades
                 grades[student][group] = new List<int>();
             }
 
-            //добавить цикл while
-            //добавление оценки внутри.
+            
             grades[student][group].Add(grade);
 
 
@@ -56,7 +45,7 @@ namespace StudentGrades
         public List<int> GetGrades(Student student, Group group)
         { 
         
-            if(grades.TryGetValue(student, out var studentGrades)&& studentGrades.TryGetValue(group, out var gradeList))
+            if(grades.TryGetValue(student, out var studentGrades) && studentGrades.TryGetValue(group, out var gradeList))
             {
                 return gradeList;
             }

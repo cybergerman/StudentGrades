@@ -48,15 +48,9 @@ namespace StudentGrades
         public List<Student> EnrolledStudents { get; set; } = new List<Student>();
 
 
-        /*как нам быть если мы хотим записаться к конкретному преподавателю?
-         * нужно ли в классе Course поле teacherName? 
-         * эту информацию будет хранить каждый экземпляр класса?
-         * Студент хочет попасть к конкретному преподавателю по математике
-         * как ему это сделать?
-         * */
+        
         public Teacher Teacher { get; set; }
-        //TODO Добавить словарь оценок
-        //UPD словарь оценок будет логичнее в GradeList. Наверное наследует оттуда?
+        
 
         public Course Course { get; set; }
     }

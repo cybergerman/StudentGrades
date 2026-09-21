@@ -20,8 +20,7 @@ namespace StudentGrades
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override string Role => "teacher";
 
-        //Преподавателю можно добавить предмет, который он ведёт
-        //Или сделать список(на случай если предметов несколько)
+        //Стоит ли добавлять поле Group?
 
         public Teacher(string name, string email, string password) : base(name, email, password) 
         {

@@ -17,8 +17,7 @@ namespace StudentGrades
         public string Password { get; set; }
         //Создал виртуальное свойство, чтобы закрепить на практике
         //Подробнее в заметке "Наследование"
-        //Предлагать выбор роли при создании конструктором?
-        //set{role  = Console.Readline() 1 = student ; 2 = teacher
+        
         public virtual string Role => "User";
 
         //Конструктор для нового пользователя
