@@ -25,6 +25,7 @@ namespace StudentGrades
             var ivanov = school.RegisterStudent("Иван Иванов", "ivan@mail.ru", "qwerty123");
             var petrov = school.RegisterStudent("Петр Петров", "petr@mail.ru", "qwerty123");
 
+            var chirkov = school.RegisterStudent();
             // 2. Регистрация преподавателя
             var teacher = school.RegisterTeacher("Анна Сергеевна", "anna@mail.ru", "qwerty123");
 

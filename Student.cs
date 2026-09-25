@@ -23,6 +23,7 @@ namespace StudentGrades
         {
             // Если у Student есть свои поля, их можно инициализировать здесь
         }
+
         //список групп в которых студент учится
         public List<Group> Groups { get; set; } = new List<Group>();
 
