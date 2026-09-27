@@ -9,9 +9,9 @@ namespace StudentGrades
 {
     public class Course
     {
-       
-        
-        
+
+
+
 
         //название курса
 

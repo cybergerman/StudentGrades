@@ -9,17 +9,13 @@ namespace StudentGrades
 {
     public class Student : User
     {
-        private int id = 0;
-        private string name;
-        private string email;
         
-
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override string Role => "student";
-        private string password;
+        
         //Конструктор с параметрами - передает их в базовый класс
         public Student(string name, string email, string password)
-            :base(name,email,password)
+            : base(name, email, password)
         {
             // Если у Student есть свои поля, их можно инициализировать здесь
         }
@@ -32,7 +28,7 @@ namespace StudentGrades
 
 
 
-        
+
 
 
 

@@ -9,7 +9,7 @@ namespace StudentGrades
 {
     public class User
     {
-        
+
         private static int nextId = 1;//Статический счетчик
         public int Id { get; private set; }
         public string Name { get; set; }
@@ -17,7 +17,7 @@ namespace StudentGrades
         public string Password { get; set; }
         //Создал виртуальное свойство, чтобы закрепить на практике
         //Подробнее в заметке "Наследование"
-        
+
         public virtual string Role => "User";
 
         //Конструктор для нового пользователя

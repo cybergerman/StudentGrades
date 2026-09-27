@@ -10,22 +10,17 @@ namespace StudentGrades
 
     public class Teacher : User
     {
-        private string name;
-        public string Name
-        {
-            get { return name; }
-            set { name = value; }
-        }
+        
 
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override string Role => "teacher";
 
         //Стоит ли добавлять поле Group?
 
-        public Teacher(string name, string email, string password) : base(name, email, password) 
+        public Teacher(string name, string email, string password) : base(name, email, password)
         {
-        //Здесь можно добавить индивидуальные поля для Teacher
-        //
+            //Здесь можно добавить индивидуальные поля для Teacher
+            //
         }
 
 

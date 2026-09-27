@@ -10,7 +10,7 @@ namespace StudentGrades
 {
     public class GradeList
     {
-       
+
         private Dictionary<Student, Dictionary<Group, List<int>>> grades = new Dictionary<Student, Dictionary<Group, List<int>>>();
         /*ВАЖНО
          * Внутри класса GradeList метод AddGrade 
@@ -36,16 +36,16 @@ namespace StudentGrades
                 grades[student][group] = new List<int>();
             }
 
-            
+
             grades[student][group].Add(grade);
 
 
         }
 
         public List<int> GetGrades(Student student, Group group)
-        { 
-        
-            if(grades.TryGetValue(student, out var studentGrades) && studentGrades.TryGetValue(group, out var gradeList))
+        {
+
+            if (grades.TryGetValue(student, out var studentGrades) && studentGrades.TryGetValue(group, out var gradeList))
             {
                 return gradeList;
             }

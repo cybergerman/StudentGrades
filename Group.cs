@@ -48,9 +48,9 @@ namespace StudentGrades
         public List<Student> EnrolledStudents { get; set; } = new List<Student>();
 
 
-        
+
         public Teacher Teacher { get; set; }
-        
+
 
         public Course Course { get; set; }
     }
