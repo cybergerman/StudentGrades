@@ -15,14 +15,15 @@ namespace StudentGrades
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override string Role => "teacher";
 
-        //Стоит ли добавлять поле Group?
+        //Группы которые ведёт преподаватель.
+        public List<Group> TaughtGroups { get; set; } = new List<Group>();
 
         public Teacher(string name, string email, string password) : base(name, email, password)
         {
             //Здесь можно добавить индивидуальные поля для Teacher
             //
         }
-
+        
 
         public Teacher() : base() { }
     }
