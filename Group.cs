@@ -23,7 +23,7 @@ namespace StudentGrades
 
         //Пароль для преподавателя
         /*Стоит ли пароли для преподавателей хранить отдельно?*/
-        public string GroupРassword { get; set; }
+        public string Password { get; set; }
 
         /*"всего мест", из
         неё в свойстве ниже вычитаем количество 
@@ -46,7 +46,7 @@ namespace StudentGrades
 
         //Список зачисленных студентов
         public List<Student> EnrolledStudents { get; set; } = new List<Student>();
-
+        //Нужен метод  School.EnrollStudentToGroup для работы с этим списком 
 
 
         public Teacher Teacher { get; set; }

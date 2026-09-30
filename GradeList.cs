@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography.X509Certificates;
 using System.Text;
 using System.Threading.Tasks;
 using StudentGrades;
@@ -17,7 +16,7 @@ namespace StudentGrades
          * помимо работы с аргументами внутри метода
          * мы можем использовать поля класса: например словарь grades
          */
-        public void AddGrade(Student student, Group group, int grade)//?может оценка не будет аргументом, а будет выставляться внутри метода??
+        public void AddGrade(Student student, Group group, int grade)
         {
             //Если студента ещё нет в словаре
             //Создаем новую запись студента
@@ -42,6 +41,7 @@ namespace StudentGrades
 
         }
 
+        
         public List<int> GetGrades(Student student, Group group)
         {
 
