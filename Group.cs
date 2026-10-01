@@ -12,18 +12,27 @@ namespace StudentGrades
 
         public Group() { }
 
+
+
+        private static int nextId = 1;
+        public int Id { get; set; }
+
+
         public Group(Course course, Teacher teacher, int totalPlaces)
         {
+            Id = nextId++;
             Course = course;
             Teacher = teacher;
             TotalPlaces = totalPlaces;
         }
 
-        public int Id { get; set; }
+        /*
+        Неудобно будет на каждую группу преподавателю помнить свой Password. 
+        Лучше если преподаватель прошёл Authenticate, ввёл один свой пароль 
+        и получает доступ ко всем своим группам. Убрал поле Password
+        принцип Role-Based Access Control (RBAC)
 
-        //Пароль для преподавателя
-        /*Стоит ли пароли для преподавателей хранить отдельно?*/
-        public string Password { get; set; }
+         */
 
         /*"всего мест", из
         неё в свойстве ниже вычитаем количество 

@@ -16,8 +16,15 @@ Password хранится в открытом виде (string). Это ок для учебного проекта
 
 TASKS
 1) написать метод вывода списка оценок на основе GradeList.GetGrades
+
 2) методы функционала студента (просмотр оценок, запись на курс).
-3)
+
+3) GroupPassword убрать в School. Пароль группы — это про доступ, а доступ — это ответственность School, не самой группы.
+
+4) Нужен School.EnrollStudentToGroup(Student, Group)
+
+5) School.GetTeacherGroups(Teacher) — через TaughtGroups или через фильтр по Teacher.
+
 
 А) Баг в RegisterStudent().
 Тот самый switch с break, который не выходит из цикла. Ты его сам пометил. 
