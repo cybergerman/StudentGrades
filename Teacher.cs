@@ -6,7 +6,6 @@ namespace StudentGrades
     public class Teacher : User
     {
         
-
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override string Role => "teacher";
 
@@ -19,7 +18,6 @@ namespace StudentGrades
             //
         }
         
-
         public Teacher() : base() { }
     }
 }
