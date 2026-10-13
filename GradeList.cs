@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StudentGrades;
+﻿using System.Collections.Generic;
 
 namespace StudentGrades
 {
@@ -11,11 +6,7 @@ namespace StudentGrades
     {
 
         private Dictionary<Student, Dictionary<Group, List<int>>> grades = new Dictionary<Student, Dictionary<Group, List<int>>>();
-        /*ВАЖНО
-         * Внутри класса GradeList метод AddGrade 
-         * помимо работы с аргументами внутри метода
-         * мы можем использовать поля класса: например словарь grades
-         */
+
         public void AddGrade(Student student, Group group, int grade)
         {
             //Если студента ещё нет в словаре
@@ -25,23 +16,15 @@ namespace StudentGrades
             {
                 grades[student] = new Dictionary<Group, List<int>>();
             }
-
             //Студент есть, но оценки по предмету ещё не выставлялись
-
-
             if (!grades[student].ContainsKey(group))
             {
                 //Создаем запись предмета, привязанную к студенту
                 grades[student][group] = new List<int>();
             }
-
-
             grades[student][group].Add(grade);
-
-
         }
 
-        
         public List<int> GetGrades(Student student, Group group)
         {
 

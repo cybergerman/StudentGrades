@@ -1,9 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StudentGrades;
 
 namespace StudentGrades
 {
@@ -15,17 +10,14 @@ namespace StudentGrades
 
         static void Main(string[] args)
         {
-
-
-
-
             var school = new School();
+            SeedData(school);
 
             // 1. Регистрация двух студентов
             var ivanov = school.RegisterStudent("Иван Иванов", "ivan@mail.ru", "qwerty123");
             var petrov = school.RegisterStudent("Петр Петров", "petr@mail.ru", "qwerty123");
 
-            var chirkov = school.RegisterStudent();
+
             // 2. Регистрация преподавателя
             var teacher = school.RegisterTeacher("Анна Сергеевна", "anna@mail.ru", "qwerty123");
 
@@ -53,47 +45,34 @@ namespace StudentGrades
             Console.WriteLine("Тест завершён.");
         }
 
+        /// <summary>
+        /// Заполняет школу тестовыми данными: студенты, преподаватели, курсы, группы.
+        /// </summary>
+        /// <param name="school"></param>
+        static void SeedData(School school)
+        {
+            //Студенты
+            var chirkov = school.RegisterStudent("ярослав чирков", "chirkov@mail.ru", "chirkovstud");
 
+            //Преподаватели
+            var geralt = school.RegisterTeacher("Геральт Весемирович", "geralt@mail.ru", "qwerty123");
+            var severus = school.RegisterTeacher("Северус Снегг", "severus@mail.ru", "qwerty123");
+            var klichko = school.RegisterTeacher("Виталий Кличко", "klichko@mail.ru", "qwerty123");
+            var modnikova = school.RegisterTeacher("Татьяна Модникова", "modnikova@mail.ru", "qwerty123");
+            var danilSidorov = school.RegisterTeacher("Данил Сидоров", "danilsidorov@mail.ru", "qwerty123");
 
+            //Курсы
+            
+            Course music = new Course("Музыка", "История музыки и нотная грамота");
+            Course english = new Course("Английский", "Грамматика и разговорная практика");
+            Course logic = new Course("Логика", "Основы формальной логики");
+            Course computer = new Course("Информатика", "Программирование и алгоритмы");
 
+            //Группы
+            var logicGroup = new Group(logic, klichko, 10);
+            school.Groups.Add(logicGroup);
 
-        bool isExit = false;
-        bool isSuccess = false;
-
-        bool isExitToMenu = false;
-
-        int menuSelectionIndex;
-
-        int menuTopIndex;
-
-
-
-        ////Воспользовались конструктором
-        //Student ivanov = new Student("иван иванов", "ivanov@mail.ru", "ivanovstud");
-
-        //Student petrov = school.RegisterStudent("петр петров", "petrov@mail.ru", "petrovstud");
-        //Student sidorov = school.RegisterStudent("сидор сидоров", "sidorov@mail.ru", "sidorovstud");
-        //Student chirkov = school.RegisterStudent("ярослав чирков", "chirkov@mail.ru", "chirkovstud");
-
-
-
-
-        ////Экземпляры курсов
-        //Course mathCourse = new Course("Математика", "Основы алгебры и геометрии");
-        //Course musicCourse = new Course("Музыка", "История музыки и нотная грамота");
-        //Course englishCourse = new Course("Английский", "Грамматика и разговорная практика");
-        //Course logicCourse = new Course("Логика", "Основы формальной логики");
-        //Course computerCourse = new Course("Информатика", "Программирование и алгоритмы");
-
-
-
-
-        //Teacher geralt = new Teacher("геральт весемирович", "geralt@mail.ru", "холера");
-        //Teacher severus = new Teacher("северус снейп", "severus@mail.ru", "лили поттер");
-        //Teacher klichko = new Teacher("виталий кличко", "klichko@mail.ru", "alwaysrighti");
-        //Teacher modnikova = new Teacher("татьяна модникова", "modnikova@mail.ru", "fashiondesigns");
-        //Teacher danilsidorov = new Teacher("данил сидоров", "danilsidorov@mail.ru", "куда деваться");
-
+        }
 
         public static int IsInRangeMenuSelection(int menuTopIndex)
         {
@@ -175,7 +154,6 @@ namespace StudentGrades
             }
             return true;
         }
-
         public static bool IsValidEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -197,7 +175,6 @@ namespace StudentGrades
             }
             return true;
         }
-
         public static bool IsValidPassword(string password)
         {
             if (string.IsNullOrWhiteSpace(password))
@@ -212,6 +189,5 @@ namespace StudentGrades
             char[] invalidChars = { '$', '?', '%', '^', '&', '*' };
             return password.IndexOfAny(invalidChars) < 0;
         }
-
     }
 }

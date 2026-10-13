@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StudentGrades;
+﻿using System.Collections.Generic;
 
 namespace StudentGrades
 {
@@ -11,7 +6,6 @@ namespace StudentGrades
     public class Teacher : User
     {
         
-
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override string Role => "teacher";
 
@@ -24,7 +18,6 @@ namespace StudentGrades
             //
         }
         
-
         public Teacher() : base() { }
     }
 }

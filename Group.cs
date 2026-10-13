@@ -1,22 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StudentGrades;
+﻿using System.Collections.Generic;
 
 namespace StudentGrades
 {
     public class Group
     {
 
-        public Group() { }
-
-
+        public Group() { Id = nextId++; }
 
         private static int nextId = 1;
-        public int Id { get; set; }
-
+        public int Id { get; private set; }
 
         public Group(Course course, Teacher teacher, int totalPlaces)
         {
@@ -25,19 +17,6 @@ namespace StudentGrades
             Teacher = teacher;
             TotalPlaces = totalPlaces;
         }
-
-        /*
-        Неудобно будет на каждую группу преподавателю помнить свой Password. 
-        Лучше если преподаватель прошёл Authenticate, ввёл один свой пароль 
-        и получает доступ ко всем своим группам. Убрал поле Password
-        принцип Role-Based Access Control (RBAC)
-
-         */
-
-        /*"всего мест", из
-        неё в свойстве ниже вычитаем количество 
-        студентов на курсе = кол-во свободных мест.*/
-
 
         public int TotalPlaces { get; set; } = 5;
 

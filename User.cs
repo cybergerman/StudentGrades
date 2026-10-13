@@ -1,11 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StudentGrades;
-
-namespace StudentGrades
+﻿namespace StudentGrades
 {
     public class User
     {
@@ -13,12 +6,12 @@ namespace StudentGrades
         private static int nextId = 1;//Статический счетчик
         public int Id { get; private set; }
         public string Name { get; set; }
-        public string Email { get; set; }
-        public string Password { get; set; }
+        public string Email { get; private set; }
+        public string Password { get; private set; }
         //Создал виртуальное свойство, чтобы закрепить на практике
         //Подробнее в заметке "Наследование"
 
-        public virtual string Role => "User";
+        public virtual string Role => "user";
 
         //Конструктор для нового пользователя
         public User(string name, string email, string password)

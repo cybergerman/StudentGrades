@@ -1,48 +1,29 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StudentGrades;
 
 namespace StudentGrades
 {
     public class School
     {
 
-
         //Список студентов
-        private List<Student> students { get; set; } = new List<Student>();
-
-
-        //email -> User
-        //Пароли зарегистрированных пользователей хранятся здесь
-        private Dictionary<string, User> usersByEmail { get; set; } = new Dictionary<string, User>();
+        private List<Student> students = new List<Student>();                    
+        //email -> User. Пароли зарегистрированных пользователей хранятся здесь
+        private Dictionary<string, User> usersByEmail = new Dictionary<string, User>();
+        private List<Teacher> teachers = new List<Teacher>();
+        private List<Group> groups = new List<Group>();
+        private GradeList gradeList = new GradeList();
 
         //Список всех Course
-
-        public Dictionary<string, Course> Courses { get; set; } = new Dictionary<string, Course>();
-
-
+        public Dictionary<string, Course> Courses { get; } = new Dictionary<string, Course>();
+        public List<Group> Groups => groups;
 
 
-        private List<Teacher> teachers = new List<Teacher>();
-
-
+        
         public List<Teacher> Teachers
         {
             get { return teachers; }
         }
-
-        public List<Group> Groups { get; set; } = new List<Group>();
-
-        private GradeList gradeList = new GradeList();
-
-
-
-
-
-
 
 
         public Student RegisterStudent()
@@ -190,22 +171,8 @@ namespace StudentGrades
         }
 
 
-
-
-        /*
-        как я прочитал этот метод:
-        Публичный метод , тип возвращаемого значения User
-        В качестве аргументов метод принимает в себя строку email и строку password.
-        Как я недавно осознал: мы можем работать с полями класса внутри методов этого класса, 
-        даже не передавая их как аргумент - а напрямую!
-        Поэтому здесь мы берем поле метода School словарь usersByEmail и с помощью метода 
-        TryGetValue завернутого в if пытаемся получить значение email. 
-        В случае успеха возвращаем экземпляр класса User(который соответствует email (и далее проверим на password, но как будто можно в будущем упростить этот метод. пока работает , не трогаем) и проверка true. 
-        Мы проваливаемся в следующую проверку. Где сравниваем пароль из переданного аргумента с полем user.Password(сопоставляем email, получаем пароль пользователя, сравниваем) 
-        В случае успеха - возвращаем экземпляр класса user и завершаем метод. Иначе возвращаем null*/
         /// <summary>
         /// Проверяет email и password пользователя
-        /// <para>Подробнее о null: <see href="obsidian://open?vault=OnePiece&amp;file=20%20-%20TheWay/Null%20-%20%D1%87%D1%82%D0%BE%20%D1%8D%D1%82%D0%BE%20%D0%B8%20%D0%BA%D0%B0%D0%BA%20%D1%81%20%D0%BD%D0%B8%D0%BC%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D0%B0%D1%82%D1%8C">заметка "null"</see></para>
         /// </summary>
         /// <param name="email"></param>
         /// <param name="password"></param>
@@ -239,10 +206,6 @@ namespace StudentGrades
         {
             return gradeList.GetGrades(student, group);
         }
-
-
-
-
     }
 }
 

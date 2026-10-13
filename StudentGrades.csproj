@@ -6,8 +6,8 @@
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
     <ProjectGuid>{52C37797-C099-4A90-BB03-8DC00DE86A2B}</ProjectGuid>
     <OutputType>Exe</OutputType>
-    <RootNamespace>StudentGrades_BACKUP</RootNamespace>
-    <AssemblyName>StudentGrades_BACKUP</AssemblyName>
+    <RootNamespace>StudentGrades</RootNamespace>
+    <AssemblyName>StudentGrades</AssemblyName>
     <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
