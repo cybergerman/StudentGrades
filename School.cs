@@ -33,129 +33,143 @@ namespace StudentGrades
 
 
 
-
-
-        public Student RegisterStudent()
+        private string AskEmail()
         {
-            string name,email,password,input;
-            while (true)
+            string email, input;
+            do
             {
-                Console.WriteLine("Регистрация нового студента");
-                do
+                Console.WriteLine("Введите адрес электронной почты в формате example@mail.ru");
+                email = Console.ReadLine();
+                while (usersByEmail.ContainsKey(email))
                 {
-                    Console.WriteLine("Введите адрес электронной почты");
-                    Console.WriteLine("В формате example@mail.ru");
-                    email = Console.ReadLine();
-                    if (usersByEmail.ContainsKey(email))
+                    Console.WriteLine("Этот адрес уже используется в системе");
+                    Console.WriteLine("1. Ввести другой email");
+                    Console.WriteLine("2. Прервать регистрацию");
+                    input = Console.ReadLine();
+                    switch (input)
                     {
-                        Console.WriteLine("Этот адрес уже используется в системе");
-                        Console.WriteLine("1.Ввести другой адрес");
-                        Console.WriteLine("2. Прервать регистрацию");
-                        input = Console.ReadLine();
-                        switch (input)
-                        {
-                            case "1": break; //проблема здесь, 1. ввод email нужно поместить в цикл. 2. после каждого ввода проверка ContainsKey(email) 
-                            case "2": return null;
-                            default:
-                                {
-                                    Console.WriteLine("Неверный ввод");
-                                    break;
-                                }
-                        } while (!Program.IsValidInput(email)) ;
-                        do
-                        {
-                            Console.WriteLine("Введите своё имя в формате: Иван Иванов");
-                            Console.WriteLine("Имя от 6 до 20 символов. Не используйте спецсимволы");
-                            name = Console.ReadLine();
-                        } while (!Program.IsValidInput(name));
-                        do
-                        {
-                            Console.WriteLine("Установите пароль в формате:");
-                            Console.WriteLine("8-16 символов, не используйте @?$#%^&*");
-                            password = Console.ReadLine();
-                        } while (!Program.IsValidInput(password));
-                        Student newStudent = new Student(name, email, password);
-                        students.Add(newStudent);
-                        usersByEmail[email] = newStudent;
-                        return newStudent;
+                        case "1":
+                            Console.WriteLine("Введите email");
+                            email = Console.ReadLine(); break;
+                        case "2": return null;
+                        default: Console.WriteLine("Неверный ввод"); break; 
                     }
-                } while (true);
+                }
+
             }
+            while (!Program.IsValidEmail(email));
+
+            return email;
         }
 
-
-        public Student RegisterStudent(string name, string email, string password)
+        private string AskName()
         {
-            if (usersByEmail.ContainsKey(email))
+            string name;
+            do
             {
-                Console.WriteLine("Этот адрес уже используется в системе");
-                return null;
-            }
+                Console.WriteLine("Введите своё имя в формате: Иван Иванов.");
+                Console.WriteLine("Имя от 6 до 20 символов. Не используйте спецсимволы.");
+                name = Console.ReadLine();
+            } while (!Program.IsValidName(name));
 
+            return name;
+        }
+        private string AskPassword()
+        {
+            string password;
+            do
+            {
+                Console.WriteLine("Установите пароль в формате 8-20 символов. Не используйте спецсимволы.");
+                password = Console.ReadLine();
+            } while (!Program.IsValidPassword(password));
+            return password;
+        }
+        public Student RegisterStudent()
+        {
+            string email = AskEmail();
+            if (email == null) return null;
+            string name = AskName();
+            string password = AskPassword();
             Student newStudent = new Student(name, email, password);
             students.Add(newStudent);
             usersByEmail[email] = newStudent;
             return newStudent;
-
         }
-
-        public Teacher RegisterTeacher(string name, string email, string password)
-        {
-            if (usersByEmail.ContainsKey(email))
-            {
-                Console.WriteLine("Преподаватель с таким email уже существует");
-                return null;
-            }
-            Teacher newTeacher = new Teacher(name, email, password);
-            teachers.Add(newTeacher);
-            usersByEmail[email] = newTeacher;
-            return newTeacher;
-        }
-
-        public Teacher RegisterTeacher()
-        {
-            Console.WriteLine("Регистрация нового преподавателя");
-
-            string name;
-            string email;
-            string password;
-
-            // Сначала ввод и проверка email, не мучаем пользователя
-            do
-            {
-                Console.Write("Email: ");
-                email = Console.ReadLine();
-            } while (!Program.IsValidEmail(email));
-
-            // Проверка на существование
-            if (usersByEmail.ContainsKey(email))
-            {
-                Console.WriteLine("Пользователь с таким email уже существует");
-                return null;
-            }
+    
 
 
-            do
-            {
-                Console.Write("Имя: ");
-                name = Console.ReadLine();
-            } while (!Program.IsValidName(name));
+        public Student RegisterStudent(string name, string email, string password)
+{
+    if (usersByEmail.ContainsKey(email))
+    {
+        Console.WriteLine("Этот адрес уже используется в системе");
+        return null;
+    }
+
+    Student newStudent = new Student(name, email, password);
+    students.Add(newStudent);
+    usersByEmail[email] = newStudent;
+    return newStudent;
+
+}
+
+public Teacher RegisterTeacher(string name, string email, string password)
+{
+    if (usersByEmail.ContainsKey(email))
+    {
+        Console.WriteLine("Преподаватель с таким email уже существует");
+        return null;
+    }
+    Teacher newTeacher = new Teacher(name, email, password);
+    teachers.Add(newTeacher);
+    usersByEmail[email] = newTeacher;
+    return newTeacher;
+}
+
+public Teacher RegisterTeacher()
+{
+    Console.WriteLine("Регистрация нового преподавателя");
+
+    string name;
+    string email;
+    string password;
+
+    // Сначала ввод и проверка email, не мучаем пользователя
+    do
+    {
+        Console.Write("Email: ");
+        email = Console.ReadLine();
+    } while (!Program.IsValidEmail(email));
+
+    // Проверка на существование
+    if (usersByEmail.ContainsKey(email))
+    {
+        Console.WriteLine("Пользователь с таким email уже существует");
+        return null;
+    }
+
+
+    do
+    {
+        Console.Write("Имя: ");
+        name = Console.ReadLine();
+    } while (!Program.IsValidName(name));
 
 
 
-            do
-            {
-                Console.Write("Пароль: ");
-                { password = Console.ReadLine(); }
-            } while (!Program.IsValidPassword(password));
+    do
+    {
+        Console.Write("Пароль: ");
+        { password = Console.ReadLine(); }
+    } while (!Program.IsValidPassword(password));
 
-            Teacher newTeacher = new Teacher(name, email, password);
-            teachers.Add(newTeacher);
-            usersByEmail.Add(email, newTeacher);
+    Teacher newTeacher = new Teacher(name, email, password);
+    teachers.Add(newTeacher);
+    usersByEmail.Add(email, newTeacher);
 
-            Console.WriteLine("Регистрация успешно завершена!");
-            return newTeacher;
-        }
+    Console.WriteLine("Регистрация успешно завершена!");
+    return newTeacher;
+}
 
 
         /// <summary>
@@ -184,10 +198,10 @@ namespace StudentGrades
             return null;
         }
 
-        public void AddGrade(Student student, Group group, int grade)
-        {
-            gradeList.AddGrade(student, group, grade);
-        }
+public void AddGrade(Student student, Group group, int grade)
+{
+    gradeList.AddGrade(student, group, grade);
+}
 
         public List<int> GetGrades(Student student, Group group)
         {

@@ -24,7 +24,7 @@ namespace StudentGrades
             // 3. Создание курса и группы
             var math = new Course("Математика", "Основы алгебры");
             var mathGroup = new Group(math, teacher, 10);
-            school.Groups.Add(mathGroup.Id,mathGroup);
+            school.Groups.Add(mathGroup.Id, mathGroup);
 
             // 4. Зачисление студентов в группу
             mathGroup.EnrolledStudents.Add(ivanov);
@@ -137,10 +137,12 @@ namespace StudentGrades
         {
             if (string.IsNullOrWhiteSpace(name))
             {
+                Console.WriteLine("Неверный ввод. Введите имя в формате: Иван Иванов");
                 return false;
             }
             if (name.Length < 2 || name.Length > 50)
             {
+                Console.WriteLine("Неверный ввод. Введите имя в формате: Иван Иванов");
                 return false;
             }
             // запрещённые символы: только буквы, пробелы, дефис, апостроф
@@ -148,6 +150,7 @@ namespace StudentGrades
             {
                 if (!char.IsLetter(c) && c != ' ' && c != '-' && c != '\'')
                 {
+                    Console.WriteLine("Неверный ввод. Введите имя в формате: Иван Иванов");
                     return false;
                 }
 
@@ -158,6 +161,7 @@ namespace StudentGrades
         {
             if (string.IsNullOrWhiteSpace(email))
             {
+                Console.WriteLine("Неверный ввод. Введите email в формате example@mail.ru");
                 return false;
             }
 
@@ -165,14 +169,17 @@ namespace StudentGrades
             int atIndex = email.IndexOf('@');
             if (atIndex < 1)
             {
+                Console.WriteLine("Неверный ввод. Введите email в формате example@mail.ru");
                 return false;
             }
 
             int dotIndex = email.LastIndexOf('.');
             if (dotIndex < atIndex + 2 || dotIndex == email.Length - 1)
             {
+                Console.WriteLine("Неверный ввод. Введите email в формате example@mail.ru");
                 return false;
             }
+            Console.WriteLine("Проверка email успешна.");
             return true;
         }
         public static bool IsValidPassword(string password)
