@@ -25,36 +25,33 @@ namespace StudentGrades
             get { return teachers; }
         }
 
+        //Общий список оценок
+        private GradeList gradeList = new GradeList();
+
+
+
+
+
+
+
 
         public Student RegisterStudent()
         {
-
-            string name;
-            string email;
-            string password;
-            string input;
-
-
+            string name,email,password,input;
             while (true)
             {
                 Console.WriteLine("Регистрация нового студента");
-
-
                 do
                 {
                     Console.WriteLine("Введите адрес электронной почты");
                     Console.WriteLine("В формате example@mail.ru");
                     email = Console.ReadLine();
-
                     if (usersByEmail.ContainsKey(email))
                     {
                         Console.WriteLine("Этот адрес уже используется в системе");
                         Console.WriteLine("1.Ввести другой адрес");
                         Console.WriteLine("2. Прервать регистрацию");
-
-
                         input = Console.ReadLine();
-
                         switch (input)
                         {
                             case "1": break; //проблема здесь, 1. ввод email нужно поместить в цикл. 2. после каждого ввода проверка ContainsKey(email) 
@@ -65,33 +62,23 @@ namespace StudentGrades
                                     break;
                                 }
                         } while (!Program.IsValidInput(email)) ;
-
                         do
                         {
                             Console.WriteLine("Введите своё имя в формате: Иван Иванов");
                             Console.WriteLine("Имя от 6 до 20 символов. Не используйте спецсимволы");
                             name = Console.ReadLine();
-
                         } while (!Program.IsValidInput(name));
-
                         do
                         {
                             Console.WriteLine("Установите пароль в формате:");
                             Console.WriteLine("8-16 символов, не используйте @?$#%^&*");
                             password = Console.ReadLine();
-
-
                         } while (!Program.IsValidInput(password));
-
                         Student newStudent = new Student(name, email, password);
                         students.Add(newStudent);
                         usersByEmail[email] = newStudent;
                         return newStudent;
-
                     }
-
-
-
                 } while (true);
             }
         }

@@ -24,7 +24,7 @@ namespace StudentGrades
             // 3. Создание курса и группы
             var math = new Course("Математика", "Основы алгебры");
             var mathGroup = new Group(math, teacher, 10);
-            school.Groups.Add(mathGroup);
+            school.Groups.Add(mathGroup.Id,mathGroup);
 
             // 4. Зачисление студентов в группу
             mathGroup.EnrolledStudents.Add(ivanov);
