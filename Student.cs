@@ -3,33 +3,19 @@
 namespace StudentGrades
 {
     public class Student : User
-    {
-        
+    {        
         //Создал виртуальное свойство, чтобы закрепить на практике
-        public override string Role => "student";
-        
+        public override string Role => "student";        
         //Конструктор с параметрами - передает их в базовый класс
         public Student(string name, string email, string password)
             : base(name, email, password)
         {
             // Если у Student есть свои поля, их можно инициализировать здесь
         }
-
         //список групп(предметов) в которых студент учится
         public List<Group> Groups { get; set; } = new List<Group>();
 
         // Пустой конструктор (для совместимости, если нужен)
         public Student() : base() { }
-
-
-
-
-
-
-
-
-
-
-
     }
 }
