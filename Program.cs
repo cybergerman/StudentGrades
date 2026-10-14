@@ -70,7 +70,7 @@ namespace StudentGrades
 
             //Группы
             var logicGroup = new Group(logic, klichko, 10);
-            school.Groups.Add(logicGroup);
+            school.Groups.Add(logicGroup.Id,logicGroup);
 
         }
 

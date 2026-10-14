@@ -11,12 +11,12 @@ namespace StudentGrades
         //email -> User. Пароли зарегистрированных пользователей хранятся здесь
         private Dictionary<string, User> usersByEmail = new Dictionary<string, User>();
         private List<Teacher> teachers = new List<Teacher>();
-        private List<Group> groups = new List<Group>();
+        private Dictionary<int,Group> groups = new Dictionary<int, Group>();
         private GradeList gradeList = new GradeList();
 
         //Список всех Course
         public Dictionary<string, Course> Courses { get; } = new Dictionary<string, Course>();
-        public List<Group> Groups => groups;
+        public Dictionary<int, Group> Groups => groups;
 
 
         
@@ -25,8 +25,7 @@ namespace StudentGrades
             get { return teachers; }
         }
 
-        //Общий список оценок
-        private GradeList gradeList = new GradeList();
+        
 
 
 
