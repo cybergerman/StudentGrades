@@ -62,7 +62,7 @@ namespace StudentGrades
             var danilSidorov = school.RegisterTeacher("Данил Сидоров", "danilsidorov@mail.ru", "qwerty123");
 
             //Курсы
-            
+
             Course music = new Course("Музыка", "История музыки и нотная грамота");
             Course english = new Course("Английский", "Грамматика и разговорная практика");
             Course logic = new Course("Логика", "Основы формальной логики");
@@ -70,131 +70,7 @@ namespace StudentGrades
 
             //Группы
             var logicGroup = new Group(logic, klichko, 10);
-            school.Groups.Add(logicGroup.Id,logicGroup);
-
-        }
-
-        public static int IsInRangeMenuSelection(int menuTopIndex)
-        {
-            int menuSelectionIndex;
-            while (true)
-            {
-                Console.WriteLine($"Выберите пункт меню от 1 до {menuTopIndex} включительно ");
-                string input = Console.ReadLine();
-                if (int.TryParse(input, out menuSelectionIndex))
-                {
-                    if (menuSelectionIndex >= 1 && menuSelectionIndex <= menuTopIndex)
-                    {
-                        return menuSelectionIndex;
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Неверный ввод");
-                }
-            }
-        }
-        /// <summary>
-        /// Проверка ввода
-        /// </summary>
-        /// <returns></returns>
-        public static string IsSuccessInput()
-        {
-            bool isSuccess = false;
-            string input = "";
-            while (!isSuccess)
-            {
-                input = Console.ReadLine();
-                if (input != null)
-                {
-                    isSuccess = true;
-
-                }
-                else
-                {
-                    Console.WriteLine("Недопустимое значение");
-                }
-
-            }
-            return input;
-        }
-
-        /// <summary>
-        /// Проверка ввода
-        /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public static bool IsValidInput(string input)
-        {
-            char[] invalidChars = { '$', '?', '%', '^', '&', '*' };
-            return input.Length >= 8 &&
-                   input.Length <= 16 &&
-                   input.IndexOfAny(invalidChars) < 0;
-
-        }
-
-        public static bool IsValidName(string name)
-        {
-            if (string.IsNullOrWhiteSpace(name))
-            {
-                Console.WriteLine("Неверный ввод. Введите имя в формате: Иван Иванов");
-                return false;
-            }
-            if (name.Length < 2 || name.Length > 50)
-            {
-                Console.WriteLine("Неверный ввод. Введите имя в формате: Иван Иванов");
-                return false;
-            }
-            // запрещённые символы: только буквы, пробелы, дефис, апостроф
-            foreach (char c in name)
-            {
-                if (!char.IsLetter(c) && c != ' ' && c != '-' && c != '\'')
-                {
-                    Console.WriteLine("Неверный ввод. Введите имя в формате: Иван Иванов");
-                    return false;
-                }
-
-            }
-            return true;
-        }
-        public static bool IsValidEmail(string email)
-        {
-            if (string.IsNullOrWhiteSpace(email))
-            {
-                Console.WriteLine("Неверный ввод. Введите email в формате example@mail.ru");
-                return false;
-            }
-
-            // простая проверка: содержит @ и точку после @
-            int atIndex = email.IndexOf('@');
-            if (atIndex < 1)
-            {
-                Console.WriteLine("Неверный ввод. Введите email в формате example@mail.ru");
-                return false;
-            }
-
-            int dotIndex = email.LastIndexOf('.');
-            if (dotIndex < atIndex + 2 || dotIndex == email.Length - 1)
-            {
-                Console.WriteLine("Неверный ввод. Введите email в формате example@mail.ru");
-                return false;
-            }
-            Console.WriteLine("Проверка email успешна.");
-            return true;
-        }
-        public static bool IsValidPassword(string password)
-        {
-            if (string.IsNullOrWhiteSpace(password))
-            {
-                return false;
-            }
-            if (password.Length < 8 || password.Length > 20)
-            {
-                return false;
-            }
-            // запрещённые символы (пример)
-            char[] invalidChars = { '$', '?', '%', '^', '&', '*' };
-            return password.IndexOfAny(invalidChars) < 0;
+            school.Groups.Add(logicGroup.Id, logicGroup);
         }
     }
 }

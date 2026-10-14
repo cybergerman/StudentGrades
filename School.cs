@@ -5,13 +5,14 @@ namespace StudentGrades
 {
     public class School
     {
+        //Task 1: Написать метод AddGroup(group)
 
         //Список студентов
-        private List<Student> students = new List<Student>();                    
+        private List<Student> students = new List<Student>();
         //email -> User. Пароли зарегистрированных пользователей хранятся здесь
-        private Dictionary<string, User> usersByEmail = new Dictionary<string, User>();
+        private Dictionary<string, User> usersByEmail = new Dictionary<string, User>(StringComparer.OrdinalIgnoreCase);
         private List<Teacher> teachers = new List<Teacher>();
-        private Dictionary<int,Group> groups = new Dictionary<int, Group>();
+        private Dictionary<int, Group> groups = new Dictionary<int, Group>();
         private GradeList gradeList = new GradeList();
 
         //Список всех Course
@@ -19,18 +20,11 @@ namespace StudentGrades
         public Dictionary<int, Group> Groups => groups;
 
 
-        
+
         public List<Teacher> Teachers
         {
             get { return teachers; }
         }
-
-        
-
-
-
-
-
 
         private string AskEmail()
         {
@@ -38,7 +32,7 @@ namespace StudentGrades
             do
             {
                 Console.WriteLine("Введите адрес электронной почты в формате example@mail.ru");
-                email = Console.ReadLine();
+                email = Console.ReadLine().Trim();
                 while (usersByEmail.ContainsKey(email))
                 {
                     Console.WriteLine("Этот адрес уже используется в системе");
@@ -49,14 +43,14 @@ namespace StudentGrades
                     {
                         case "1":
                             Console.WriteLine("Введите email");
-                            email = Console.ReadLine(); break;
+                            email = Console.ReadLine().Trim(); break;
                         case "2": return null;
-                        default: Console.WriteLine("Неверный ввод"); break; 
+                        default: Console.WriteLine("Неверный ввод"); break;
                     }
                 }
 
             }
-            while (!Program.IsValidEmail(email));
+            while (!InputValidator.IsValidEmail(email));
 
             return email;
         }
@@ -67,9 +61,9 @@ namespace StudentGrades
             do
             {
                 Console.WriteLine("Введите своё имя в формате: Иван Иванов.");
-                Console.WriteLine("Имя от 6 до 20 символов. Не используйте спецсимволы.");
+                Console.WriteLine("Имя от 6 до 25 символов. Не используйте спецсимволы.");
                 name = Console.ReadLine();
-            } while (!Program.IsValidName(name));
+            } while (!InputValidator.IsValidName(name));
 
             return name;
         }
@@ -80,7 +74,7 @@ namespace StudentGrades
             {
                 Console.WriteLine("Установите пароль в формате 8-20 символов. Не используйте спецсимволы.");
                 password = Console.ReadLine();
-            } while (!Program.IsValidPassword(password));
+            } while (!InputValidator.IsValidPassword(password));
             return password;
         }
 
@@ -94,8 +88,8 @@ namespace StudentGrades
             if (email == null) return null;
             string name = AskName();
             string password = AskPassword();
-            
-            return RegisterStudent(email,name,password);
+
+            return RegisterStudent(name, email, password);
         }
 
 
@@ -106,23 +100,23 @@ namespace StudentGrades
         /// <param name="name"></param>
         /// <param name="password"></param>
         /// <returns></returns>
-        public Student RegisterStudent(string email, string name, string password)
+        public Student RegisterStudent(string name, string email, string password)
         {
+            email = email.Trim();
             if (usersByEmail.ContainsKey(email))
             {
-                Console.WriteLine("Этот адрес уже используется в системе");
                 return null;
             }
 
-            if (!Program.IsValidEmail(email))
+            if (!InputValidator.IsValidEmail(email))
             {
                 return null;
             }
-            if (!Program.IsValidName(name))
+            if (!InputValidator.IsValidName(name))
             {
                 return null;
             }
-            if (!Program.IsValidPassword(password))
+            if (!InputValidator.IsValidPassword(password))
             {
                 return null;
             }
@@ -136,9 +130,9 @@ namespace StudentGrades
 
         public Teacher RegisterTeacher(string name, string email, string password)
         {
+            email = email.Trim();
             if (usersByEmail.ContainsKey(email))
             {
-                Console.WriteLine("Преподаватель с таким email уже существует");
                 return null;
             }
             Teacher newTeacher = new Teacher(name, email, password);
@@ -159,8 +153,8 @@ namespace StudentGrades
             do
             {
                 Console.Write("Email: ");
-                email = Console.ReadLine();
-            } while (!Program.IsValidEmail(email));
+                email = Console.ReadLine().Trim();
+            } while (!InputValidator.IsValidEmail(email));
 
             // Проверка на существование
             if (usersByEmail.ContainsKey(email))
@@ -168,21 +162,16 @@ namespace StudentGrades
                 Console.WriteLine("Пользователь с таким email уже существует");
                 return null;
             }
-
-
             do
             {
                 Console.Write("Имя: ");
                 name = Console.ReadLine();
-            } while (!Program.IsValidName(name));
-
-
-
+            } while (!InputValidator.IsValidName(name));
             do
             {
                 Console.Write("Пароль: ");
                 { password = Console.ReadLine(); }
-            } while (!Program.IsValidPassword(password));
+            } while (!InputValidator.IsValidPassword(password));
 
             Teacher newTeacher = new Teacher(name, email, password);
             teachers.Add(newTeacher);
@@ -207,30 +196,17 @@ namespace StudentGrades
                 {
                     return user;
                 }
-                else
-                {
-                    Console.WriteLine("Неверный пароль");
-                }
-            }
-            else
-            {
-                Console.WriteLine("Пользователь не найден");
             }
             return null;
         }
-
         public void AddGrade(Student student, Group group, int grade)
         {
             gradeList.AddGrade(student, group, grade);
         }
-
         public List<int> GetGrades(Student student, Group group)
         {
             return gradeList.GetGrades(student, group);
         }
-
-
-
     }
 }
 
