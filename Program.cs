@@ -27,15 +27,18 @@ namespace StudentGrades
             school.Groups.Add(mathGroup.Id, mathGroup);
 
             // 4. Зачисление студентов в группу
-            school.EnrollStudentToGroup(petrov,mathGroup);
-            school.EnrollStudentToGroup(ivanov,mathGroup);            
+            school.EnrollStudentToGroup(petrov, mathGroup);
+            school.EnrollStudentToGroup(ivanov, mathGroup);
 
             // 5. Добавление оценок через School (после добавления GradeList)
-            // Пока просто заглушка
-            // school.AddGrade(ivanov, mathGroup, 5);
-            // school.AddGrade(petrov, mathGroup, 4);
+            school.AddGrade(ivanov, mathGroup, 5);
+            school.AddGrade(petrov, mathGroup, 4);
 
-            // 6. Проверка входа
+            // 6. Вывод оценок
+            PrintGrades(school, ivanov, mathGroup);
+            PrintGrades(school, petrov, mathGroup);
+
+            // 7. Проверка входа
             var loggedUser = school.Authenticate("ivan@mail.ru", "qwerty123");
             if (loggedUser is Student)
                 Console.WriteLine("Иван вошёл как студент.");
@@ -71,6 +74,16 @@ namespace StudentGrades
             //Группы
             var logicGroup = new Group(logic, klichko, 10);
             school.Groups.Add(logicGroup.Id, logicGroup);
+        }
+        static void PrintGrades(School school, Student student, Group group)
+        {
+            var grades = school.GetGrades(student, group);
+            if (grades.Count == 0)
+            {
+                Console.WriteLine($"{student.Name}: оценок нет");
+                return;
+            }
+            Console.WriteLine($"{student.Name} ({group.Course.Name}): {string.Join(", ", grades)}");
         }
     }
 }

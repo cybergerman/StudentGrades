@@ -219,12 +219,23 @@ namespace StudentGrades
             }
             return null;
         }
-        public void AddGrade(Student student, Group group, int grade)
+        public bool AddGrade(Student student, Group group, int grade)
         {
+            if (!group.EnrolledStudents.Contains(student))
+            {
+                return false;
+            }
+            if (student == null || group == null || grade < 2 || grade > 5)
+            {
+                return false;
+            }
             gradeList.AddGrade(student, group, grade);
+            return true;
         }
         public List<int> GetGrades(Student student, Group group)
         {
+            if (student == null || group == null) return new List<int>();
+            if (!group.EnrolledStudents.Contains(student)) return new List<int>();
             return gradeList.GetGrades(student, group);
         }
     }
