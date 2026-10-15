@@ -27,8 +27,8 @@ namespace StudentGrades
             school.Groups.Add(mathGroup.Id, mathGroup);
 
             // 4. Зачисление студентов в группу
-            mathGroup.EnrolledStudents.Add(ivanov);
-            mathGroup.EnrolledStudents.Add(petrov);
+            school.EnrollStudentToGroup(petrov,mathGroup);
+            school.EnrollStudentToGroup(ivanov,mathGroup);            
 
             // 5. Добавление оценок через School (после добавления GradeList)
             // Пока просто заглушка

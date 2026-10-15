@@ -54,7 +54,7 @@ namespace StudentGrades
 
             return email;
         }
-
+                
         private string AskName()
         {
             string name;
@@ -93,6 +93,7 @@ namespace StudentGrades
         }
 
 
+
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
@@ -126,6 +127,25 @@ namespace StudentGrades
             usersByEmail[email] = newStudent;
             return newStudent;
 
+        }
+        public bool EnrollStudentToGroup(Student student, Group group)
+        {
+            if (student == null || group == null)
+            {
+                return false;
+            }
+
+            if (group.VacantPlaces < 1)
+            {
+                return false;
+            }
+            if (student.Groups.Contains(group))
+            {
+                return false;
+            }
+            student.Groups.Add(group);
+            group.EnrolledStudents.Add(student);
+            return true;
         }
 
         public Teacher RegisterTeacher(string name, string email, string password)
