@@ -54,7 +54,7 @@ namespace StudentGrades
 
             return email;
         }
-                
+
         private string AskName()
         {
             string name;
@@ -77,6 +77,45 @@ namespace StudentGrades
             } while (!InputValidator.IsValidPassword(password));
             return password;
         }
+        /// <summary>
+        /// Сбор данных в одном методе 
+        /// </summary>
+        /// <returns></returns>
+        private (string name, string email, string password) AskUserData()
+        {
+            string email = AskEmail();
+            if (email == null) return (null, null, null); //Прервали ввод
+            string name = AskName();
+            string password = AskPassword();
+            return (name, email, password);
+        }
+                
+        
+        private User RegisterUser(string name, string email, string password, UserRole role)
+        {
+            email = email.Trim();
+            //1. Валидация 
+            if (!ValidateUserData(name, email, password)) return null;
+
+            //2. Создание в зависимости от роли
+            User newUser;
+            if (role == UserRole.Student)
+            {
+                newUser = new Student(name, email, password);
+                students.Add((Student)newUser);
+            }
+            else
+            {
+                newUser = new Teacher(name, email, password);
+                teachers.Add((Teacher)newUser);
+            }
+
+            //3. Сохранение в общий словарь
+            usersByEmail[email] = newUser;
+
+            return newUser;
+
+        }
 
         /// <summary>
         /// Регистрация студента, ввод и валидация.
@@ -84,16 +123,11 @@ namespace StudentGrades
         /// <returns></returns>
         public Student RegisterStudent()
         {
-            string email = AskEmail();
-            if (email == null) return null;
-            string name = AskName();
-            string password = AskPassword();
+            var (name, email, password) = AskUserData();
+            if (name == null) return null;
 
             return RegisterStudent(name, email, password);
         }
-
-
-
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
@@ -103,30 +137,7 @@ namespace StudentGrades
         /// <returns></returns>
         public Student RegisterStudent(string name, string email, string password)
         {
-            email = email.Trim();
-            if (usersByEmail.ContainsKey(email))
-            {
-                return null;
-            }
-
-            if (!InputValidator.IsValidEmail(email))
-            {
-                return null;
-            }
-            if (!InputValidator.IsValidName(name))
-            {
-                return null;
-            }
-            if (!InputValidator.IsValidPassword(password))
-            {
-                return null;
-            }
-
-            Student newStudent = new Student(name, email, password);
-            students.Add(newStudent);
-            usersByEmail[email] = newStudent;
-            return newStudent;
-
+            return RegisterUser(name, email, password, UserRole.Student) as Student;
         }
         public bool EnrollStudentToGroup(Student student, Group group)
         {
@@ -150,55 +161,33 @@ namespace StudentGrades
 
         public Teacher RegisterTeacher(string name, string email, string password)
         {
-            email = email.Trim();
-            if (usersByEmail.ContainsKey(email))
-            {
-                return null;
-            }
-            Teacher newTeacher = new Teacher(name, email, password);
-            teachers.Add(newTeacher);
-            usersByEmail[email] = newTeacher;
-            return newTeacher;
+            return RegisterUser(name, email,password, UserRole.Teacher) as Teacher;
         }
 
         public Teacher RegisterTeacher()
         {
-            Console.WriteLine("Регистрация нового преподавателя");
+            var (name, email, password) = AskUserData();
+            if (name == null) return null;
 
-            string name;
-            string email;
-            string password;
+            return RegisterTeacher(name, email, password);
+        }
 
-            // Сначала ввод и проверка email, не мучаем пользователя
-            do
-            {
-                Console.Write("Email: ");
-                email = Console.ReadLine().Trim();
-            } while (!InputValidator.IsValidEmail(email));
 
-            // Проверка на существование
-            if (usersByEmail.ContainsKey(email))
-            {
-                Console.WriteLine("Пользователь с таким email уже существует");
-                return null;
-            }
-            do
-            {
-                Console.Write("Имя: ");
-                name = Console.ReadLine();
-            } while (!InputValidator.IsValidName(name));
-            do
-            {
-                Console.Write("Пароль: ");
-                { password = Console.ReadLine(); }
-            } while (!InputValidator.IsValidPassword(password));
+        /// <summary>
+        /// Общая валидация ввода
+        /// </summary>
+        /// <param name="name"></param>
+        /// <param name="email"></param>
+        /// <param name="password"></param>
+        /// <returns></returns>
+        private bool ValidateUserData(string name, string email, string password)
+        {            
+            if (usersByEmail.ContainsKey(email)) return false;
+            if (!InputValidator.IsValidEmail(email)) return false;
+            if (!InputValidator.IsValidName(name)) return false;
+            if (!InputValidator.IsValidPassword(password)) return false;
 
-            Teacher newTeacher = new Teacher(name, email, password);
-            teachers.Add(newTeacher);
-            usersByEmail.Add(email, newTeacher);
-
-            Console.WriteLine("Регистрация успешно завершена!");
-            return newTeacher;
+            return true;
         }
 
 
@@ -221,14 +210,14 @@ namespace StudentGrades
         }
         public bool AddGrade(Student student, Group group, int grade)
         {
-            if (!group.EnrolledStudents.Contains(student))
-            {
-                return false;
-            }
             if (student == null || group == null || grade < 2 || grade > 5)
             {
                 return false;
             }
+            if (!group.EnrolledStudents.Contains(student))
+            {
+                return false;
+            }            
             gradeList.AddGrade(student, group, grade);
             return true;
         }
