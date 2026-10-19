@@ -27,11 +27,13 @@ namespace StudentGrades
 
         public List<int> GetGrades(Student student, Group group)
         {
-
+            //
             if (grades.TryGetValue(student, out var studentGrades) && studentGrades.TryGetValue(group, out var gradeList))
             {
-                return gradeList;
+                //Возвращаем копию списка оценок
+                return new List<int>(gradeList);
             }
+            //Создаем новый список, если его не было
             return new List<int>();
         }
     }

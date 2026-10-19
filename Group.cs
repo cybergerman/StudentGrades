@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace StudentGrades
 {
@@ -12,6 +13,8 @@ namespace StudentGrades
 
         public Group(Course course, Teacher teacher, int totalPlaces)
         {
+            if (totalPlaces <= 0)
+                throw new ArgumentException("Количество мест должно быть больше 0", nameof(totalPlaces));
             Id = nextId++;
             Course = course;
             Teacher = teacher;
