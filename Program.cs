@@ -12,7 +12,7 @@ namespace StudentGrades
         {
             var school = new School();
             SeedData(school);
-
+            
             // 1. Регистрация двух студентов
             var ivanov = school.RegisterStudent("Иван Иванов", "ivan@mail.ru", "qwerty123");
             var petrov = school.RegisterStudent("Петр Петров", "petr@mail.ru", "qwerty123");

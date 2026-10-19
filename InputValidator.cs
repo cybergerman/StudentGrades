@@ -1,26 +1,30 @@
 ﻿using System;
-
 namespace StudentGrades
 {
     static class InputValidator
     {
-        public static int IsInRangeMenuSelection(int menuTopIndex)
+        private const int MenuTopIndex = 8;
+        public static int IsInRangeMenuSelection()
         {
             int menuSelectionIndex;
             while (true)
             {
-                Console.WriteLine($"Выберите пункт меню от 1 до {menuTopIndex} включительно ");
+                Console.WriteLine($"Выберите пункт меню от 1 до {MenuTopIndex} включительно ");
                 string input = Console.ReadLine();
                 if (int.TryParse(input, out menuSelectionIndex))
                 {
-                    if (menuSelectionIndex >= 1 && menuSelectionIndex <= menuTopIndex)
+                    if (menuSelectionIndex >= 1 && menuSelectionIndex <= MenuTopIndex)
                     {
                         return menuSelectionIndex;
+                    }
+                    else 
+                    {
+                        Console.WriteLine("Неверный ввод. Число вне диапазона.");
                     }
                 }
                 else
                 {
-                    Console.WriteLine("Неверный ввод");
+                    Console.WriteLine("Неверный ввод. Введите число.");
                 }
             }
         }
@@ -35,7 +39,7 @@ namespace StudentGrades
             while (!isSuccess)
             {
                 input = Console.ReadLine();
-                if (input != null)
+                if (string.IsNullOrWhiteSpace(input))
                 {
                     isSuccess = true;
                 }
@@ -46,8 +50,6 @@ namespace StudentGrades
             }
             return input;
         }
-
-
 
         public static bool IsValidName(string name)
         {
@@ -108,6 +110,6 @@ namespace StudentGrades
                 return false;
             }
             return true;
-        }                
+        }
     }
 }
