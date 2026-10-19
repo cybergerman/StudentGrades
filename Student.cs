@@ -5,7 +5,7 @@ namespace StudentGrades
     public class Student : User
     {        
         //Создал виртуальное свойство, чтобы закрепить на практике
-        public override string Role => "student";        
+        public override UserRole Role => UserRole.Student;        
         //Конструктор с параметрами - передает их в базовый класс
         public Student(string name, string email, string password)
             : base(name, email, password)

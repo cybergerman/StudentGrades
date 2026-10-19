@@ -11,7 +11,7 @@
         //Создал виртуальное свойство, чтобы закрепить на практике
         //Подробнее в заметке "Наследование"
 
-        public virtual string Role => "user";
+        public virtual UserRole Role => UserRole.User;
 
         //Конструктор для нового пользователя
         public User(string name, string email, string password)

@@ -19,8 +19,6 @@ namespace StudentGrades
         public Dictionary<string, Course> Courses { get; } = new Dictionary<string, Course>();
         public Dictionary<int, Group> Groups => groups;
 
-
-
         public List<Teacher> Teachers
         {
             get { return teachers; }
@@ -89,25 +87,29 @@ namespace StudentGrades
             string password = AskPassword();
             return (name, email, password);
         }
-                
-        
+
+
         private User RegisterUser(string name, string email, string password, UserRole role)
         {
             email = email.Trim();
+            User newUser = null;
             //1. Валидация 
             if (!ValidateUserData(name, email, password)) return null;
 
-            //2. Создание в зависимости от роли
-            User newUser;
+            //2. Создаём объект в зависимости от роли
             if (role == UserRole.Student)
             {
                 newUser = new Student(name, email, password);
                 students.Add((Student)newUser);
             }
-            else
+            else if (role == UserRole.Teacher)
             {
                 newUser = new Teacher(name, email, password);
                 teachers.Add((Teacher)newUser);
+            }
+            else
+            {
+                return null;
             }
 
             //3. Сохранение в общий словарь
@@ -161,7 +163,7 @@ namespace StudentGrades
 
         public Teacher RegisterTeacher(string name, string email, string password)
         {
-            return RegisterUser(name, email,password, UserRole.Teacher) as Teacher;
+            return RegisterUser(name, email, password, UserRole.Teacher) as Teacher;
         }
 
         public Teacher RegisterTeacher()
@@ -181,7 +183,7 @@ namespace StudentGrades
         /// <param name="password"></param>
         /// <returns></returns>
         private bool ValidateUserData(string name, string email, string password)
-        {            
+        {
             if (usersByEmail.ContainsKey(email)) return false;
             if (!InputValidator.IsValidEmail(email)) return false;
             if (!InputValidator.IsValidName(name)) return false;
@@ -217,7 +219,7 @@ namespace StudentGrades
             if (!group.EnrolledStudents.Contains(student))
             {
                 return false;
-            }            
+            }
             gradeList.AddGrade(student, group, grade);
             return true;
         }

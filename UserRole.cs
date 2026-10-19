@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace StudentGrades
+﻿namespace StudentGrades
 {
     public enum UserRole
     {
         Student,
-        Teacher
+        Teacher,
+        User
     }
 }

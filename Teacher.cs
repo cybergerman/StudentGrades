@@ -7,7 +7,7 @@ namespace StudentGrades
     {
         
         //Создал виртуальное свойство, чтобы закрепить на практике
-        public override string Role => "teacher";
+        public override UserRole Role => UserRole.Teacher;
 
         //Группы которые ведёт преподаватель.
         public List<Group> TaughtGroups { get; set; } = new List<Group>();
