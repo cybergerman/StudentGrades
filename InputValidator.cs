@@ -31,15 +31,15 @@ namespace StudentGrades
         /// <summary>
         /// Проверка ввода
         /// </summary>
-        /// <returns></returns>
-        public static string IsSuccessInput()
+        /// <returns>Введённая пользователем строка</returns>
+        public static string GetNonEmptyString()
         {
             bool isSuccess = false;
             string input = "";
             while (!isSuccess)
             {
                 input = Console.ReadLine();
-                if (string.IsNullOrWhiteSpace(input))
+                if (!string.IsNullOrWhiteSpace(input))
                 {
                     isSuccess = true;
                 }
