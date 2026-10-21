@@ -27,7 +27,6 @@ namespace StudentGrades
 
         public List<int> GetGrades(Student student, Group group)
         {
-            //
             if (grades.TryGetValue(student, out var studentGrades) && studentGrades.TryGetValue(group, out var gradeList))
             {
                 //Возвращаем копию списка оценок

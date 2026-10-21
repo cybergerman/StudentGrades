@@ -5,7 +5,7 @@ namespace StudentGrades
 
     public class Teacher : User
     {
-        
+
         //Создал виртуальное свойство, чтобы закрепить на практике
         public override UserRole Role => UserRole.Teacher;
 
@@ -15,9 +15,6 @@ namespace StudentGrades
         public Teacher(string name, string email, string password) : base(name, email, password)
         {
             //Здесь можно добавить индивидуальные поля для Teacher
-            //
         }
-        
-        public Teacher() : base() { }
     }
 }

@@ -4,9 +4,7 @@ using System.Collections.Generic;
 namespace StudentGrades
 {
     public class School
-    {
-        //Task 1: Написать метод AddGroup(group)
-
+    {        
         //Список студентов
         private List<Student> students = new List<Student>();
         //email -> User. Пароли зарегистрированных пользователей хранятся здесь
@@ -78,7 +76,7 @@ namespace StudentGrades
         /// <summary>
         /// Сбор данных в одном методе 
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Кортеж пользовательских данных</returns>
         private (string name, string email, string password) AskUserData()
         {
             string email = AskEmail();
@@ -91,7 +89,8 @@ namespace StudentGrades
 
         private User RegisterUser(string name, string email, string password, UserRole role)
         {
-            email = email.Trim();
+            //Если email != null обрезать, иначе вернуть null
+            email = email?.Trim();
             User newUser = null;
             //1. Валидация 
             if (!ValidateUserData(name, email, password)) return null;
@@ -99,13 +98,16 @@ namespace StudentGrades
             //2. Создаём объект в зависимости от роли
             if (role == UserRole.Student)
             {
-                newUser = new Student(name, email, password);
-                students.Add((Student)newUser);
+                var student = new Student(name, email, password);
+                students.Add(student);
+                newUser = student;
+                
             }
             else if (role == UserRole.Teacher)
             {
-                newUser = new Teacher(name, email, password);
-                teachers.Add((Teacher)newUser);
+                var teacher = new Teacher(name, email,password);
+                teachers.Add(teacher);
+                newUser = teacher;
             }
             else
             {
@@ -120,9 +122,9 @@ namespace StudentGrades
         }
 
         /// <summary>
-        /// Регистрация студента, ввод и валидация.
+        /// Вызов ввода и валидации для регистрации студента.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Вызывает метод регистрации и передаёт ему аргументы</returns>
         public Student RegisterStudent()
         {
             var (name, email, password) = AskUserData();
@@ -133,10 +135,10 @@ namespace StudentGrades
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
-        /// <param name="email"></param>
         /// <param name="name"></param>
+        /// <param name="email"></param>
         /// <param name="password"></param>
-        /// <returns></returns>
+        /// <returns>Вызов метода с созданием экземпляра Student</returns>
         public Student RegisterStudent(string name, string email, string password)
         {
             return RegisterUser(name, email, password, UserRole.Student) as Student;
@@ -181,7 +183,7 @@ namespace StudentGrades
         /// <param name="name"></param>
         /// <param name="email"></param>
         /// <param name="password"></param>
-        /// <returns></returns>
+        /// <returns>Результат валидации</returns>
         private bool ValidateUserData(string name, string email, string password)
         {
             if (usersByEmail.ContainsKey(email)) return false;
@@ -198,9 +200,10 @@ namespace StudentGrades
         /// </summary>
         /// <param name="email"></param>
         /// <param name="password"></param>
-        /// <returns></returns>
+        /// <returns>Авторизованный пользователь или null</returns>
         public User Authenticate(string email, string password)
         {
+            email = email?.Trim();
             if (usersByEmail.TryGetValue(email, out User user))
             {
                 if (user.Password == password)

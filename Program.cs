@@ -2,9 +2,6 @@
 
 namespace StudentGrades
 {
-
-
-
     internal class Program
     {
 
