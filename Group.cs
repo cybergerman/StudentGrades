@@ -4,13 +4,9 @@ using System.Collections.Generic;
 namespace StudentGrades
 {
     public class Group
-    {
-
-        public Group() { Id = nextId++; }
-
+    {                
         private static int nextId = 1;
         public int Id { get; private set; }
-
         public Group(Course course, Teacher teacher, int totalPlaces)
         {
             if (totalPlaces <= 0)
@@ -24,21 +20,18 @@ namespace StudentGrades
         }
 
         public int TotalPlaces { get; private set; } = 5;
-
-
         public int VacantPlaces => TotalPlaces - EnrolledStudents.Count;
-        /*Подробная запись
-         public int VacantPlaces
-            {
-                get { return TotalPlaces - EnrolledStudents.Count; }
-            }
-         */
-
+        
         //Список зачисленных студентов
-        public List<Student> EnrolledStudents { get; set; } = new List<Student>();
+        private List<Student> _enrolledStudents  = new List<Student>();
 
+        public IReadOnlyList<Student> EnrolledStudents => _enrolledStudents;
+
+        internal void AddStudent(Student student)
+        {
+            _enrolledStudents.Add(student);
+        }
         public Teacher Teacher { get; set; }
-
         public Course Course { get; set; }
     }
 }

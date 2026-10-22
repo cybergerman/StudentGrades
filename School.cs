@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace StudentGrades
 {
@@ -15,8 +16,7 @@ namespace StudentGrades
 
         //Список всех Course
         public Dictionary<string, Course> Courses { get; } = new Dictionary<string, Course>();
-        public Dictionary<int, Group> Groups => groups;
-
+        public IReadOnlyDictionary<int, Group> Groups => groups;        
         public List<Teacher> Teachers
         {
             get { return teachers; }
@@ -158,8 +158,8 @@ namespace StudentGrades
             {
                 return false;
             }
-            student.Groups.Add(group);
-            group.EnrolledStudents.Add(student);
+            student.AddGroup(group);
+            group.AddStudent(student);
             return true;
         }
 
@@ -175,7 +175,17 @@ namespace StudentGrades
 
             return RegisterTeacher(name, email, password);
         }
+        /// <summary>
+        /// Добавить группу в список групп, назначить преподавателя группы
+        /// </summary>
+        /// <param name="group"></param>
+        public void AddGroup(Group group)
+        {
+            if(group == null) return;
+            groups.Add(group.Id, group);
 
+            group.Teacher.AddTaughtGroup(group);
+        }
 
         /// <summary>
         /// Общая валидация ввода

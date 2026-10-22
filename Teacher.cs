@@ -10,8 +10,13 @@ namespace StudentGrades
         public override UserRole Role => UserRole.Teacher;
 
         //Группы которые ведёт преподаватель.
-        public List<Group> TaughtGroups { get; set; } = new List<Group>();
+        private List<Group> _taughtGroups = new List<Group>();
+        public IReadOnlyList<Group> TaughtGroups => _taughtGroups;
 
+        internal void AddTaughtGroup(Group group)
+        {
+            _taughtGroups.Add(group);
+        }
         public Teacher(string name, string email, string password) : base(name, email, password)
         {
             //Здесь можно добавить индивидуальные поля для Teacher

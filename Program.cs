@@ -21,7 +21,8 @@ namespace StudentGrades
             // 3. Создание курса и группы
             var math = new Course("Математика", "Основы алгебры");
             var mathGroup = new Group(math, teacher, 10);
-            school.Groups.Add(mathGroup.Id, mathGroup);
+            
+            school.AddGroup(mathGroup);
 
             // 4. Зачисление студентов в группу
             school.EnrollStudentToGroup(petrov, mathGroup);
@@ -67,10 +68,14 @@ namespace StudentGrades
             Course english = new Course("Английский", "Грамматика и разговорная практика");
             Course logic = new Course("Логика", "Основы формальной логики");
             Course computer = new Course("Информатика", "Программирование и алгоритмы");
+            school.Courses.Add(music.Name, music);
+            school.Courses.Add(english.Name, english);
+            school.Courses.Add (logic.Name, logic);
+            school.Courses.Add(computer.Name, computer);
 
             //Группы
             var logicGroup = new Group(logic, klichko, 10);
-            school.Groups.Add(logicGroup.Id, logicGroup);
+            school.AddGroup(logicGroup);
         }
         static void PrintGrades(School school, Student student, Group group)
         {

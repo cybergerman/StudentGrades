@@ -13,6 +13,11 @@ namespace StudentGrades
             // Если у Student есть свои поля, их можно инициализировать здесь
         }
         //список групп(предметов) в которых студент учится
-        public List<Group> Groups { get; set; } = new List<Group>();
+        private List<Group> _groups  = new List<Group>();
+        public IReadOnlyList<Group> Groups => _groups;
+        internal void AddGroup(Group group)
+        {
+            _groups.Add(group);
+        }
     }
 }
