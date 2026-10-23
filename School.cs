@@ -22,14 +22,14 @@ namespace StudentGrades
         {
             get { return _teachers; }
         }
-        
+
         private User RegisterUser(string name, string email, string password, UserRole role)
         {
             //Если email != null обрезать, иначе вернуть null
             email = email?.Trim();
             User newUser = null;
             //1. Валидация 
-            if (!ValidateUserData(name, email, password)) return null;
+            EnsureUserCanBeRegistered(name, email, password);
 
             //2. Создаём объект в зависимости от роли
             if (role == UserRole.Student)
@@ -142,17 +142,13 @@ namespace StudentGrades
         /// <param name="email"></param>
         /// <param name="password"></param>
         /// <returns>Результат валидации</returns>
-        private bool ValidateUserData(string name, string email, string password)
+        private void EnsureUserCanBeRegistered(string name, string email, string password)
         {
-            if (_usersByEmail.ContainsKey(email)) return false;
-            if (!InputValidator.IsValidEmail(email)) return false;
-            if (!InputValidator.IsValidName(name)) return false;
-            if (!InputValidator.IsValidPassword(password)) return false;
-
-            return true;
+            if (_usersByEmail.ContainsKey(email)) throw new ArgumentException("Ошибка. Этот email уже зарегистрирован");
+            if (!InputValidator.IsValidEmail(email)) throw new ArgumentException("Ошибка. Введите email в формате: example@mail.ru");
+            if (!InputValidator.IsValidName(name)) throw new ArgumentException("Ошибка. Введите имя в формате: Иван Иванов");
+            if (!InputValidator.IsValidPassword(password)) throw new ArgumentException("Ошибка. Неверный пароль");
         }
-
-
         /// <summary>
         /// Проверяет email и password пользователя
         /// </summary>
