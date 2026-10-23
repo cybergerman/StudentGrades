@@ -16,76 +16,13 @@ namespace StudentGrades
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>();
         public IReadOnlyDictionary<string, Course> Courses => _courses;
         public IReadOnlyDictionary<int, Group> Groups => _groups;
+
+        public IReadOnlyDictionary<string, User> UsersByEmail => _usersByEmail;
         public List<Teacher> Teachers
         {
             get { return _teachers; }
         }
-
-        private string AskEmail()
-        {
-            string email, input;
-            do
-            {
-                Console.WriteLine("Введите адрес электронной почты в формате example@mail.ru");
-                email = Console.ReadLine().Trim();
-                while (_usersByEmail.ContainsKey(email))
-                {
-                    Console.WriteLine("Этот адрес уже используется в системе");
-                    Console.WriteLine("1. Ввести другой email");
-                    Console.WriteLine("2. Прервать регистрацию");
-                    input = Console.ReadLine();
-                    switch (input)
-                    {
-                        case "1":
-                            Console.WriteLine("Введите email");
-                            email = Console.ReadLine().Trim(); break;
-                        case "2": return null;
-                        default: Console.WriteLine("Неверный ввод"); break;
-                    }
-                }
-
-            }
-            while (!InputValidator.IsValidEmail(email));
-
-            return email;
-        }
-
-        private string AskName()
-        {
-            string name;
-            do
-            {
-                Console.WriteLine("Введите своё имя в формате: Иван Иванов.");
-                Console.WriteLine("Имя от 6 до 25 символов. Не используйте спецсимволы.");
-                name = Console.ReadLine();
-            } while (!InputValidator.IsValidName(name));
-
-            return name;
-        }
-        private string AskPassword()
-        {
-            string password;
-            do
-            {
-                Console.WriteLine("Установите пароль в формате 8-20 символов. Не используйте спецсимволы.");
-                password = Console.ReadLine();
-            } while (!InputValidator.IsValidPassword(password));
-            return password;
-        }
-        /// <summary>
-        /// Сбор данных в одном методе 
-        /// </summary>
-        /// <returns>Кортеж пользовательских данных</returns>
-        private (string name, string email, string password) AskUserData()
-        {
-            string email = AskEmail();
-            if (email == null) return (null, null, null); //Прервали ввод
-            string name = AskName();
-            string password = AskPassword();
-            return (name, email, password);
-        }
-
-
+        
         private User RegisterUser(string name, string email, string password, UserRole role)
         {
             //Если email != null обрезать, иначе вернуть null
@@ -125,7 +62,7 @@ namespace StudentGrades
         /// <returns>Вызывает метод регистрации и передаёт ему аргументы</returns>
         public Student RegisterStudent()
         {
-            var (name, email, password) = AskUserData();
+            var (name, email, password) = ConsoleInput.AskUserData(_usersByEmail);
             if (name == null) return null;
 
             return RegisterStudent(name, email, password);
@@ -168,7 +105,7 @@ namespace StudentGrades
 
         public Teacher RegisterTeacher()
         {
-            var (name, email, password) = AskUserData();
+            var (name, email, password) = ConsoleInput.AskUserData(_usersByEmail);
             if (name == null) return null;
 
             return RegisterTeacher(name, email, password);

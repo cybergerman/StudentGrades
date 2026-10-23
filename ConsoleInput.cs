@@ -1,0 +1,122 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace StudentGrades
+{
+    internal static class ConsoleInput
+    {
+        public static int ReadMenuChoice(int menuTopIndex)
+        {
+            int menuSelectionIndex;
+            while (true)
+            {
+                Console.WriteLine($"Выберите пункт меню от 1 до {menuTopIndex} включительно ");
+                string input = Console.ReadLine();
+                if (int.TryParse(input, out menuSelectionIndex))
+                {
+                    if (menuSelectionIndex >= 1 && menuSelectionIndex <= menuTopIndex)
+                    {
+                        return menuSelectionIndex;
+                    }
+                    else
+                    {
+                        Console.WriteLine("Неверный ввод. Число вне диапазона.");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("Неверный ввод. Введите число.");
+                }
+            }
+        }
+        /// <summary>
+        /// Запрос ввода до тех пор, пока строка не пустая
+        /// </summary>
+        /// <returns>Введённая пользователем строка</returns>
+        public static string GetNonEmptyString()
+        {
+            bool isSuccess = false;
+            string input = "";
+            while (!isSuccess)
+            {
+                input = Console.ReadLine();
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    isSuccess = true;
+                }
+                else
+                {
+                    Console.WriteLine("Недопустимое значение");
+                }
+            }
+            return input;
+        }
+
+        public static string AskEmail(IReadOnlyDictionary<string,User> usersByEmail)
+        {
+            string email, input;
+            do
+            {
+                Console.WriteLine("Введите адрес электронной почты в формате example@mail.ru");
+                email = Console.ReadLine().Trim();
+                while (usersByEmail.ContainsKey(email))
+                {
+                    Console.WriteLine("Этот адрес уже используется в системе");
+                    Console.WriteLine("1. Ввести другой email");
+                    Console.WriteLine("2. Прервать регистрацию");
+                    input = Console.ReadLine();
+                    switch (input)
+                    {
+                        case "1":
+                            Console.WriteLine("Введите email");
+                            email = Console.ReadLine().Trim(); break;
+                        case "2": return null;
+                        default: Console.WriteLine("Неверный ввод"); break;
+                    }
+                }
+
+            }
+            while (!InputValidator.IsValidEmail(email));
+
+            return email;
+        }
+
+        public static string AskName()
+        {
+            string name;
+            do
+            {
+                Console.WriteLine("Введите своё имя в формате: Иван Иванов.");
+                Console.WriteLine("Имя от 6 до 25 символов. Не используйте спецсимволы.");
+                name = Console.ReadLine();
+            } while (!InputValidator.IsValidName(name));
+
+            return name;
+        }
+        public static string AskPassword()
+        {
+            string password;
+            do
+            {
+                Console.WriteLine("Установите пароль в формате 8-20 символов. Не используйте спецсимволы.");
+                password = Console.ReadLine();
+            } while (!InputValidator.IsValidPassword(password));
+            return password;
+        }
+
+        /// <summary>
+        /// Сбор данных в одном методе 
+        /// </summary>
+        /// <returns>Кортеж пользовательских данных</returns>
+        public static (string name, string email, string password) AskUserData(IReadOnlyDictionary<string,User> usersByEmail)
+        {
+            string email = AskEmail(usersByEmail);
+            if (email == null) return (null, null, null); //Прервали ввод
+            string name = AskName();
+            string password = AskPassword();
+            return (name, email, password);
+        }
+
+
+    }
+}

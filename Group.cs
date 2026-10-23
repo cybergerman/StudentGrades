@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace StudentGrades
 {
     public class Group
-    {                
+    {
         private static int _nextId = 1;
         public int Id { get; private set; }
         public Group(Course course, Teacher teacher, int totalPlaces)
@@ -21,9 +21,9 @@ namespace StudentGrades
 
         public int TotalPlaces { get; private set; } = 5;
         public int VacantPlaces => TotalPlaces - EnrolledStudents.Count;
-        
+
         //Список зачисленных студентов
-        private List<Student> _enrolledStudents  = new List<Student>();
+        private List<Student> _enrolledStudents = new List<Student>();
 
         public IReadOnlyList<Student> EnrolledStudents => _enrolledStudents;
 

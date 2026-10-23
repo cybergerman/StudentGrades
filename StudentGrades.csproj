@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ConsoleInput.cs" />
     <Compile Include="InputValidator.cs" />
     <Compile Include="Course.cs" />
     <Compile Include="GradeList.cs" />

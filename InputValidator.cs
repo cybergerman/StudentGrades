@@ -2,54 +2,7 @@
 namespace StudentGrades
 {
     static class InputValidator
-    {        
-        public static int ReadMenuChoice(int menuTopIndex)
-        {
-            int menuSelectionIndex;
-            while (true)
-            {
-                Console.WriteLine($"Выберите пункт меню от 1 до {menuTopIndex} включительно ");
-                string input = Console.ReadLine();
-                if (int.TryParse(input, out menuSelectionIndex))
-                {
-                    if (menuSelectionIndex >= 1 && menuSelectionIndex <= menuTopIndex)
-                    {
-                        return menuSelectionIndex;
-                    }
-                    else
-                    {
-                        Console.WriteLine("Неверный ввод. Число вне диапазона.");
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Неверный ввод. Введите число.");
-                }
-            }
-        }
-        /// <summary>
-        /// Запрос ввода до тех пор, пока строка не пустая
-        /// </summary>
-        /// <returns>Введённая пользователем строка</returns>
-        public static string GetNonEmptyString()
-        {
-            bool isSuccess = false;
-            string input = "";
-            while (!isSuccess)
-            {
-                input = Console.ReadLine();
-                if (!string.IsNullOrWhiteSpace(input))
-                {
-                    isSuccess = true;
-                }
-                else
-                {
-                    Console.WriteLine("Недопустимое значение");
-                }
-            }
-            return input;
-        }
-
+    {    
         public static bool IsValidName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
