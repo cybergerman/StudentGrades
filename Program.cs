@@ -68,10 +68,10 @@ namespace StudentGrades
             Course english = new Course("Английский", "Грамматика и разговорная практика");
             Course logic = new Course("Логика", "Основы формальной логики");
             Course computer = new Course("Информатика", "Программирование и алгоритмы");
-            school.Courses.Add(music.Name, music);
-            school.Courses.Add(english.Name, english);
-            school.Courses.Add (logic.Name, logic);
-            school.Courses.Add(computer.Name, computer);
+            school.AddCourse(music);
+            school.AddCourse(english);
+            school.AddCourse(logic);
+            school.AddCourse(computer);
 
             //Группы
             var logicGroup = new Group(logic, klichko, 10);

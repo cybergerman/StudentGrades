@@ -5,7 +5,7 @@ namespace StudentGrades
 {
     public class Group
     {                
-        private static int nextId = 1;
+        private static int _nextId = 1;
         public int Id { get; private set; }
         public Group(Course course, Teacher teacher, int totalPlaces)
         {
@@ -13,7 +13,7 @@ namespace StudentGrades
                 throw new ArgumentException("Количество мест должно быть больше 0", nameof(totalPlaces));
             if (course == null) throw new ArgumentNullException("Поле не может быть пустым", nameof(course));
             if (teacher == null) throw new ArgumentNullException("Поле не может быть пустым", nameof(teacher));
-            Id = nextId++;
+            Id = _nextId++;
             Course = course;
             Teacher = teacher;
             TotalPlaces = totalPlaces;

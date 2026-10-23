@@ -5,21 +5,20 @@ using System.Linq;
 namespace StudentGrades
 {
     public class School
-    {        
+    {
         //Список студентов
-        private List<Student> students = new List<Student>();
+        private List<Student> _students = new List<Student>();
         //email -> User. Пароли зарегистрированных пользователей хранятся здесь
-        private Dictionary<string, User> usersByEmail = new Dictionary<string, User>(StringComparer.OrdinalIgnoreCase);
-        private List<Teacher> teachers = new List<Teacher>();
-        private Dictionary<int, Group> groups = new Dictionary<int, Group>();
-        private GradeList gradeList = new GradeList();
-
-        //Список всех Course
-        public Dictionary<string, Course> Courses { get; } = new Dictionary<string, Course>();
-        public IReadOnlyDictionary<int, Group> Groups => groups;        
+        private Dictionary<string, User> _usersByEmail = new Dictionary<string, User>(StringComparer.OrdinalIgnoreCase);
+        private List<Teacher> _teachers = new List<Teacher>();
+        private Dictionary<int, Group> _groups = new Dictionary<int, Group>();
+        private GradeList _gradeList = new GradeList();
+        private Dictionary<string, Course> _courses = new Dictionary<string, Course>();
+        public IReadOnlyDictionary<string, Course> Courses => _courses;
+        public IReadOnlyDictionary<int, Group> Groups => _groups;
         public List<Teacher> Teachers
         {
-            get { return teachers; }
+            get { return _teachers; }
         }
 
         private string AskEmail()
@@ -29,7 +28,7 @@ namespace StudentGrades
             {
                 Console.WriteLine("Введите адрес электронной почты в формате example@mail.ru");
                 email = Console.ReadLine().Trim();
-                while (usersByEmail.ContainsKey(email))
+                while (_usersByEmail.ContainsKey(email))
                 {
                     Console.WriteLine("Этот адрес уже используется в системе");
                     Console.WriteLine("1. Ввести другой email");
@@ -99,14 +98,13 @@ namespace StudentGrades
             if (role == UserRole.Student)
             {
                 var student = new Student(name, email, password);
-                students.Add(student);
+                _students.Add(student);
                 newUser = student;
-                
             }
             else if (role == UserRole.Teacher)
             {
-                var teacher = new Teacher(name, email,password);
-                teachers.Add(teacher);
+                var teacher = new Teacher(name, email, password);
+                _teachers.Add(teacher);
                 newUser = teacher;
             }
             else
@@ -115,7 +113,7 @@ namespace StudentGrades
             }
 
             //3. Сохранение в общий словарь
-            usersByEmail[email] = newUser;
+            _usersByEmail[email] = newUser;
 
             return newUser;
 
@@ -181,10 +179,23 @@ namespace StudentGrades
         /// <param name="group"></param>
         public void AddGroup(Group group)
         {
-            if(group == null) return;
-            groups.Add(group.Id, group);
+            if (group == null) return;
+            _groups.Add(group.Id, group);
 
             group.Teacher.AddTaughtGroup(group);
+        }
+        /// <summary>
+        /// Добавить новый курс в список курсов школы
+        /// </summary>
+        /// <param name="course"></param>
+        public void AddCourse(Course course)
+        {
+            if (course == null) return;
+            if (string.IsNullOrEmpty(course.Name)) return;
+            if (!_courses.ContainsKey(course.Name))
+            {
+                _courses.Add(course.Name, course);
+            }
         }
 
         /// <summary>
@@ -196,7 +207,7 @@ namespace StudentGrades
         /// <returns>Результат валидации</returns>
         private bool ValidateUserData(string name, string email, string password)
         {
-            if (usersByEmail.ContainsKey(email)) return false;
+            if (_usersByEmail.ContainsKey(email)) return false;
             if (!InputValidator.IsValidEmail(email)) return false;
             if (!InputValidator.IsValidName(name)) return false;
             if (!InputValidator.IsValidPassword(password)) return false;
@@ -214,7 +225,7 @@ namespace StudentGrades
         public User Authenticate(string email, string password)
         {
             email = email?.Trim();
-            if (usersByEmail.TryGetValue(email, out User user))
+            if (_usersByEmail.TryGetValue(email, out User user))
             {
                 if (user.Password == password)
                 {
@@ -233,14 +244,14 @@ namespace StudentGrades
             {
                 return false;
             }
-            gradeList.AddGrade(student, group, grade);
+            _gradeList.AddGrade(student, group, grade);
             return true;
         }
         public List<int> GetGrades(Student student, Group group)
         {
             if (student == null || group == null) return new List<int>();
             if (!group.EnrolledStudents.Contains(student)) return new List<int>();
-            return gradeList.GetGrades(student, group);
+            return _gradeList.GetGrades(student, group);
         }
     }
 }
