@@ -52,7 +52,7 @@ namespace StudentGrades
             return input;
         }
 
-        public static string AskEmail(IReadOnlyDictionary<string,User> usersByEmail)
+        public static string AskEmail(IReadOnlyDictionary<string, User> usersByEmail)
         {
             string email, input;
             do
@@ -108,13 +108,16 @@ namespace StudentGrades
         /// Сбор данных в одном методе 
         /// </summary>
         /// <returns>Кортеж пользовательских данных</returns>
-        public static (string name, string email, string password) AskUserData(IReadOnlyDictionary<string,User> usersByEmail)
+        public static UserData AskUserData(IReadOnlyDictionary<string, User> usersByEmail)
         {
             string email = AskEmail(usersByEmail);
-            if (email == null) return (null, null, null); //Прервали ввод
+            if (email == null)
+            {
+                return null;
+            }
             string name = AskName();
             string password = AskPassword();
-            return (name, email, password);
+            return new UserData(name, email, password);
         }
 
 

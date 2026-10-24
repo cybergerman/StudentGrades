@@ -16,12 +16,7 @@ namespace StudentGrades
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>();
         public IReadOnlyDictionary<string, Course> Courses => _courses;
         public IReadOnlyDictionary<int, Group> Groups => _groups;
-
-        public IReadOnlyDictionary<string, User> UsersByEmail => _usersByEmail;
-        public List<Teacher> Teachers
-        {
-            get { return _teachers; }
-        }
+        public IReadOnlyList<Teacher> Teachers => _teachers;
 
         private User RegisterUser(string name, string email, string password, UserRole role)
         {
@@ -62,17 +57,17 @@ namespace StudentGrades
         /// <returns>Вызывает метод регистрации и передаёт ему аргументы</returns>
         public Student RegisterStudent()
         {
-            var (name, email, password) = ConsoleInput.AskUserData(_usersByEmail);
-            if (name == null) return null;
+            UserData data = ConsoleInput.AskUserData(_usersByEmail);
+            if (data == null)
+            {
+                return null;
+            }
 
-            return RegisterStudent(name, email, password);
+            return RegisterStudent(data.Name, data.Email, data.Password);
         }
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
-        /// <param name="name"></param>
-        /// <param name="email"></param>
-        /// <param name="password"></param>
         /// <returns>Вызов метода с созданием экземпляра Student</returns>
         public Student RegisterStudent(string name, string email, string password)
         {
@@ -105,18 +100,24 @@ namespace StudentGrades
 
         public Teacher RegisterTeacher()
         {
-            var (name, email, password) = ConsoleInput.AskUserData(_usersByEmail);
-            if (name == null) return null;
+            UserData data = ConsoleInput.AskUserData(_usersByEmail);
+            if (data == null)
+            {
+                return null;
+            }
 
-            return RegisterTeacher(name, email, password);
+            return RegisterTeacher(data.Name, data.Email, data.Password);
         }
         /// <summary>
         /// Добавить группу в список групп, назначить преподавателя группы
         /// </summary>
-        /// <param name="group"></param>
+        /// <param name="group">Группа для добавления в школу</param>
         public void AddGroup(Group group)
         {
-            if (group == null) return;
+            if (group == null)
+            {
+                return;
+            }
             _groups.Add(group.Id, group);
 
             group.Teacher.AddTaughtGroup(group);
@@ -124,11 +125,17 @@ namespace StudentGrades
         /// <summary>
         /// Добавить новый курс в список курсов школы
         /// </summary>
-        /// <param name="course"></param>
+        /// <param name="course">Курс для добавления в школу</param>
         public void AddCourse(Course course)
         {
-            if (course == null) return;
-            if (string.IsNullOrEmpty(course.Name)) return;
+            if (course == null)
+            {
+                return;
+            }
+            if (string.IsNullOrEmpty(course.Name))
+            {
+                return;
+            }
             if (!_courses.ContainsKey(course.Name))
             {
                 _courses.Add(course.Name, course);
@@ -136,24 +143,33 @@ namespace StudentGrades
         }
 
         /// <summary>
-        /// Общая валидация ввода
+        /// Общая валидация ввода перед регистрацией пользователя
         /// </summary>
-        /// <param name="name"></param>
-        /// <param name="email"></param>
-        /// <param name="password"></param>
-        /// <returns>Результат валидации</returns>
+        /// <param name="name">Имя пользователя (от 6 до 25 символов)</param>
+        /// <param name="email">Email пользователя в формате example@mail.ru</param>
+        /// <param name="password">Пароль пользователя (от 8 до 20 символов)</param>
         private void EnsureUserCanBeRegistered(string name, string email, string password)
         {
-            if (_usersByEmail.ContainsKey(email)) throw new ArgumentException("Ошибка. Этот email уже зарегистрирован");
-            if (!InputValidator.IsValidEmail(email)) throw new ArgumentException("Ошибка. Введите email в формате: example@mail.ru");
-            if (!InputValidator.IsValidName(name)) throw new ArgumentException("Ошибка. Введите имя в формате: Иван Иванов");
-            if (!InputValidator.IsValidPassword(password)) throw new ArgumentException("Ошибка. Неверный пароль");
+            if (_usersByEmail.ContainsKey(email))
+            {
+                throw new ArgumentException("Ошибка. Этот email уже зарегистрирован");
+            }
+            if (!InputValidator.IsValidEmail(email))
+            {
+                throw new ArgumentException("Ошибка. Введите email в формате: example@mail.ru");
+            }
+            if (!InputValidator.IsValidName(name))
+            {
+                throw new ArgumentException("Ошибка. Введите имя в формате: Иван Иванов");
+            }
+            if (!InputValidator.IsValidPassword(password))
+            {
+                throw new ArgumentException("Ошибка. Неверный пароль");
+            }
         }
         /// <summary>
         /// Проверяет email и password пользователя
         /// </summary>
-        /// <param name="email"></param>
-        /// <param name="password"></param>
         /// <returns>Авторизованный пользователь или null</returns>
         public User Authenticate(string email, string password)
         {
@@ -182,8 +198,14 @@ namespace StudentGrades
         }
         public List<int> GetGrades(Student student, Group group)
         {
-            if (student == null || group == null) return new List<int>();
-            if (!group.EnrolledStudents.Contains(student)) return new List<int>();
+            if (student == null || group == null)
+            {
+                return new List<int>();
+            }
+            if (!group.EnrolledStudents.Contains(student))
+            {
+                return new List<int>();
+            }
             return _gradeList.GetGrades(student, group);
         }
     }

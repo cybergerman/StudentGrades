@@ -20,6 +20,7 @@ namespace StudentGrades
 
             // 3. Создание курса и группы
             var math = new Course("Математика", "Основы алгебры");
+            school.AddCourse(math);
             var mathGroup = new Group(math, teacher, 10);
             
             school.AddGroup(mathGroup);
