@@ -13,10 +13,12 @@ namespace StudentGrades
             {
                 return false;
             }
-            // запрещённые символы: только буквы, пробелы, дефис, апостроф
+            
             foreach (char c in name)
             {
-                if (!char.IsLetter(c) && c != ' ' && c != '-' && c != '\'')
+                // разрешенные символы: только буквы, пробелы, дефис, апостроф
+                bool IsAllowed = char.IsLetter(c) || c == ' ' || c == '-' || c == '\'';
+                if (!IsAllowed)
                 {
                     return false;
                 }
@@ -56,6 +58,7 @@ namespace StudentGrades
             }
             // запрещённые символы (пример)
             char[] invalidChars = { '$', '?', '%', '^', '&', '*', '@', '#' };
+            //Если найден хотя бы один запрещённый символ (индекс >= 0) — ошибка
             if (password.IndexOfAny(invalidChars) >= 0)
             {
                 return false;
