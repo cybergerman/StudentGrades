@@ -39,7 +39,7 @@ namespace StudentGrades
         {
             _enrolledStudents.Add(student);
         }
-        public Teacher Teacher { get; set; }
-        public Course Course { get; set; }
+        public Teacher Teacher { get; private set; }
+        public Course Course { get; private set; }
     }
 }

@@ -19,11 +19,8 @@ namespace StudentGrades
             var teacher = school.RegisterTeacher("Анна Сергеевна", "anna@mail.ru", "qwerty123");
 
             // 3. Создание курса и группы
-            var math = new Course("Математика", "Основы алгебры");
-            school.AddCourse(math);
-            var mathGroup = new Group(math, teacher, 10);
-
-            school.AddGroup(mathGroup);
+            var math = school.CreateCourse("Математика", "Основы алгебры");            
+            var mathGroup = school.CreateGroup(math, teacher, 10);
 
             // 4. Зачисление студентов в группу
             school.EnrollStudentToGroup(petrov, mathGroup);
@@ -64,18 +61,14 @@ namespace StudentGrades
 
             //Курсы
 
-            Course music = new Course("Музыка", "История музыки и нотная грамота");
-            Course english = new Course("Английский", "Грамматика и разговорная практика");
-            Course logic = new Course("Логика", "Основы формальной логики");
-            Course computer = new Course("Информатика", "Программирование и алгоритмы");
-            school.AddCourse(music);
-            school.AddCourse(english);
-            school.AddCourse(logic);
-            school.AddCourse(computer);
-
+            Course music = school.CreateCourse("Музыка", "История музыки и нотная грамота");
+            Course english = school.CreateCourse("Английский", "Грамматика и разговорная практика");
+            Course logic = school.CreateCourse("Логика", "Основы формальной логики");
+            Course computer = school.CreateCourse("Информатика", "Программирование и алгоритмы");
+            
             //Группы
-            var logicGroup = new Group(logic, klichko, 10);
-            school.AddGroup(logicGroup);
+            var logicGroup = school.CreateGroup(logic, klichko, 10);
+            
         }
         static void PrintGrades(School school, Student student, Group group)
         {

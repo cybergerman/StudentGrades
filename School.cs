@@ -108,40 +108,32 @@ namespace StudentGrades
 
             return RegisterTeacher(data.Name, data.Email, data.Password);
         }
-        /// <summary>
-        /// Добавить группу в список групп, назначить преподавателя группы
-        /// </summary>
-        /// <param name="group">Группа для добавления в школу</param>
-        public void AddGroup(Group group)
+
+        public Group CreateGroup(Course course, Teacher teacher, int totalPlaces)
         {
-            if (group == null)
-            {
-                return;
-            }
+            //Создаем группу в конструкторе
+            var group = new Group(course, teacher, totalPlaces);
+            //Добавляем в список групп
             _groups.Add(group.Id, group);
-
+            //Связываем группу с учителем
             group.Teacher.AddTaughtGroup(group);
+            return group;
         }
-        /// <summary>
-        /// Добавить новый курс в список курсов школы
-        /// </summary>
-        /// <param name="course">Курс для добавления в школу</param>
-        public void AddCourse(Course course)
+        public Course CreateCourse(string name, string description)
         {
-            if (course == null)
+            if (string.IsNullOrWhiteSpace(name))
             {
-                return;
+                throw new ArgumentException("Название курса не может быть пустым");
             }
-            if (string.IsNullOrEmpty(course.Name))
+            if (_courses.ContainsKey(name))
             {
-                return;
+                throw new ArgumentException("Курс с таким названием уже существует");
             }
-            if (!_courses.ContainsKey(course.Name))
-            {
-                _courses.Add(course.Name, course);
-            }
-        }
-
+            var course = new Course(name, description);
+            _courses.Add(course.Name, course);
+            return course;
+        }       
+        
         /// <summary>
         /// Общая валидация ввода перед регистрацией пользователя
         /// </summary>
@@ -178,7 +170,7 @@ namespace StudentGrades
                 return null;
             }
 
-            email = email?.Trim();
+            email = email.Trim();
 
             if (_usersByEmail.TryGetValue(email, out User user))
             {

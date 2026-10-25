@@ -3,8 +3,8 @@
     public class Course
     {
         //название курса
-        public string Name { get; set; }
-        public string Description { get; set; }
+        public string Name { get; private set; }
+        public string Description { get; private set; }
 
         public Course(string name, string description)
         {
