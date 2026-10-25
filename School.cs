@@ -150,13 +150,13 @@ namespace StudentGrades
         /// <param name="password">Пароль пользователя (от 8 до 20 символов)</param>
         private void EnsureUserCanBeRegistered(string name, string email, string password)
         {
-            if (_usersByEmail.ContainsKey(email))
-            {
-                throw new ArgumentException("Ошибка. Этот email уже зарегистрирован");
-            }
             if (!InputValidator.IsValidEmail(email))
             {
                 throw new ArgumentException("Ошибка. Введите email в формате: example@mail.ru");
+            }
+            if (_usersByEmail.ContainsKey(email))
+            {
+                throw new ArgumentException("Ошибка. Этот email уже зарегистрирован");
             }
             if (!InputValidator.IsValidName(name))
             {
@@ -173,7 +173,13 @@ namespace StudentGrades
         /// <returns>Авторизованный пользователь или null</returns>
         public User Authenticate(string email, string password)
         {
+            if (string.IsNullOrEmpty(email))
+            {
+                return null;
+            }
+
             email = email?.Trim();
+
             if (_usersByEmail.TryGetValue(email, out User user))
             {
                 if (user.Password == password)

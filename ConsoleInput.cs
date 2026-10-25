@@ -12,6 +12,11 @@ namespace StudentGrades
             {
                 Console.WriteLine($"Выберите пункт меню от 1 до {menuTopIndex} включительно ");
                 string input = Console.ReadLine();
+                if (input == null)
+                {
+                    //Условный код выхода.
+                    return -1;
+                }
                 if (int.TryParse(input, out menuSelectionIndex))
                 {
                     if (menuSelectionIndex >= 1 && menuSelectionIndex <= menuTopIndex)
@@ -40,6 +45,10 @@ namespace StudentGrades
             while (!isSuccess)
             {
                 input = Console.ReadLine();
+                if (input == null)
+                {
+                    return null;
+                }
                 if (!string.IsNullOrWhiteSpace(input))
                 {
                     isSuccess = true;
@@ -58,18 +67,32 @@ namespace StudentGrades
             do
             {
                 Console.WriteLine("Введите адрес электронной почты в формате example@mail.ru");
-                email = Console.ReadLine().Trim();
+                input = Console.ReadLine();
+                if (input == null)
+                {
+                    return null;
+                }
+                email = input.Trim();
                 while (usersByEmail.ContainsKey(email))
                 {
                     Console.WriteLine("Этот адрес уже используется в системе");
                     Console.WriteLine("1. Ввести другой email");
                     Console.WriteLine("2. Прервать регистрацию");
                     input = Console.ReadLine();
+                    if (input == null)
+                    {
+                        return null;
+                    }
                     switch (input)
                     {
                         case "1":
                             Console.WriteLine("Введите email");
-                            email = Console.ReadLine().Trim(); break;
+                            input = Console.ReadLine();
+                            if (input == null)
+                            {
+                                return null;
+                            }
+                            email = input.Trim(); break;
                         case "2": return null;
                         default: Console.WriteLine("Неверный ввод"); break;
                     }
@@ -89,6 +112,10 @@ namespace StudentGrades
                 Console.WriteLine("Введите своё имя в формате: Иван Иванов.");
                 Console.WriteLine("Имя от 6 до 25 символов. Не используйте спецсимволы.");
                 name = Console.ReadLine();
+                if (name == null)
+                {
+                    return null;
+                }
             } while (!InputValidator.IsValidName(name));
 
             return name;
@@ -100,6 +127,10 @@ namespace StudentGrades
             {
                 Console.WriteLine("Установите пароль в формате 8-20 символов. Не используйте спецсимволы.");
                 password = Console.ReadLine();
+                if (password == null)
+                {
+                    return null;
+                }
             } while (!InputValidator.IsValidPassword(password));
             return password;
         }
@@ -116,7 +147,15 @@ namespace StudentGrades
                 return null;
             }
             string name = AskName();
+            if (name == null)
+            {
+                return null;
+            }
             string password = AskPassword();
+            if (password == null)
+            {
+                return null;
+            }
             return new UserData(name, email, password);
         }
 
