@@ -17,8 +17,8 @@ namespace StudentGrades
             foreach (char c in name)
             {
                 // разрешенные символы: только буквы, пробелы, дефис, апостроф
-                bool IsAllowed = char.IsLetter(c) || c == ' ' || c == '-' || c == '\'';
-                if (!IsAllowed)
+                bool isAllowed = char.IsLetter(c) || c == ' ' || c == '-' || c == '\'';
+                if (!isAllowed)
                 {
                     return false;
                 }

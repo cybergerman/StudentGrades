@@ -13,7 +13,7 @@ namespace StudentGrades
         private List<Teacher> _teachers = new List<Teacher>();
         private Dictionary<int, Group> _groups = new Dictionary<int, Group>();
         private GradeList _gradeList = new GradeList();
-        private Dictionary<string, Course> _courses = new Dictionary<string, Course>();
+        private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
         public IReadOnlyDictionary<string, Course> Courses => _courses;
         public IReadOnlyDictionary<int, Group> Groups => _groups;
         public IReadOnlyList<Teacher> Teachers => _teachers;
@@ -121,6 +121,7 @@ namespace StudentGrades
         }
         public Course CreateCourse(string name, string description)
         {
+            name = name?.Trim();
             if (string.IsNullOrWhiteSpace(name))
             {
                 throw new ArgumentException("Название курса не может быть пустым");

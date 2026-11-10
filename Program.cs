@@ -19,7 +19,7 @@ namespace StudentGrades
             var teacher = school.RegisterTeacher("Анна Сергеевна", "anna@mail.ru", "qwerty123");
 
             // 3. Создание курса и группы
-            var math = school.CreateCourse("Математика", "Основы алгебры");            
+            var math = school.CreateCourse("Математика", "Основы алгебры");
             var mathGroup = school.CreateGroup(math, teacher, 10);
 
             // 4. Зачисление студентов в группу
@@ -37,9 +37,14 @@ namespace StudentGrades
             // 7. Проверка входа
             var loggedUser = school.Authenticate("ivan@mail.ru", "qwerty123");
             if (loggedUser is Student)
+            {
+
                 Console.WriteLine("Иван вошёл как студент.");
+            }
             else if (loggedUser is Teacher)
+            {
                 Console.WriteLine("Иван вошёл как преподаватель (но это странно).");
+            }
 
             Console.WriteLine("Тест завершён.");
         }
@@ -65,10 +70,10 @@ namespace StudentGrades
             Course english = school.CreateCourse("Английский", "Грамматика и разговорная практика");
             Course logic = school.CreateCourse("Логика", "Основы формальной логики");
             Course computer = school.CreateCourse("Информатика", "Программирование и алгоритмы");
-            
+
             //Группы
             var logicGroup = school.CreateGroup(logic, klichko, 10);
-            
+
         }
         static void PrintGrades(School school, Student student, Group group)
         {

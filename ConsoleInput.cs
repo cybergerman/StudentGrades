@@ -5,7 +5,12 @@ namespace StudentGrades
 {
     internal static class ConsoleInput
     {
-        public static int ReadMenuChoice(int menuTopIndex)
+        /// <summary>
+        /// Запрашивает у пользователя число: пункт меню в диапазоне 1 - menuTopIndex
+        /// </summary>
+        /// <param name="menuTopIndex">Верхняя граница меню (включительно)</param>
+        /// <returns>Выбранный пункт меню или null, если ввод был прерван. </returns>
+        public static int? ReadMenuChoice(int menuTopIndex)
         {
             int menuSelectionIndex;
             while (true)
@@ -15,7 +20,7 @@ namespace StudentGrades
                 if (input == null)
                 {
                     //Условный код выхода.
-                    return -1;
+                    return null;
                 }
                 if (int.TryParse(input, out menuSelectionIndex))
                 {
