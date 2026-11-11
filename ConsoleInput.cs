@@ -48,25 +48,21 @@ namespace StudentGrades
         /// <returns>Введённая строка, или null если ввод прерван.</returns>
         public static string GetNonEmptyString()
         {
-            bool isSuccess = false;
-            string input = "";
-            while (!isSuccess)
+
+            while (true)
             {
-                input = Console.ReadLine();
+                string input = Console.ReadLine();
                 if (input == null)
                 {
                     return null;
                 }
                 if (!string.IsNullOrWhiteSpace(input))
                 {
-                    isSuccess = true;
+                    return input;
                 }
-                else
-                {
-                    Console.WriteLine("Недопустимое значение");
-                }
+                Console.WriteLine("Недопустимое значение");
             }
-            return input;
+
         }
 
         /// <summary>

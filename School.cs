@@ -82,6 +82,7 @@ namespace StudentGrades
         /// Регистрация студента. Создание Student.
         /// </summary>
         /// <returns>Вызов метода RegisterUser с созданием экземпляра Student</returns>
+        /// <exception cref="ArgumentException">Выбрасывается, если имя, email или пароль не прошли валидацию, либо email уже занят.</exception>
         public Student RegisterStudent(string name, string email, string password)
         {
             return RegisterUser(name, email, password, UserRole.Student) as Student;
@@ -117,9 +118,10 @@ namespace StudentGrades
 
         /// <summary>
         /// Регистрация преподавателя.
-        /// Использование проверенных пользовательских данных в качестве аргументов.
+        /// Использование пользовательских данных в качестве аргументов.
         /// </summary>
         /// <returns>Вызов метода регистрации пользователя как преподавателя.</returns>
+        /// <exception cref="ArgumentException">Выбрасывается, если имя, email или пароль не прошли валидацию, либо email уже занят.</exception>
         public Teacher RegisterTeacher(string name, string email, string password)
         {
             return RegisterUser(name, email, password, UserRole.Teacher) as Teacher;
@@ -215,7 +217,7 @@ namespace StudentGrades
             }
             if (!InputValidator.IsValidPassword(password))
             {
-                throw new ArgumentException("Ошибка. Пароль должен быть от 8 до 29 символов. Запрещены символы: $ ? % ^ & * @ # ", nameof(password));
+                throw new ArgumentException("Ошибка. Пароль должен быть от 8 до 20 символов. Запрещены символы: $ ? % ^ & * @ # ", nameof(password));
             }
         }
 
