@@ -25,7 +25,7 @@ namespace StudentGrades
         /// <param name="totalPlaces">Всего мест в группе</param>
         /// <exception cref="ArgumentException">Количество мест должно быть больше 0</exception>
         /// <exception cref="ArgumentNullException">Поле не может быть пустым.</exception>
-        public Group(Course course, Teacher teacher, int totalPlaces)
+        internal Group(Course course, Teacher teacher, int totalPlaces)
         {
             if (totalPlaces <= 0)
             {

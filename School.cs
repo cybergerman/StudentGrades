@@ -97,7 +97,7 @@ namespace StudentGrades
         /// <returns>Результат зачисления студента в группу.</returns>
         public bool EnrollStudentToGroup(Student student, Group group)
         {
-            if (student == null || group == null)
+            if (student == null || group == null || !_groups.ContainsKey(group.Id))
             {
                 return false;
             }
@@ -153,6 +153,14 @@ namespace StudentGrades
         /// <returns>Новая группа</returns>
         public Group CreateGroup(Course course, Teacher teacher, int totalPlaces)
         {
+            if (course == null || !_courses.ContainsValue(course))
+            {
+                throw new ArgumentException("Курс не зарегистрирован в школе", nameof(course));
+            }
+            if(teacher == null || !_teachers.Contains(teacher))
+            {
+                throw new ArgumentException("Преподаватель не зарегистрирован в школе" ,nameof(teacher));
+            }
             //Создаем группу в конструкторе
             var group = new Group(course, teacher, totalPlaces);
             //Добавляем в список групп
@@ -207,7 +215,7 @@ namespace StudentGrades
             }
             if (!InputValidator.IsValidPassword(password))
             {
-                throw new ArgumentException("Ошибка. Неверный пароль");
+                throw new ArgumentException("Ошибка. Пароль должен быть от 8 до 29 символов. Запрещены символы: $ ? % ^ & * @ # ", nameof(password));
             }
         }
 
@@ -240,9 +248,9 @@ namespace StudentGrades
         /// Проверки и добавление студенту
         /// оценки по предмету в случае успеха.
         /// </summary>
-        /// <param name="student">Студент</param>
-        /// <param name="group">Группа(предмет)</param>
-        /// <param name="grade">Оценка</param>
+        /// <param name="student">Студент. Должен быть в списке EnrolledStudents. Не может быть пустым.</param>
+        /// <param name="group">Группа(предмет). Должна быть в словаре _groups. Не может быть пустым</param>
+        /// <param name="grade">Оценка. Число от 2 до 5 включительно.</param>
         /// <returns>Результат добавления оценки студенту</returns>
         public bool AddGrade(Student student, Group group, int grade)
         {
@@ -250,7 +258,7 @@ namespace StudentGrades
             {
                 return false;
             }
-            if (!group.EnrolledStudents.Contains(student))
+            if (!group.EnrolledStudents.Contains(student) || !_groups.ContainsKey(group.Id))
             {
                 return false;
             }
@@ -261,7 +269,7 @@ namespace StudentGrades
         /// <summary>
         /// Получение списка оценок студента в группе
         /// </summary>
-        /// <param name="student">Студент</param>
+        /// <param name="student">Студент. Должен быть в списке EnrolledStudents. Не может быть пустым</param>
         /// <param name="group">Группа</param>
         /// <returns>Список оценок студента в группе. </returns>
         public List<int> GetGrades(Student student, Group group)

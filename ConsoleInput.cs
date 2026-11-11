@@ -150,7 +150,7 @@ namespace StudentGrades
             string password;
             do
             {
-                Console.WriteLine("Установите пароль в формате 8-20 символов. Не используйте спецсимволы.");
+                Console.WriteLine("Установите пароль в формате 8-20 символов. Запрещены символы $ ? % ^ & * @ #");
                 password = Console.ReadLine();
                 if (password == null)
                 {
