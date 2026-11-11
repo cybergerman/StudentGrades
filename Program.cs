@@ -38,14 +38,12 @@ namespace StudentGrades
             var loggedUser = school.Authenticate("ivan@mail.ru", "qwerty123");
             if (loggedUser is Student)
             {
-
                 Console.WriteLine("Иван вошёл как студент.");
             }
             else if (loggedUser is Teacher)
             {
                 Console.WriteLine("Иван вошёл как преподаватель (но это странно).");
             }
-
             Console.WriteLine("Тест завершён.");
         }
 
@@ -75,6 +73,13 @@ namespace StudentGrades
             var logicGroup = school.CreateGroup(logic, klichko, 10);
 
         }
+
+        /// <summary>
+        /// Выводит оценки студента по предмету, либо сообщает что оценок нет.
+        /// </summary>
+        /// <param name="school">Школа.</param>
+        /// <param name="student">Студент.</param>
+        /// <param name="group">Группа.</param>
         static void PrintGrades(School school, Student student, Group group)
         {
             var grades = school.GetGrades(student, group);

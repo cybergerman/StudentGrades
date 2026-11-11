@@ -3,12 +3,15 @@ using System.Collections.Generic;
 
 namespace StudentGrades
 {
+    /// <summary>
+    /// Методы работы с пользовательским вводом.
+    /// </summary>
     internal static class ConsoleInput
     {
         /// <summary>
         /// Запрашивает у пользователя число: пункт меню в диапазоне 1 - menuTopIndex
         /// </summary>
-        /// <param name="menuTopIndex">Верхняя граница меню (включительно)</param>
+        /// <param name="menuTopIndex">Верхняя граница меню (включительно).</param>
         /// <returns>Выбранный пункт меню или null, если ввод был прерван. </returns>
         public static int? ReadMenuChoice(int menuTopIndex)
         {
@@ -19,7 +22,6 @@ namespace StudentGrades
                 string input = Console.ReadLine();
                 if (input == null)
                 {
-                    //Условный код выхода.
                     return null;
                 }
                 if (int.TryParse(input, out menuSelectionIndex))
@@ -39,10 +41,11 @@ namespace StudentGrades
                 }
             }
         }
+
         /// <summary>
-        /// Запрос ввода до тех пор, пока строка не пустая
+        /// Запрос ввода до тех пор, пока строка пустая.
         /// </summary>
-        /// <returns>Введённая пользователем строка</returns>
+        /// <returns>Введённая строка, или null если ввод прерван.</returns>
         public static string GetNonEmptyString()
         {
             bool isSuccess = false;
@@ -66,6 +69,12 @@ namespace StudentGrades
             return input;
         }
 
+        /// <summary>
+        /// Запрос пользователя ввести email для регистрации.
+        /// </summary>
+        /// <param name="usersByEmail">Словарь email - пользователь
+        /// для проверки дубликатов.</param>  
+        /// <returns>Email или null, если ввод прерван.</returns>
         public static string AskEmail(IReadOnlyDictionary<string, User> usersByEmail)
         {
             string email, input;
@@ -97,9 +106,13 @@ namespace StudentGrades
                             {
                                 return null;
                             }
-                            email = input.Trim(); break;
-                        case "2": return null;
-                        default: Console.WriteLine("Неверный ввод"); break;
+                            email = input.Trim();
+                            break;
+                        case "2":
+                            return null;
+                        default:
+                            Console.WriteLine("Неверный ввод");
+                            break;
                     }
                 }
 
@@ -109,6 +122,9 @@ namespace StudentGrades
             return email;
         }
 
+        /// <summary>
+        /// Запрос пользователя ввести имя для регистрации.
+        /// </summary>        
         public static string AskName()
         {
             string name;
@@ -125,6 +141,10 @@ namespace StudentGrades
 
             return name;
         }
+
+        /// <summary>
+        /// Запрос пользователя установить пароль для регистрации.
+        /// </summary>
         public static string AskPassword()
         {
             string password;
@@ -141,9 +161,9 @@ namespace StudentGrades
         }
 
         /// <summary>
-        /// Сбор данных в одном методе 
+        /// Запрос регистрационных пользовательских данных в одном методе.
         /// </summary>
-        /// <returns>Кортеж пользовательских данных</returns>
+        /// <returns>Данные пользователя или null, если ввод прерван.</returns>
         public static UserData AskUserData(IReadOnlyDictionary<string, User> usersByEmail)
         {
             string email = AskEmail(usersByEmail);

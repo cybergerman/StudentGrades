@@ -4,6 +4,12 @@ using System.Linq;
 
 namespace StudentGrades
 {
+    /// <summary>
+    /// Центральный узел. Отвечает за бизнес логику.
+    /// Связывает остальные классы между собой.
+    /// Регистрация и аутентификация пользователей. 
+    /// Добавление новых курсов и групп.
+    /// </summary>
     public class School
     {
         //Список студентов
@@ -18,6 +24,12 @@ namespace StudentGrades
         public IReadOnlyDictionary<int, Group> Groups => _groups;
         public IReadOnlyList<Teacher> Teachers => _teachers;
 
+        /// <summary>
+        /// Валидация пользовательских данных.
+        /// Создание объекта Student или Teacher в зависимости от роли.
+        /// Добавление пользователя в словарь email - пользователь.
+        /// </summary>        
+        /// <returns>Новый пользователь</returns>
         private User RegisterUser(string name, string email, string password, UserRole role)
         {
             //Если email != null обрезать, иначе вернуть null
@@ -65,14 +77,24 @@ namespace StudentGrades
 
             return RegisterStudent(data.Name, data.Email, data.Password);
         }
+
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
-        /// <returns>Вызов метода с созданием экземпляра Student</returns>
+        /// <returns>Вызов метода RegisterUser с созданием экземпляра Student</returns>
         public Student RegisterStudent(string name, string email, string password)
         {
             return RegisterUser(name, email, password, UserRole.Student) as Student;
         }
+
+        /// <summary>
+        /// Проверки и зачисление студента
+        /// в группу в случае успеха.
+        /// Установление связи студент - группа, группа - студент.
+        /// </summary>
+        /// <param name="student">Студент</param>
+        /// <param name="group">Группа для зачисления</param>
+        /// <returns>Результат зачисления студента в группу.</returns>
         public bool EnrollStudentToGroup(Student student, Group group)
         {
             if (student == null || group == null)
@@ -93,11 +115,22 @@ namespace StudentGrades
             return true;
         }
 
+        /// <summary>
+        /// Регистрация преподавателя.
+        /// Использование проверенных пользовательских данных в качестве аргументов.
+        /// </summary>
+        /// <returns>Вызов метода регистрации пользователя как преподавателя.</returns>
         public Teacher RegisterTeacher(string name, string email, string password)
         {
             return RegisterUser(name, email, password, UserRole.Teacher) as Teacher;
         }
 
+        /// <summary>
+        /// Регистрация преподавателя.
+        /// Вызов метода для ввода пользовательских данных
+        /// </summary>
+        /// <returns>Вызов метода регистрации преподавателя с проверенными аргументами,
+        /// или null</returns>
         public Teacher RegisterTeacher()
         {
             UserData data = ConsoleInput.AskUserData(_usersByEmail);
@@ -109,6 +142,15 @@ namespace StudentGrades
             return RegisterTeacher(data.Name, data.Email, data.Password);
         }
 
+        /// <summary>
+        /// Создание новой группы.
+        /// Добавление в список групп школы.
+        /// Связывание группы с её преподавателем.
+        /// </summary>
+        /// <param name="course">Предмет</param>
+        /// <param name="teacher">Преподаватель</param>
+        /// <param name="totalPlaces">Количество мест в группе</param>
+        /// <returns>Новая группа</returns>
         public Group CreateGroup(Course course, Teacher teacher, int totalPlaces)
         {
             //Создаем группу в конструкторе
@@ -119,6 +161,14 @@ namespace StudentGrades
             group.Teacher.AddTaughtGroup(group);
             return group;
         }
+
+        /// <summary>
+        /// Создать и добавить новый курс в школу.
+        /// </summary>
+        /// <param name="name">Имя курса. Не может быть пустым.</param>
+        /// <param name="description">Описание курса. Может быть пустым.</param>
+        /// <returns>Новый экземпляр класса Course.</returns>
+        /// <exception cref="ArgumentException">Название курса пустое, или курс с таким названием существует.</exception>
         public Course CreateCourse(string name, string description)
         {
             name = name?.Trim();
@@ -133,8 +183,8 @@ namespace StudentGrades
             var course = new Course(name, description);
             _courses.Add(course.Name, course);
             return course;
-        }       
-        
+        }
+
         /// <summary>
         /// Общая валидация ввода перед регистрацией пользователя
         /// </summary>
@@ -160,9 +210,12 @@ namespace StudentGrades
                 throw new ArgumentException("Ошибка. Неверный пароль");
             }
         }
+
         /// <summary>
         /// Проверяет email и password пользователя
         /// </summary>
+        /// <param name="email">email пользователя. Не может быть пустым.</param>
+        /// <param name="password">Пароль ранее зарегистрированный в системе.</param>
         /// <returns>Авторизованный пользователь или null</returns>
         public User Authenticate(string email, string password)
         {
@@ -182,6 +235,15 @@ namespace StudentGrades
             }
             return null;
         }
+
+        /// <summary>
+        /// Проверки и добавление студенту
+        /// оценки по предмету в случае успеха.
+        /// </summary>
+        /// <param name="student">Студент</param>
+        /// <param name="group">Группа(предмет)</param>
+        /// <param name="grade">Оценка</param>
+        /// <returns>Результат добавления оценки студенту</returns>
         public bool AddGrade(Student student, Group group, int grade)
         {
             if (student == null || group == null || grade < 2 || grade > 5)
@@ -195,6 +257,13 @@ namespace StudentGrades
             _gradeList.AddGrade(student, group, grade);
             return true;
         }
+
+        /// <summary>
+        /// Получение списка оценок студента в группе
+        /// </summary>
+        /// <param name="student">Студент</param>
+        /// <param name="group">Группа</param>
+        /// <returns>Список оценок студента в группе. </returns>
         public List<int> GetGrades(Student student, Group group)
         {
             if (student == null || group == null)

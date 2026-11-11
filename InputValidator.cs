@@ -1,8 +1,17 @@
 ﻿using System;
 namespace StudentGrades
 {
+    /// <summary>
+    /// Валидация введённых пользовательских данных.
+    /// </summary>
     static class InputValidator
     {    
+        /// <summary>
+        /// Валидация имени: допустимая длина, 
+        /// запрещенные символы, пустая строка.
+        /// </summary>
+        /// <param name="name">Имя пользователя</param>
+        /// <returns>Результат валидации имени</returns>
         public static bool IsValidName(string name)
         {
             if (string.IsNullOrWhiteSpace(name))
@@ -25,6 +34,11 @@ namespace StudentGrades
             }
             return true;
         }
+        /// <summary>
+        /// Валидация email: пустая строка, наличие '.' и '@'
+        /// </summary>
+        /// <param name="email">Почта пользователя</param>
+        /// <returns>Результат валидации email</returns>
         public static bool IsValidEmail(string email)
         {
             if (string.IsNullOrWhiteSpace(email))
@@ -46,6 +60,12 @@ namespace StudentGrades
             }
             return true;
         }
+        /// <summary>
+        /// Валидация пароля: пустая строка,
+        /// допустимая длина, запрещенные символы.
+        /// </summary>
+        /// <param name="password">Пароль пользователя</param>
+        /// <returns>Результат валидации пароля</returns>
         public static bool IsValidPassword(string password)
         {
             if (string.IsNullOrWhiteSpace(password))
