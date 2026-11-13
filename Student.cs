@@ -30,7 +30,7 @@ namespace StudentGrades
         /// <summary>
         /// Список групп(предметов) в которых студент учится.
         /// </summary>
-        public IReadOnlyList<Group> Groups => _groups;
+        public IReadOnlyList<Group> Groups => _groups.AsReadOnly();
 
         /// <summary>
         /// Связывание студента с группой.

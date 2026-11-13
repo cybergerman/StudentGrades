@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Linq;
 
 namespace StudentGrades
@@ -20,9 +21,9 @@ namespace StudentGrades
         private Dictionary<int, Group> _groups = new Dictionary<int, Group>();
         private GradeList _gradeList = new GradeList();
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
-        public IReadOnlyDictionary<string, Course> Courses => _courses;
-        public IReadOnlyDictionary<int, Group> Groups => _groups;
-        public IReadOnlyList<Teacher> Teachers => _teachers;
+        public IReadOnlyDictionary<string, Course> Courses => new ReadOnlyDictionary<string, Course>(_courses);
+        public IReadOnlyDictionary<int, Group> Groups => new ReadOnlyDictionary<int, Group>(_groups);
+        public IReadOnlyList<Teacher> Teachers => _teachers.AsReadOnly();
 
         /// <summary>
         /// Валидация пользовательских данных.
@@ -111,6 +112,10 @@ namespace StudentGrades
             {
                 return false;
             }
+            if (!_students.Contains(student))
+            {
+                return false;
+            }
             student.AddGroup(group);
             group.AddStudent(student);
             return true;
@@ -159,9 +164,9 @@ namespace StudentGrades
             {
                 throw new ArgumentException("Курс не зарегистрирован в школе", nameof(course));
             }
-            if(teacher == null || !_teachers.Contains(teacher))
+            if (teacher == null || !_teachers.Contains(teacher))
             {
-                throw new ArgumentException("Преподаватель не зарегистрирован в школе" ,nameof(teacher));
+                throw new ArgumentException("Преподаватель не зарегистрирован в школе", nameof(teacher));
             }
             //Создаем группу в конструкторе
             var group = new Group(course, teacher, totalPlaces);
@@ -261,6 +266,10 @@ namespace StudentGrades
                 return false;
             }
             if (!group.EnrolledStudents.Contains(student) || !_groups.ContainsKey(group.Id))
+            {
+                return false;
+            }
+            if (!_students.Contains(student))
             {
                 return false;
             }

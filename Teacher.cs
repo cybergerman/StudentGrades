@@ -17,7 +17,7 @@ namespace StudentGrades
         /// <summary>
         /// Группы, которые ведёт преподаватель.
         /// </summary>
-        public IReadOnlyList<Group> TaughtGroups => _taughtGroups;
+        public IReadOnlyList<Group> TaughtGroups => _taughtGroups.AsReadOnly();
 
         /// <summary>
         /// Связать преподавателя со списком групп,

@@ -60,7 +60,7 @@ namespace StudentGrades
         /// <summary>
         /// Список студентов зачисленных в группу.
         /// </summary>
-        public IReadOnlyList<Student> EnrolledStudents => _enrolledStudents;
+        public IReadOnlyList<Student> EnrolledStudents => _enrolledStudents.AsReadOnly();
 
         /// <summary>
         /// Связывание студента с группой. 
