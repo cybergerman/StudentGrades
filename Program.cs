@@ -2,9 +2,6 @@
 
 namespace StudentGrades
 {
-
-
-
     internal class Program
     {
 
@@ -22,33 +19,37 @@ namespace StudentGrades
             var teacher = school.RegisterTeacher("Анна Сергеевна", "anna@mail.ru", "qwerty123");
 
             // 3. Создание курса и группы
-            var math = new Course("Математика", "Основы алгебры");
-            var mathGroup = new Group(math, teacher, 10);
-            school.Groups.Add(mathGroup);
+            var math = school.CreateCourse("Математика", "Основы алгебры");
+            var mathGroup = school.CreateGroup(math, teacher, 10);
 
             // 4. Зачисление студентов в группу
-            mathGroup.EnrolledStudents.Add(ivanov);
-            mathGroup.EnrolledStudents.Add(petrov);
+            school.EnrollStudentToGroup(petrov, mathGroup);
+            school.EnrollStudentToGroup(ivanov, mathGroup);
 
             // 5. Добавление оценок через School (после добавления GradeList)
-            // Пока просто заглушка
-            // school.AddGrade(ivanov, mathGroup, 5);
-            // school.AddGrade(petrov, mathGroup, 4);
+            school.AddGrade(ivanov, mathGroup, 5);
+            school.AddGrade(petrov, mathGroup, 4);
 
-            // 6. Проверка входа
+            // 6. Вывод оценок
+            PrintGrades(school, ivanov, mathGroup);
+            PrintGrades(school, petrov, mathGroup);
+
+            // 7. Проверка входа
             var loggedUser = school.Authenticate("ivan@mail.ru", "qwerty123");
             if (loggedUser is Student)
+            {
                 Console.WriteLine("Иван вошёл как студент.");
+            }
             else if (loggedUser is Teacher)
+            {
                 Console.WriteLine("Иван вошёл как преподаватель (но это странно).");
-
+            }
             Console.WriteLine("Тест завершён.");
         }
 
         /// <summary>
         /// Заполняет школу тестовыми данными: студенты, преподаватели, курсы, группы.
         /// </summary>
-        /// <param name="school"></param>
         static void SeedData(School school)
         {
             //Студенты
@@ -62,132 +63,32 @@ namespace StudentGrades
             var danilSidorov = school.RegisterTeacher("Данил Сидоров", "danilsidorov@mail.ru", "qwerty123");
 
             //Курсы
-            
-            Course music = new Course("Музыка", "История музыки и нотная грамота");
-            Course english = new Course("Английский", "Грамматика и разговорная практика");
-            Course logic = new Course("Логика", "Основы формальной логики");
-            Course computer = new Course("Информатика", "Программирование и алгоритмы");
+
+            Course music = school.CreateCourse("Музыка", "История музыки и нотная грамота");
+            Course english = school.CreateCourse("Английский", "Грамматика и разговорная практика");
+            Course logic = school.CreateCourse("Логика", "Основы формальной логики");
+            Course computer = school.CreateCourse("Информатика", "Программирование и алгоритмы");
 
             //Группы
-            var logicGroup = new Group(logic, klichko, 10);
-            school.Groups.Add(logicGroup);
+            var logicGroup = school.CreateGroup(logic, klichko, 10);
 
-        }
-
-        public static int IsInRangeMenuSelection(int menuTopIndex)
-        {
-            int menuSelectionIndex;
-            while (true)
-            {
-                Console.WriteLine($"Выберите пункт меню от 1 до {menuTopIndex} включительно ");
-                string input = Console.ReadLine();
-                if (int.TryParse(input, out menuSelectionIndex))
-                {
-                    if (menuSelectionIndex >= 1 && menuSelectionIndex <= menuTopIndex)
-                    {
-                        return menuSelectionIndex;
-                    }
-                }
-                else
-                {
-                    Console.WriteLine("Неверный ввод");
-                }
-            }
-        }
-        /// <summary>
-        /// Проверка ввода
-        /// </summary>
-        /// <returns></returns>
-        public static string IsSuccessInput()
-        {
-            bool isSuccess = false;
-            string input = "";
-            while (!isSuccess)
-            {
-                input = Console.ReadLine();
-                if (input != null)
-                {
-                    isSuccess = true;
-
-                }
-                else
-                {
-                    Console.WriteLine("Недопустимое значение");
-                }
-
-            }
-            return input;
         }
 
         /// <summary>
-        /// Проверка ввода
+        /// Выводит оценки студента по предмету, либо сообщает что оценок нет.
         /// </summary>
-        /// <param name="input"></param>
-        /// <returns></returns>
-        public static bool IsValidInput(string input)
+        /// <param name="school">Школа.</param>
+        /// <param name="student">Студент.</param>
+        /// <param name="group">Группа.</param>
+        static void PrintGrades(School school, Student student, Group group)
         {
-            char[] invalidChars = { '$', '?', '%', '^', '&', '*' };
-            return input.Length >= 8 &&
-                   input.Length <= 16 &&
-                   input.IndexOfAny(invalidChars) < 0;
-
-        }
-
-        public static bool IsValidName(string name)
-        {
-            if (string.IsNullOrWhiteSpace(name))
+            var grades = school.GetGrades(student, group);
+            if (grades.Count == 0)
             {
-                return false;
+                Console.WriteLine($"{student.Name}: оценок нет");
+                return;
             }
-            if (name.Length < 2 || name.Length > 50)
-            {
-                return false;
-            }
-            // запрещённые символы: только буквы, пробелы, дефис, апостроф
-            foreach (char c in name)
-            {
-                if (!char.IsLetter(c) && c != ' ' && c != '-' && c != '\'')
-                {
-                    return false;
-                }
-
-            }
-            return true;
-        }
-        public static bool IsValidEmail(string email)
-        {
-            if (string.IsNullOrWhiteSpace(email))
-            {
-                return false;
-            }
-
-            // простая проверка: содержит @ и точку после @
-            int atIndex = email.IndexOf('@');
-            if (atIndex < 1)
-            {
-                return false;
-            }
-
-            int dotIndex = email.LastIndexOf('.');
-            if (dotIndex < atIndex + 2 || dotIndex == email.Length - 1)
-            {
-                return false;
-            }
-            return true;
-        }
-        public static bool IsValidPassword(string password)
-        {
-            if (string.IsNullOrWhiteSpace(password))
-            {
-                return false;
-            }
-            if (password.Length < 8 || password.Length > 20)
-            {
-                return false;
-            }
-            // запрещённые символы (пример)
-            char[] invalidChars = { '$', '?', '%', '^', '&', '*' };
-            return password.IndexOfAny(invalidChars) < 0;
+            Console.WriteLine($"{student.Name} ({group.Course.Name}): {string.Join(", ", grades)}");
         }
     }
 }

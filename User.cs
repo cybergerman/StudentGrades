@@ -1,28 +1,50 @@
 ﻿namespace StudentGrades
 {
+    /// <summary>
+    /// Пользователь по умолчанию. 
+    /// </summary>
     public class User
     {
+        //Статический счетчик
+        private static int _nextId = 1;
 
-        private static int nextId = 1;//Статический счетчик
+        /// <summary>
+        /// Идентификационный номер пользователя.
+        /// </summary>
         public int Id { get; private set; }
-        public string Name { get; set; }
+
+        /// <summary>
+        /// Имя пользователя.
+        /// </summary>
+        public string Name { get; private set; }
+
+        /// <summary>
+        /// email пользователя.
+        /// </summary>
         public string Email { get; private set; }
+
+        /// <summary>
+        /// Пароль пользователя.
+        /// </summary>
         public string Password { get; private set; }
-        //Создал виртуальное свойство, чтобы закрепить на практике
-        //Подробнее в заметке "Наследование"
 
-        public virtual string Role => "user";
+        /// <summary>
+        /// Роль пользователя.
+        /// </summary>
+        public virtual UserRole Role => UserRole.User;
 
-        //Конструктор для нового пользователя
+        /// <summary>
+        /// Пользовательский конструктор класса User.
+        /// </summary>
+        /// <param name="name">Имя пользователя.</param>
+        /// <param name="email">email пользователя.</param>
+        /// <param name="password">Пароль пользователя.</param>
         public User(string name, string email, string password)
         {
-            Id = nextId++;
+            Id = _nextId++;
             Name = name;
             Email = email;
             Password = password;
         }
-
-        //Пустой конструктор
-        public User() { }
     }
 }

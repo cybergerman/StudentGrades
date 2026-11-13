@@ -1,45 +1,84 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 
 namespace StudentGrades
 {
+    /// <summary>
+    /// Группа - предмет, преподаватель, кол-во мест. 
+    /// Студенты записываются в группы на интересующий их предмет.
+    /// </summary>
     public class Group
     {
+        private static int _nextId = 1;
 
-        public Group() { Id = nextId++; }
-
-        private static int nextId = 1;
+        /// <summary>
+        /// Идентификационный номер группы.
+        /// </summary>
         public int Id { get; private set; }
 
-        public Group(Course course, Teacher teacher, int totalPlaces)
+        /// <summary>
+        /// Пользовательский конструктор для инициализации
+        /// нового экземпляра Group
+        /// </summary>
+        /// <param name="course">Предмет группы</param>
+        /// <param name="teacher">Преподаватель группы</param>
+        /// <param name="totalPlaces">Всего мест в группе</param>
+        /// <exception cref="ArgumentException">Количество мест должно быть больше 0</exception>
+        /// <exception cref="ArgumentNullException">Поле не может быть пустым.</exception>
+        internal Group(Course course, Teacher teacher, int totalPlaces)
         {
-            Id = nextId++;
+            if (totalPlaces <= 0)
+            {
+                throw new ArgumentException("Количество мест должно быть больше 0", nameof(totalPlaces));
+            }
+            if (course == null)
+            {
+                throw new ArgumentNullException(nameof(course), "Поле не может быть пустым");
+            }
+            if (teacher == null)
+            {
+                throw new ArgumentNullException(nameof(teacher), "Поле не может быть пустым");
+            }
+            Id = _nextId++;
             Course = course;
             Teacher = teacher;
             TotalPlaces = totalPlaces;
         }
 
-        public int TotalPlaces { get; set; } = 5;
+        /// <summary>
+        /// Всего мест в группе.
+        /// </summary>
+        public int TotalPlaces { get; private set; }
 
-
+        /// <summary>
+        /// Свободные места в группе.
+        /// </summary>
         public int VacantPlaces => TotalPlaces - EnrolledStudents.Count;
-        /*Подробная запись
-         public int VacantPlaces
-            {
-                get { return TotalPlaces - EnrolledStudents.Count; }
-            }
-         */
-        //VacantPlaces - EnrolledStudents.Length = сколько свободных мест,
-        //тогда логичнее переименовать в "TotalPlaces
 
+        private List<Student> _enrolledStudents = new List<Student>();
 
-        //Список зачисленных студентов
-        public List<Student> EnrolledStudents { get; set; } = new List<Student>();
-        //Нужен метод  School.EnrollStudentToGroup для работы с этим списком 
+        /// <summary>
+        /// Список студентов зачисленных в группу.
+        /// </summary>
+        public IReadOnlyList<Student> EnrolledStudents => _enrolledStudents.AsReadOnly();
 
+        /// <summary>
+        /// Связывание студента с группой. 
+        /// Добавление студента в список зачисленных студентов.
+        /// </summary>        
+        internal void AddStudent(Student student)
+        {
+            _enrolledStudents.Add(student);
+        }
 
-        public Teacher Teacher { get; set; }
+        /// <summary>
+        /// Преподаватель группы.
+        /// </summary>
+        public Teacher Teacher { get; private set; }
 
-
-        public Course Course { get; set; }
+        /// <summary>
+        /// Предмет группы.
+        /// </summary>
+        public Course Course { get; private set; }
     }
 }

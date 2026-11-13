@@ -2,22 +2,42 @@
 
 namespace StudentGrades
 {
-
+    /// <summary>
+    /// Преподаватель. Основной пользователь системы.
+    /// Выставляет оценки студентам своей группы. 
+    /// </summary>
     public class Teacher : User
     {
-        
-        //Создал виртуальное свойство, чтобы закрепить на практике
-        public override string Role => "teacher";
+        /// <summary>
+        /// Роль.
+        /// </summary>
+        public override UserRole Role => UserRole.Teacher;
 
-        //Группы которые ведёт преподаватель.
-        public List<Group> TaughtGroups { get; set; } = new List<Group>();
+        private List<Group> _taughtGroups = new List<Group>();
+        /// <summary>
+        /// Группы, которые ведёт преподаватель.
+        /// </summary>
+        public IReadOnlyList<Group> TaughtGroups => _taughtGroups.AsReadOnly();
 
+        /// <summary>
+        /// Связать преподавателя со списком групп,
+        /// в которых он преподает.
+        /// </summary>
+        /// <param name="group">Группа, которую ведёт преподаватель.</param>
+        internal void AddTaughtGroup(Group group)
+        {
+            _taughtGroups.Add(group);
+        }
+
+        /// <summary>
+        /// Пользовательский конструктор, наследуемый от User.
+        /// </summary>
+        /// <param name="name">Имя</param>
+        /// <param name="email">email</param>
+        /// <param name="password">Пароль</param>
         public Teacher(string name, string email, string password) : base(name, email, password)
         {
             //Здесь можно добавить индивидуальные поля для Teacher
-            //
         }
-        
-        public Teacher() : base() { }
     }
 }

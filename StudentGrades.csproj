@@ -43,6 +43,8 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ConsoleInput.cs" />
+    <Compile Include="InputValidator.cs" />
     <Compile Include="Course.cs" />
     <Compile Include="GradeList.cs" />
     <Compile Include="Group.cs" />
@@ -52,6 +54,8 @@
     <Compile Include="Student.cs" />
     <Compile Include="Teacher.cs" />
     <Compile Include="User.cs" />
+    <Compile Include="UserData.cs" />
+    <Compile Include="UserRole.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

@@ -1,16 +1,25 @@
 ﻿namespace StudentGrades
 {
+    /// <summary>
+    /// Предметы, дисциплины, которые доступны в школе.
+    /// </summary>
     public class Course
     {
-        //название курса
-        public string Name { get; set; }
+        /// <summary>
+        /// Название курса(предмета).
+        /// </summary>
+        public string Name { get; private set; }
 
-        public string Description { get; set; }
+        /// <summary>
+        /// Описание курса(предмета).
+        /// </summary>
+        public string Description { get; private set; }
 
-        //конструктор по умолчанию
-        public Course() { }
-
-        //Ещё конструктор
+        /// <summary>
+        /// Пользовательский конструктор Course
+        /// </summary>
+        /// <param name="name">Название курса</param>
+        /// <param name="description">Описание курса</param>
         public Course(string name, string description)
         {
             Name = name;
