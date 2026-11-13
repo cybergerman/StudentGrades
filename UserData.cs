@@ -5,7 +5,6 @@
     /// </summary>
     public class UserData
     {
-
         /// <summary>
         /// Имя пользователя.
         /// </summary>

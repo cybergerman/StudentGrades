@@ -21,9 +21,36 @@ namespace StudentGrades
         private Dictionary<int, Group> _groups = new Dictionary<int, Group>();
         private GradeList _gradeList = new GradeList();
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
-        public IReadOnlyDictionary<string, Course> Courses => new ReadOnlyDictionary<string, Course>(_courses);
-        public IReadOnlyDictionary<int, Group> Groups => new ReadOnlyDictionary<int, Group>(_groups);
-        public IReadOnlyList<Teacher> Teachers => _teachers.AsReadOnly();
+
+        private readonly ReadOnlyDictionary<string, Course> _coursesReadOnly;
+        private readonly ReadOnlyDictionary<int, Group> _groupsReadOnly;
+        private readonly ReadOnlyCollection<Teacher> _teachersReadOnly;
+
+        /// <summary>
+        /// Инициализирует новый экземпляр школы.
+        /// Создает внутренние коллекции и настраивает доступ к ним только для чтения.
+        /// </summary>
+        public School()
+        {
+            _coursesReadOnly = new ReadOnlyDictionary<string, Course>(_courses);
+            _groupsReadOnly = new ReadOnlyDictionary<int, Group>(_groups);
+            _teachersReadOnly = _teachers.AsReadOnly();
+        }
+
+        /// <summary>
+        /// Словарь всех курсов школы (только для чтения).
+        /// </summary>
+        public IReadOnlyDictionary<string, Course> Courses => _coursesReadOnly;
+
+        /// <summary>
+        /// Словарь всех групп школы (только для чтения).
+        /// </summary>
+        public IReadOnlyDictionary<int, Group> Groups => _groupsReadOnly;
+
+        /// <summary>
+        /// Список всех преподавателей школы ( только для чтения).
+        /// </summary>
+        public IReadOnlyList<Teacher> Teachers => _teachersReadOnly;
 
         /// <summary>
         /// Валидация пользовательских данных.
@@ -33,7 +60,7 @@ namespace StudentGrades
         /// <returns>Новый пользователь</returns>
         private User RegisterUser(string name, string email, string password, UserRole role)
         {
-            //Если email != null обрезать, иначе вернуть null
+            name = name?.Trim();
             email = email?.Trim();
             User newUser = null;
             //1. Валидация 
@@ -61,7 +88,6 @@ namespace StudentGrades
             _usersByEmail[email] = newUser;
 
             return newUser;
-
         }
 
         /// <summary>
@@ -75,7 +101,6 @@ namespace StudentGrades
             {
                 return null;
             }
-
             return RegisterStudent(data.Name, data.Email, data.Password);
         }
 
@@ -103,7 +128,6 @@ namespace StudentGrades
             {
                 return false;
             }
-
             if (group.VacantPlaces < 1)
             {
                 return false;
@@ -145,7 +169,6 @@ namespace StudentGrades
             {
                 return null;
             }
-
             return RegisterTeacher(data.Name, data.Email, data.Password);
         }
 
@@ -210,15 +233,15 @@ namespace StudentGrades
         {
             if (!InputValidator.IsValidEmail(email))
             {
-                throw new ArgumentException("Ошибка. Введите email в формате: example@mail.ru");
+                throw new ArgumentException("Ошибка. Введите email в формате: example@mail.ru", nameof(email));
             }
             if (_usersByEmail.ContainsKey(email))
             {
-                throw new ArgumentException("Ошибка. Этот email уже зарегистрирован");
+                throw new ArgumentException("Ошибка. Этот email уже зарегистрирован", nameof(email));
             }
             if (!InputValidator.IsValidName(name))
             {
-                throw new ArgumentException("Ошибка. Введите имя в формате: Иван Иванов");
+                throw new ArgumentException("Ошибка. Введите имя в формате: Иван Иванов", nameof(name));
             }
             if (!InputValidator.IsValidPassword(password))
             {

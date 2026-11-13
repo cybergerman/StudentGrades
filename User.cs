@@ -16,7 +16,7 @@
         /// <summary>
         /// Имя пользователя.
         /// </summary>
-        public string Name { get; set; }
+        public string Name { get; private set; }
 
         /// <summary>
         /// email пользователя.

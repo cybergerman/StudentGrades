@@ -7,7 +7,6 @@ namespace StudentGrades
     /// </summary>
     public class GradeList
     {
-
         private Dictionary<Student, Dictionary<Group, List<int>>> _grades = new Dictionary<Student, Dictionary<Group, List<int>>>();
         
         /// <summary>

@@ -48,7 +48,6 @@ namespace StudentGrades
         /// <returns>Введённая строка, или null если ввод прерван.</returns>
         public static string GetNonEmptyString()
         {
-
             while (true)
             {
                 string input = Console.ReadLine();
@@ -62,7 +61,6 @@ namespace StudentGrades
                 }
                 Console.WriteLine("Недопустимое значение");
             }
-
         }
 
         /// <summary>
@@ -179,7 +177,5 @@ namespace StudentGrades
             }
             return new UserData(name, email, password);
         }
-
-
     }
 }
