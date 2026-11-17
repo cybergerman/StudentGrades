@@ -18,7 +18,7 @@ namespace StudentGrades
             int menuSelectionIndex;
             while (true)
             {
-                Console.WriteLine($"Выберите пункт меню от 1 до {menuTopIndex} включительно ");
+                Console.WriteLine($"Выберите пункт меню от 0 до {menuTopIndex} включительно ");
                 string input = Console.ReadLine();
                 if (input == null)
                 {
@@ -26,7 +26,7 @@ namespace StudentGrades
                 }
                 if (int.TryParse(input, out menuSelectionIndex))
                 {
-                    if (menuSelectionIndex >= 1 && menuSelectionIndex <= menuTopIndex)
+                    if (menuSelectionIndex >= 0 && menuSelectionIndex <= menuTopIndex)
                     {
                         return menuSelectionIndex;
                     }
@@ -66,10 +66,8 @@ namespace StudentGrades
         /// <summary>
         /// Запрос пользователя ввести email для регистрации.
         /// </summary>
-        /// <param name="usersByEmail">Словарь email - пользователь
-        /// для проверки дубликатов.</param>  
         /// <returns>Email или null, если ввод прерван.</returns>
-        public static string AskEmail(IReadOnlyDictionary<string, User> usersByEmail)
+        public static string AskEmail()
         {
             string email, input;
             do
@@ -81,35 +79,6 @@ namespace StudentGrades
                     return null;
                 }
                 email = input.Trim();
-                while (usersByEmail.ContainsKey(email))
-                {
-                    Console.WriteLine("Этот адрес уже используется в системе");
-                    Console.WriteLine("1. Ввести другой email");
-                    Console.WriteLine("2. Прервать регистрацию");
-                    input = Console.ReadLine();
-                    if (input == null)
-                    {
-                        return null;
-                    }
-                    switch (input)
-                    {
-                        case "1":
-                            Console.WriteLine("Введите email");
-                            input = Console.ReadLine();
-                            if (input == null)
-                            {
-                                return null;
-                            }
-                            email = input.Trim();
-                            break;
-                        case "2":
-                            return null;
-                        default:
-                            Console.WriteLine("Неверный ввод");
-                            break;
-                    }
-                }
-
             }
             while (!InputValidator.IsValidEmail(email));
 
@@ -131,6 +100,7 @@ namespace StudentGrades
                 {
                     return null;
                 }
+                name = name.Trim();
             } while (!InputValidator.IsValidName(name));
 
             return name;
@@ -158,9 +128,9 @@ namespace StudentGrades
         /// Запрос регистрационных пользовательских данных в одном методе.
         /// </summary>
         /// <returns>Данные пользователя или null, если ввод прерван.</returns>
-        public static UserData AskUserData(IReadOnlyDictionary<string, User> usersByEmail)
+        public static UserData AskUserData()
         {
-            string email = AskEmail(usersByEmail);
+            string email = AskEmail();
             if (email == null)
             {
                 return null;

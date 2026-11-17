@@ -1,13 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
 namespace StudentGrades
 {
     /// <summary>
-    /// Меню
+    /// Меню пользователя
     /// </summary>
     internal class Application
     {
@@ -99,7 +94,43 @@ namespace StudentGrades
         /// </summary>
         private void Register()
         {
+            Console.Clear();
+            Console.WriteLine("---РЕГИСТРАЦИЯ---");
+            Console.WriteLine("Кого вы хотите зарегистрировать");
+            Console.WriteLine("1. Студента ");
+            Console.WriteLine("2. Преподавателя");
+            Console.WriteLine("0. Отмена");
 
+            int? roleChoice = ConsoleInput.ReadMenuChoice(2);
+            if(roleChoice == null || roleChoice == 0)
+            {
+                return;
+            }
+
+            UserData registrationData = ConsoleInput.AskUserData();
+            if (registrationData == null)
+            {
+                return;
+            }
+
+            try
+            {
+                if(roleChoice == 1)
+                {
+                    _school.RegisterStudent(registrationData.Name, registrationData.Email, registrationData.Password);
+                    Console.WriteLine("\n Студент успешно зарегистрирован!");
+                }
+                else if (roleChoice == 2)
+                {
+                    _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password);
+                    Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
+                }
+            }
+            catch(ArgumentException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
+            Console.ReadKey();
         }
 
         /// <summary>
@@ -142,6 +173,15 @@ namespace StudentGrades
         {
             Console.WriteLine($"Привет, преподаватель {teacher.Name}");
             Console.ReadKey();
+            /* Преподаватель: смотрит группы, ставит оценки
+             * 1) Выбрать группу
+             * foreach var(group in teacher.TaughtGroup
+             * 2) Выбрать студента
+             * 3) поставить оценку
+             * 4) посмотреть все оценки группы
+             * 5) посмотреть среднюю успеваемость
+             *              
+             */
         }
 
         /// <summary>

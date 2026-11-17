@@ -88,22 +88,7 @@ namespace StudentGrades
             _usersByEmail[email] = newUser;
 
             return newUser;
-        }
-
-        /// <summary>
-        /// Вызов ввода и валидации для регистрации студента.
-        /// </summary>
-        /// <returns>Вызывает метод регистрации и передаёт ему аргументы</returns>
-        public Student RegisterStudent()
-        {
-            UserData data = ConsoleInput.AskUserData(_usersByEmail);
-            if (data == null)
-            {
-                return null;
-            }
-            return RegisterStudent(data.Name, data.Email, data.Password);
-        }
-
+        }        
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
@@ -154,22 +139,6 @@ namespace StudentGrades
         public Teacher RegisterTeacher(string name, string email, string password)
         {
             return RegisterUser(name, email, password, UserRole.Teacher) as Teacher;
-        }
-
-        /// <summary>
-        /// Регистрация преподавателя.
-        /// Вызов метода для ввода пользовательских данных
-        /// </summary>
-        /// <returns>Вызов метода регистрации преподавателя с проверенными аргументами,
-        /// или null</returns>
-        public Teacher RegisterTeacher()
-        {
-            UserData data = ConsoleInput.AskUserData(_usersByEmail);
-            if (data == null)
-            {
-                return null;
-            }
-            return RegisterTeacher(data.Name, data.Email, data.Password);
         }
 
         /// <summary>
