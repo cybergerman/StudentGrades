@@ -102,7 +102,7 @@ namespace StudentGrades
             Console.WriteLine("0. Отмена");
 
             int? roleChoice = ConsoleInput.ReadMenuChoice(2);
-            if(roleChoice == null || roleChoice == 0)
+            if (roleChoice == null || roleChoice == 0)
             {
                 return;
             }
@@ -115,7 +115,7 @@ namespace StudentGrades
 
             try
             {
-                if(roleChoice == 1)
+                if (roleChoice == 1)
                 {
                     _school.RegisterStudent(registrationData.Name, registrationData.Email, registrationData.Password);
                     Console.WriteLine("\n Студент успешно зарегистрирован!");
@@ -126,7 +126,7 @@ namespace StudentGrades
                     Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
                 }
             }
-            catch(ArgumentException ex)
+            catch (ArgumentException ex)
             {
                 Console.WriteLine(ex.Message);
             }
@@ -171,17 +171,58 @@ namespace StudentGrades
         /// <param name="teacher">Зарегистрированный преподаватель</param>
         private void ShowTeacherMenu(Teacher teacher)
         {
-            Console.WriteLine($"Привет, преподаватель {teacher.Name}");
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine($"Привет, преподаватель {teacher.Name}");
+                Console.WriteLine("1. Мои группы (управление оценками).");
+                Console.WriteLine("0. Выйти из аккаунта. ");
+
+                int? choice = ConsoleInput.ReadMenuChoice(1);
+
+                if (choice == null || choice == 0)
+                {
+                    return;
+                }
+                if (choice == 1)
+                {
+                    ShowTaughtGroups(teacher);
+                }                                
+            }
+        }
+
+        /// <summary>
+        /// Показать группы преподавателя
+        /// </summary>
+        /// <param name="teacher">Преподаватель, прошедший Login</param>
+        private void ShowTaughtGroups(Teacher teacher)
+        {
+            if (teacher.TaughtGroups.Count == 0)
+            {
+                Console.WriteLine("У вас ещё нет своих групп");
+                Console.ReadKey();
+                return;
+            }
+            for (int i = 0; i < teacher.TaughtGroups.Count; i++)
+            {
+                Group group = teacher.TaughtGroups[i];
+                Console.WriteLine($"{i + 1}. {group.Course.Name} (Группа #{group.Id})");
+            }
+
+            Console.WriteLine("0. Назад");
+
+            int? choice = ConsoleInput.ReadMenuChoice(teacher.TaughtGroups.Count);
+
+            if (choice == null || choice == 0)
+            {
+                return;
+            }
+
+            Group selectedGroup = teacher.TaughtGroups[choice.Value - 1];
+
+            Console.WriteLine($"\nВыбрана группа: {selectedGroup.Course.Name} (Группа #{selectedGroup.Id})");
+            Console.WriteLine("Нажмите любую клавишу для перехода к студентам");
             Console.ReadKey();
-            /* Преподаватель: смотрит группы, ставит оценки
-             * 1) Выбрать группу
-             * foreach var(group in teacher.TaughtGroup
-             * 2) Выбрать студента
-             * 3) поставить оценку
-             * 4) посмотреть все оценки группы
-             * 5) посмотреть среднюю успеваемость
-             *              
-             */
         }
 
         /// <summary>
