@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 namespace StudentGrades
 {
     /// <summary>
@@ -159,8 +161,7 @@ namespace StudentGrades
                 }
                 else if (choice == 2)
                 {
-                    Console.WriteLine("Функция в разработке. Нажмите любую клавишу...");
-                    Console.ReadKey();
+                    EnrollStudentToCourse(student);
                 }
             }
         }
@@ -250,10 +251,15 @@ namespace StudentGrades
             foreach (var group in student.Groups)
             {
                 var grades = _school.GetGrades(student, group);
+                string gradeText = "оценок нет";
+                string averageText = "";
 
-                string gradeText = grades.Count > 0 ? string.Join(", ", grades) : "оценок нет";
-
-                Console.WriteLine($"Предмет {group.Course.Name} | Оценки: {gradeText}");
+                if (grades.Count > 0)
+                {
+                    gradeText = string.Join(", ", grades);
+                    averageText = $" | Средний балл: {grades.Average():F1}";
+                }
+                Console.WriteLine($"Группа #{group.Id} | Предмет {group.Course.Name} | Оценки: {gradeText}{averageText}");
             }
 
             Console.WriteLine("Нажмите любую клавишу для возврата");
@@ -318,7 +324,7 @@ namespace StudentGrades
             Console.WriteLine($"Студент: {student.Name}");
             Console.WriteLine($"Предмет: {group.Course.Name} (Группа #{group.Id})");
 
-            int? grade = ConsoleInput.ReadMenuChoice(5,2,"Введите оценку");
+            int? grade = ConsoleInput.ReadMenuChoice(5, 2, "Введите оценку");
 
             if (grade == null || grade == 0)
             {
@@ -337,6 +343,60 @@ namespace StudentGrades
                 Console.WriteLine("\n Ошибка: не удалось выставить оценку. Оценка должна быть от 2 до 5");
                 Console.ReadKey();
             }
+        }
+
+        /// <summary>
+        /// Записать студента на курс
+        /// </summary>
+        /// <param name="student">Студент после Login</param>
+        private void EnrollStudentToCourse(Student student)
+        {
+            Console.Clear();
+            Console.WriteLine("---ДОСТУПНЫЕ КУРСЫ---");
+
+            List<Group> availableGroups = new List<Group>();
+            // Посмотреть список всех групп(кроме тех в которых студент уже учится)
+            foreach (var group in _school.Groups.Values)
+            {
+                if (!student.Groups.Contains(group) && group.VacantPlaces > 0)
+                {
+                    availableGroups.Add(group);
+                }
+            }
+
+            if (availableGroups.Count == 0)
+            {
+                Console.WriteLine("Нет доступных курсов со свободными местами");
+                Console.ReadKey();
+                return;
+            }
+
+            for (int i = 0; i < availableGroups.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {availableGroups[i].Course.Name} (Группа #{availableGroups[i].Id})");
+                Console.WriteLine($"   Описание: {availableGroups[i].Course.Description}");
+            }
+
+            int? choice = ConsoleInput.ReadMenuChoice(availableGroups.Count, 1, "Выберите курс для записи");
+
+            if (choice == null || choice == 0)
+            {
+                return;
+            }
+
+            var selectedGroup = availableGroups[choice.Value - 1];
+            if (_school.EnrollStudentToGroup(student, selectedGroup))
+            {
+                Console.WriteLine($"Вы успешно зачислены на курс {selectedGroup.Course.Name}");
+            }
+            else
+            {
+                Console.WriteLine("Нет свободных мест");
+            }
+
+            Console.WriteLine("Нажмите любую клавишу для возврата...");
+            Console.ReadKey();
+            return;
         }
 
     }
