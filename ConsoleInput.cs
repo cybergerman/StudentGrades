@@ -13,12 +13,20 @@ namespace StudentGrades
         /// </summary>
         /// <param name="menuTopIndex">Верхняя граница меню (включительно).</param>
         /// <returns>Выбранный пункт меню или null, если ввод был прерван. </returns>
-        public static int? ReadMenuChoice(int menuTopIndex)
+        public static int? ReadMenuChoice(int menuTopIndex, int menuLowIndex = 1, string prompt = "Выберите пункт меню")
         {
             int menuSelectionIndex;
             while (true)
             {
-                Console.WriteLine($"Выберите пункт меню от 0 до {menuTopIndex} включительно ");
+                if (menuLowIndex == menuTopIndex)
+                {
+                    Console.WriteLine($"{prompt} (нажмите {menuTopIndex} для выбора, 0 - выход): ");
+                }
+                else
+                {
+                    Console.WriteLine($"{prompt} от {menuLowIndex} до {menuTopIndex} включительно(0 - выход): ");
+                }
+
                 string input = Console.ReadLine();
                 if (input == null)
                 {
@@ -26,13 +34,17 @@ namespace StudentGrades
                 }
                 if (int.TryParse(input, out menuSelectionIndex))
                 {
-                    if (menuSelectionIndex >= 0 && menuSelectionIndex <= menuTopIndex)
+                    if (menuSelectionIndex == 0)
+                    {
+                        return 0;
+                    }
+                    if (menuSelectionIndex >= menuLowIndex && menuSelectionIndex <= menuTopIndex)
                     {
                         return menuSelectionIndex;
                     }
                     else
                     {
-                        Console.WriteLine("Неверный ввод. Число вне диапазона.");
+                        Console.WriteLine($"Неверный ввод. Число вне диапазона (ожидается от {menuLowIndex} до {menuTopIndex})");
                     }
                 }
                 else

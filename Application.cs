@@ -187,22 +187,27 @@ namespace StudentGrades
                 if (choice == 1)
                 {
                     ShowTaughtGroups(teacher);
-                }                                
+                }
             }
         }
 
         /// <summary>
-        /// Показать группы преподавателя
+        /// Показать преподавателю его группы
         /// </summary>
         /// <param name="teacher">Преподаватель, прошедший Login</param>
         private void ShowTaughtGroups(Teacher teacher)
         {
+            Console.Clear();
+            Console.WriteLine("---МОИ ГРУППЫ");
+
             if (teacher.TaughtGroups.Count == 0)
             {
                 Console.WriteLine("У вас ещё нет своих групп");
                 Console.ReadKey();
                 return;
             }
+
+            // 1. Выводим список
             for (int i = 0; i < teacher.TaughtGroups.Count; i++)
             {
                 Group group = teacher.TaughtGroups[i];
@@ -211,6 +216,7 @@ namespace StudentGrades
 
             Console.WriteLine("0. Назад");
 
+            // 2. Запрашиваем выбор
             int? choice = ConsoleInput.ReadMenuChoice(teacher.TaughtGroups.Count);
 
             if (choice == null || choice == 0)
@@ -218,15 +224,14 @@ namespace StudentGrades
                 return;
             }
 
+            // 3. Получаем группу
             Group selectedGroup = teacher.TaughtGroups[choice.Value - 1];
 
-            Console.WriteLine($"\nВыбрана группа: {selectedGroup.Course.Name} (Группа #{selectedGroup.Id})");
-            Console.WriteLine("Нажмите любую клавишу для перехода к студентам");
-            Console.ReadKey();
+            ShowGroupStudents(selectedGroup);
         }
 
         /// <summary>
-        /// Показать оценки студента.
+        /// Показать студенту его оценки
         /// </summary>
         /// <param name="student">Зарегистрированный студент</param>
         private void ShowStudentGrades(Student student)
@@ -255,6 +260,84 @@ namespace StudentGrades
             Console.ReadKey();
         }
 
+        /// <summary>
+        /// Отобразить студентов группы
+        /// </summary>
+        /// <param name="group">Группа преподавателя</param>
+        private void ShowGroupStudents(Group group)
+        {
+            // 1. Проверка на пустоту
+            if (group.EnrolledStudents.Count == 0)
+            {
+                Console.WriteLine("В этой группе пока нет студентов");
+                Console.WriteLine("Нажмите любую клавишу для возврата...");
+                Console.ReadKey();
+                return;
+            }
+
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine($"---СТУДЕНТЫ ГРУППЫ {group.Course.Name} (Группа # {group.Id})");
+                // 2. Вывод списка оценок
+                for (int i = 0; i < group.EnrolledStudents.Count; i++)
+                {
+                    Student student = group.EnrolledStudents[i];
+                    var studentGrades = _school.GetGrades(student, group);
+
+                    // Формируем красивую строку оценок
+                    string gradesText = studentGrades.Count > 0 ? string.Join(", ", studentGrades) : "оценок нет";
+                    Console.WriteLine($"{i + 1}. {student.Name} | Оценки: {gradesText}");
+                }
+                Console.WriteLine("\n0. Назад");
+
+                // 3. Меню выбора
+                int? choice = ConsoleInput.ReadMenuChoice(group.EnrolledStudents.Count);
+                if (choice == null || choice == 0)
+                {
+                    return;// Возврат в список групп
+                }
+
+                // 4. Получаем выбранного студента
+                Student selectedStudent = group.EnrolledStudents[choice.Value - 1];
+
+                //5. Выставляем оценку студенту
+                GradeStudent(group, selectedStudent);
+            }
+        }
+
+        /// <summary>
+        /// Выставить оценку студенту
+        /// </summary>
+        /// <param name="group">Группа преподавателя</param>
+        /// <param name="student">Студент группы</param>
+        private void GradeStudent(Group group, Student student)
+        {
+            Console.Clear();
+            Console.WriteLine("---ВЫСТАВЛЕНИЕ ОЦЕНКИ---");
+            Console.WriteLine($"Студент: {student.Name}");
+            Console.WriteLine($"Предмет: {group.Course.Name} (Группа #{group.Id})");
+
+            int? grade = ConsoleInput.ReadMenuChoice(5,2,"Введите оценку");
+
+            if (grade == null || grade == 0)
+            {
+                return;
+            }
+
+            bool isSuccess = _school.AddGrade(student, group, grade.Value);
+
+            if (isSuccess)
+            {
+                Console.WriteLine("\n Оценка успешно выставлена");
+                Console.ReadKey();
+            }
+            else
+            {
+                Console.WriteLine("\n Ошибка: не удалось выставить оценку. Оценка должна быть от 2 до 5");
+                Console.ReadKey();
+            }
+        }
 
     }
 }
