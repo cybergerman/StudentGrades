@@ -65,7 +65,7 @@ namespace StudentGrades
             }
 
             Console.Write("Пароль: ");
-            string password = ConsoleInput.GetNonEmptyString();
+            string password = ConsoleInput.GetHiddenPassword();
             if (password == null)
             {
                 return;
@@ -96,43 +96,52 @@ namespace StudentGrades
         /// </summary>
         private void Register()
         {
-            Console.Clear();
-            Console.WriteLine("---РЕГИСТРАЦИЯ---");
-            Console.WriteLine("Кого вы хотите зарегистрировать");
-            Console.WriteLine("1. Студента ");
-            Console.WriteLine("2. Преподавателя");
-            Console.WriteLine("0. Отмена");
-
-            int? roleChoice = ConsoleInput.ReadMenuChoice(2);
-            if (roleChoice == null || roleChoice == 0)
+            while (true)
             {
-                return;
-            }
+                Console.Clear();
+                Console.WriteLine("---РЕГИСТРАЦИЯ---");
+                Console.WriteLine("Кого вы хотите зарегистрировать");
+                Console.WriteLine("1. Студента ");
+                Console.WriteLine("2. Преподавателя");
+                Console.WriteLine("0. Отмена");
 
-            UserData registrationData = ConsoleInput.AskUserData();
-            if (registrationData == null)
-            {
-                return;
-            }
-
-            try
-            {
-                if (roleChoice == 1)
+                int? roleChoice = ConsoleInput.ReadMenuChoice(2);
+                if (roleChoice == null || roleChoice == 0)
                 {
-                    _school.RegisterStudent(registrationData.Name, registrationData.Email, registrationData.Password);
-                    Console.WriteLine("\n Студент успешно зарегистрирован!");
+                    return;
                 }
-                else if (roleChoice == 2)
+
+                UserData registrationData = ConsoleInput.AskUserData();
+                if (registrationData == null)
                 {
-                    _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password);
-                    Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
+                    return;
                 }
+
+                try
+                {
+                    if (roleChoice == 1)
+                    {
+                        _school.RegisterStudent(registrationData.Name, registrationData.Email, registrationData.Password);
+                        Console.WriteLine("\n Студент успешно зарегистрирован!");
+                    }
+                    else if (roleChoice == 2)
+                    {
+                        _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password);
+                        Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
+                    }
+
+                    Console.WriteLine("Нажмите любую клавишу для возврата в меню...");
+                    Console.ReadKey();
+                    return;
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine(ex.Message);
+                    Console.WriteLine("Нажмите любую клавишу, чтобы попробовать снова...");
+                    Console.ReadKey();
+                }
+                
             }
-            catch (ArgumentException ex)
-            {
-                Console.WriteLine(ex.Message);
-            }
-            Console.ReadKey();
         }
 
         /// <summary>
@@ -198,37 +207,40 @@ namespace StudentGrades
         /// <param name="teacher">Преподаватель, прошедший Login</param>
         private void ShowTaughtGroups(Teacher teacher)
         {
-            Console.Clear();
-            Console.WriteLine("---МОИ ГРУППЫ");
-
             if (teacher.TaughtGroups.Count == 0)
             {
+                Console.Clear();
                 Console.WriteLine("У вас ещё нет своих групп");
                 Console.ReadKey();
                 return;
             }
 
-            // 1. Выводим список
-            for (int i = 0; i < teacher.TaughtGroups.Count; i++)
+            while (true)
             {
-                Group group = teacher.TaughtGroups[i];
-                Console.WriteLine($"{i + 1}. {group.Course.Name} (Группа #{group.Id})");
+                Console.Clear();
+                Console.WriteLine("---МОИ ГРУППЫ");
+                // 1. Выводим список
+                for (int i = 0; i < teacher.TaughtGroups.Count; i++)
+                {                    
+                    Group group = teacher.TaughtGroups[i];
+                    Console.WriteLine($"{i + 1}. {group.Course.Name} (Группа #{group.Id})");
+                }
+
+                Console.WriteLine("0. Назад");
+
+                // 2. Запрашиваем выбор
+                int? choice = ConsoleInput.ReadMenuChoice(teacher.TaughtGroups.Count);
+
+                if (choice == null || choice == 0)
+                {
+                    return;
+                }
+
+                // 3. Получаем группу
+                Group selectedGroup = teacher.TaughtGroups[choice.Value - 1];
+
+                ShowGroupStudents(teacher, selectedGroup);
             }
-
-            Console.WriteLine("0. Назад");
-
-            // 2. Запрашиваем выбор
-            int? choice = ConsoleInput.ReadMenuChoice(teacher.TaughtGroups.Count);
-
-            if (choice == null || choice == 0)
-            {
-                return;
-            }
-
-            // 3. Получаем группу
-            Group selectedGroup = teacher.TaughtGroups[choice.Value - 1];
-
-            ShowGroupStudents(teacher, selectedGroup);
         }
 
         /// <summary>

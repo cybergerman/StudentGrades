@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace StudentGrades
+﻿namespace StudentGrades
 {
     /// <summary>
     /// Заполнение школы тестовыми данными
@@ -12,7 +6,7 @@ namespace StudentGrades
     internal class DataSeeder
     {
         public static void Seed(School school)
-        {
+        {            
             //Студенты
             var chirkov = school.RegisterStudent("ярослав чирков", "chirkov@mail.ru", "chirkovstud");
             var ivanov = school.RegisterStudent("Иван Иванов", "ivan@mail.ru", "qwerty123");

@@ -81,20 +81,28 @@ namespace StudentGrades
         /// <returns>Email или null, если ввод прерван.</returns>
         public static string AskEmail()
         {
-            string email, input;
-            do
+            while (true)
             {
-                Console.WriteLine("Введите адрес электронной почты в формате example@mail.ru");
-                input = Console.ReadLine();
-                if (input == null)
+                Console.WriteLine("Введите email в формате example@mail.ru (0 - отмена): ");
+                string input = Console.ReadLine();
+
+                if(input == null)
                 {
                     return null;
                 }
-                email = input.Trim();
-            }
-            while (!InputValidator.IsValidEmail(email));
+                
+                if(input.Trim() == "0")
+                {
+                    return null;
+                }
 
-            return email;
+                string email = input.Trim();
+                if (InputValidator.IsValidEmail(email))
+                {
+                    return email;
+                }
+                Console.WriteLine("Ошибка: неверный формат email.");
+            }
         }
 
         /// <summary>
@@ -102,20 +110,29 @@ namespace StudentGrades
         /// </summary>        
         public static string AskName()
         {
-            string name;
-            do
+            while (true)
             {
-                Console.WriteLine("Введите своё имя в формате: Иван Иванов.");
+                Console.WriteLine("Введите ваше имя в формате Иван Иванов (0 - отмена).");
                 Console.WriteLine("Имя от 6 до 25 символов. Не используйте спецсимволы.");
-                name = Console.ReadLine();
-                if (name == null)
+                string input = Console.ReadLine();
+
+                if (input == null)
                 {
                     return null;
                 }
-                name = name.Trim();
-            } while (!InputValidator.IsValidName(name));
 
-            return name;
+                if(input.Trim() == "0")
+                {
+                    return null;
+                }
+
+                string name = input.Trim();
+                if (InputValidator.IsValidName(name))
+                {
+                    return name;
+                }
+                Console.WriteLine("Ошибка: неверный формат имени.");
+            }
         }
 
         /// <summary>
@@ -126,11 +143,16 @@ namespace StudentGrades
             string password;
             do
             {
-                Console.WriteLine("Установите пароль в формате 8-20 символов. Запрещены символы $ ? % ^ & * @ #");
-                password = Console.ReadLine();
+                Console.WriteLine("Установите пароль в формате 8-20 символов. Запрещены символы $ ? % ^ & * @ # (Escape - отмена)");
+                password = GetHiddenPassword();
                 if (password == null)
                 {
                     return null;
+                }
+
+                if (!InputValidator.IsValidPassword(password))
+                {
+                    Console.WriteLine("Ошибка: пароль не соответствует требованиям. Попробуйте ещё раз.\n");
                 }
             } while (!InputValidator.IsValidPassword(password));
             return password;
@@ -158,6 +180,48 @@ namespace StudentGrades
                 return null;
             }
             return new UserData(name, email, password);
+        }
+
+        /// <summary>
+        /// Скрытый ввод пароля (символы заменяются на звездочки).
+        /// </summary>
+        /// <returns>Введённый пароль или null, если ввод прерван (Escape)</returns>
+        public static string GetHiddenPassword()
+        {
+            string password = "";
+            while (true)
+            {
+                ConsoleKeyInfo keyInfo = Console.ReadKey(true);
+
+                if (keyInfo.Key == ConsoleKey.Enter)
+                {
+                    if (string.IsNullOrWhiteSpace(password))
+                    {
+                        Console.WriteLine("Пароль не может быть пустым. Повторите ввод");
+                        continue;
+                    }
+                    Console.WriteLine();
+                    return password;
+                }
+                if (keyInfo.Key == ConsoleKey.Escape)
+                {
+                    Console.WriteLine();
+                    return null;
+                }
+                if (keyInfo.Key == ConsoleKey.Backspace)
+                {
+                    if (password.Length > 0)
+                    {
+                        // Стираем символ в строке password
+                        password = password.Substring(0, password.Length - 1);
+                        // Стираем символ(*) на экране ввода
+                        Console.Write("\b \b");
+                    }
+                    continue;
+                }
+                password += keyInfo.KeyChar;
+                Console.Write("*");
+            }
         }
     }
 }
