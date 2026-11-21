@@ -249,9 +249,10 @@ namespace StudentGrades
         /// </summary>
         /// <param name="student">Студент. Должен быть в списке EnrolledStudents. Не может быть пустым.</param>
         /// <param name="group">Группа(предмет). Должна быть в словаре _groups. Не может быть пустым</param>
-        /// <param name="grade">Оценка. Число от 2 до 5 включительно.</param>
+        /// <param name="teacher">Преподаватель группы.</param>
+        /// <param name="grade">Оценка. Число от 2 до 5 включительно.</param>        
         /// <returns>Результат добавления оценки студенту</returns>
-        public bool AddGrade(Student student, Group group, int grade)
+        public bool AddGrade(Student student, Group group, Teacher teacher, int grade)
         {
             if (student == null || group == null || grade < 2 || grade > 5)
             {
@@ -262,6 +263,10 @@ namespace StudentGrades
                 return false;
             }
             if (!_students.Contains(student))
+            {
+                return false;
+            }
+            if (group.Teacher != teacher)
             {
                 return false;
             }

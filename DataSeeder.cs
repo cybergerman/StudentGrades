@@ -48,8 +48,8 @@ namespace StudentGrades
 
 
             //Добавление оценок
-            school.AddGrade(ivanov, mathGroup1, 5);
-            school.AddGrade(petrov, mathGroup1, 4);
+            school.AddGrade(ivanov, mathGroup1,annaSergeevna, 5);
+            school.AddGrade(petrov, mathGroup1,annaSergeevna, 4);
         }
     }
 }

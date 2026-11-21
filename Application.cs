@@ -228,7 +228,7 @@ namespace StudentGrades
             // 3. Получаем группу
             Group selectedGroup = teacher.TaughtGroups[choice.Value - 1];
 
-            ShowGroupStudents(selectedGroup);
+            ShowGroupStudents(teacher, selectedGroup);
         }
 
         /// <summary>
@@ -269,8 +269,9 @@ namespace StudentGrades
         /// <summary>
         /// Отобразить студентов группы
         /// </summary>
+        /// <param name="teacher">Преподаватель группы.</param>
         /// <param name="group">Группа преподавателя</param>
-        private void ShowGroupStudents(Group group)
+        private void ShowGroupStudents(Teacher teacher, Group group)
         {
             // 1. Проверка на пустоту
             if (group.EnrolledStudents.Count == 0)
@@ -308,7 +309,7 @@ namespace StudentGrades
                 Student selectedStudent = group.EnrolledStudents[choice.Value - 1];
 
                 //5. Выставляем оценку студенту
-                GradeStudent(group, selectedStudent);
+                GradeStudent(group, selectedStudent, teacher);
             }
         }
 
@@ -317,7 +318,8 @@ namespace StudentGrades
         /// </summary>
         /// <param name="group">Группа преподавателя</param>
         /// <param name="student">Студент группы</param>
-        private void GradeStudent(Group group, Student student)
+        /// <param name="teacher">Преподаватель группы.</param>
+        private void GradeStudent(Group group, Student student, Teacher teacher)
         {
             Console.Clear();
             Console.WriteLine("---ВЫСТАВЛЕНИЕ ОЦЕНКИ---");
@@ -331,7 +333,7 @@ namespace StudentGrades
                 return;
             }
 
-            bool isSuccess = _school.AddGrade(student, group, grade.Value);
+            bool isSuccess = _school.AddGrade(student, group, teacher, grade.Value);
 
             if (isSuccess)
             {
