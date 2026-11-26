@@ -19,8 +19,8 @@ namespace StudentGrades
         /// <param name="name">Имя пользователя.</param>
         /// <param name="email">email пользователя</param>
         /// <param name="password">Пароль пользователя.</param>
-        public Student(string name, string email, string password)
-            : base(name, email, password)
+        public Student(string name, string email, string password, int? id = null)
+            : base(name, email, password,id)
         {
             // Если у Student есть свои поля, их можно инициализировать здесь
         }

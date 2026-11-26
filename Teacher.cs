@@ -35,7 +35,9 @@ namespace StudentGrades
         /// <param name="name">Имя</param>
         /// <param name="email">email</param>
         /// <param name="password">Пароль</param>
-        public Teacher(string name, string email, string password) : base(name, email, password)
+        /// <param name="id">Id для загрузки</param>
+        public Teacher(string name, string email, string password, int? id = null)
+            : base(name, email, password, id)
         {
             //Здесь можно добавить индивидуальные поля для Teacher
         }

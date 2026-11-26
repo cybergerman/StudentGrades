@@ -38,6 +38,11 @@ namespace StudentGrades
         }
 
         /// <summary>
+        /// Список студентов (только для чтения).
+        /// </summary>
+        public IReadOnlyList<Student> Students => _students.AsReadOnly();
+
+        /// <summary>
         /// Словарь всех курсов школы (только для чтения).
         /// </summary>
         public IReadOnlyDictionary<string, Course> Courses => _coursesReadOnly;
@@ -88,7 +93,7 @@ namespace StudentGrades
             _usersByEmail[email] = newUser;
 
             return newUser;
-        }        
+        }
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
@@ -291,6 +296,54 @@ namespace StudentGrades
                 return new List<int>();
             }
             return _gradeList.GetGrades(student, group);
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированного студента
+        /// </summary>
+        /// <param name="name">Имя зарегистрированного студента</param>
+        /// <param name="email">Почта зарегистрированного студента</param>
+        /// <param name="password">Пароль зарегистрированного студента</param>
+        /// <param name="id">id зарегистрированного студента</param>
+        /// <returns>Зарегистрированный студент</returns>
+        internal Student LoadStudent(string name, string email, string password, int id)
+        {
+            var student = new Student(name, email, password, id);
+            _students.Add(student);
+            _usersByEmail[email] = student;
+            return student;
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированного преподавателя
+        /// </summary>
+        /// <param name="name">Имя зарегистрированного преподавателя</param>
+        /// <param name="email">Почта зарегистрированного преподавателя</param>
+        /// <param name="password">Пароль зарегистрированного преподавателя</param>
+        /// <param name="id">id зарегистрированного преподавателя</param>
+        /// <returns>Зарегистрированный преподаватель</returns>
+        internal Teacher LoadTeacher(string name, string email, string password, int id)
+        {
+            var teacher = new Teacher(name, email, password, id);
+            _teachers.Add(teacher);
+            _usersByEmail[email] = teacher;
+            return teacher;
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированной группы
+        /// </summary>
+        /// <param name="course">Предмет зарегистрированной группы</param>
+        /// <param name="teacher">Преподаватель зарегистрированной группы</param>
+        /// <param name="totalPlaces">Всего мест</param>
+        /// <param name="id">id зарегистрированной группы</param>
+        /// <returns>Зарегистрированная группа</returns>
+        internal Group LoadGroup(Course course, Teacher teacher, int totalPlaces, int id)
+        {
+            var group = new Group(course, teacher, totalPlaces, id);
+            _groups.Add(group.Id, group);
+            teacher.AddTaughtGroup(group);
+            return group;
         }
     }
 }

@@ -23,9 +23,10 @@ namespace StudentGrades
         /// <param name="course">Предмет группы</param>
         /// <param name="teacher">Преподаватель группы</param>
         /// <param name="totalPlaces">Всего мест в группе</param>
+        /// <param name="id">Необязательный id, используется для сохранения/загрузки</param>
         /// <exception cref="ArgumentException">Количество мест должно быть больше 0</exception>
         /// <exception cref="ArgumentNullException">Поле не может быть пустым.</exception>
-        internal Group(Course course, Teacher teacher, int totalPlaces)
+        internal Group(Course course, Teacher teacher, int totalPlaces, int? id = null)
         {
             if (totalPlaces <= 0)
             {
@@ -39,7 +40,20 @@ namespace StudentGrades
             {
                 throw new ArgumentNullException(nameof(teacher), "Поле не может быть пустым");
             }
-            Id = _nextId++;
+
+            if (id.HasValue)
+            {
+                Id = id.Value;
+                if (_nextId <= Id)
+                {
+                    _nextId = Id + 1;
+                }
+            }
+            else
+            {
+                Id = _nextId++;
+            }
+
             Course = course;
             Teacher = teacher;
             TotalPlaces = totalPlaces;

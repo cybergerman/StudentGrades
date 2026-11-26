@@ -1,0 +1,174 @@
+﻿using System;
+using System.IO;
+using System.Text.Json;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json.Serialization;
+
+namespace StudentGrades
+{
+    /// <summary>
+    /// Хранение данных
+    /// </summary>
+    internal static class DataStorage
+    {
+        private const string FilePath = "school_data.json";
+
+        /// <summary>
+        /// Сохранение экземпляра школы в файл(Студенты, преподаватели, 
+        /// </summary>
+        /// <param name="school">Экземпляр школы, использованный в сессии</param>
+        public static void Save(School school)
+        {
+            var dto = new SchoolDto();
+
+            foreach (var student in school.Students)
+            {
+                dto.Students.Add(new StudentDto
+                {
+                    Id = student.Id,
+                    Name = student.Name,
+                    Email = student.Email,
+                    Password = student.Password,
+                    GroupsIds = student.Groups.Select(g => g.Id).ToList()
+                });
+            }
+
+            foreach (var teacher in school.Teachers)
+            {
+                dto.Teachers.Add(new TeacherDto
+                {
+                    Id = teacher.Id,
+                    Name = teacher.Name,
+                    Email = teacher.Email,
+                    Password = teacher.Password,
+                    TaughtGroupsIds = teacher.TaughtGroups.Select(g => g.Id).ToList()
+                });
+            }
+
+            foreach (var course in school.Courses.Values)
+            {
+                dto.Courses.Add(new CourseDto
+                {
+                    Name = course.Name,
+                    Description = course.Description,
+                });
+            }
+
+            foreach (var group in school.Groups.Values)
+            {
+                dto.Groups.Add(new GroupDto
+                {
+                    Id = group.Id,
+                    CourseName = group.Course.Name,
+                    TeacherId = group.Teacher.Id,
+                    TotalPlaces = group.TotalPlaces,
+                    EnrolledStudentIds = group.EnrolledStudents.Select(s => s.Id).ToList()
+                });
+            }
+
+            //Сохранение оценок
+            foreach (var student in school.Students)
+            {
+                foreach (var group in student.Groups)
+                {
+                    var grades = school.GetGrades(student, group);
+                    if (grades.Count > 0)
+                    {
+                        dto.Grades.Add(new GradeEntryDto
+                        {
+                            StudentId = student.Id,
+                            GroupId = group.Id,
+                            Grades = grades
+                        });
+                    }
+                }
+            }
+
+            var options = new JsonSerializerOptions { WriteIndented = true };
+            string json = JsonSerializer.Serialize(dto, options);
+            File.WriteAllText(FilePath, json);
+        }
+
+        /// <summary>
+        /// Загрузка экземпляра школы
+        /// </summary>
+        /// <returns>Экземпляр школы с сохраненными данными или null</returns>
+        public static School Load()
+        {
+            if (!File.Exists(FilePath))
+            {
+                return null;
+            }
+
+            string json = File.ReadAllText(FilePath);
+            var dto = JsonSerializer.Deserialize<SchoolDto>(json);
+
+            var school = new School();
+
+            //1. Восстанавливаем курсы
+            foreach (var courseDto in dto.Courses)
+            {
+                school.CreateCourse(courseDto.Name, courseDto.Description);
+            }
+
+            //2. Восстанавливаем учителей (пароль дефолтный, так как мы его не сохраняли)
+            foreach (var teacherDto in dto.Teachers)
+            {
+                school.LoadTeacher(teacherDto.Name, teacherDto.Email, teacherDto.Password, teacherDto.Id);
+            }
+
+            //3. Восстанавливаем студентов
+            foreach (var studentDto in dto.Students)
+            {
+                school.LoadStudent(studentDto.Name, studentDto.Email, studentDto.Password, studentDto.Id);
+            }
+
+            //4. Восстанавливаем группы и связи
+            foreach (var groupDto in dto.Groups)
+            {
+                // Ищем курс и учителя по их именам/id
+                var course = school.Courses[groupDto.CourseName];
+                var teacher = school.Teachers.FirstOrDefault(t => t.Id == groupDto.TeacherId);
+
+                if (course != null && teacher != null)
+                {
+                    var group = school.LoadGroup(course, teacher, groupDto.TotalPlaces, groupDto.Id);
+
+                    // Зачисляем студентов в эту группу.
+                    foreach (var studentId in groupDto.EnrolledStudentIds)
+                    {
+                        var student = school.Students.FirstOrDefault(s => s.Id == studentId);
+
+                        if (student != null)
+                        {
+                            school.EnrollStudentToGroup(student, group);
+                        }
+                    }
+                }
+
+
+            }
+
+            //5. Восстанавливаем оценки
+            foreach (var gradeDto in dto.Grades)
+            {
+                var student = school.Students.FirstOrDefault(s => s.Id == gradeDto.StudentId);
+                var group = school.Groups.Values.FirstOrDefault(g => g.Id == gradeDto.GroupId);
+
+                if (student != null && group != null)
+                {
+                    //Нужен преподаватель группы, потому что AddGrade проверяет принадлежность преподавателя к группе
+                    var teacher = group.Teacher;
+
+                    //
+                    foreach (var grade in gradeDto.Grades)
+                    {
+                        school.AddGrade(student, group, teacher, grade);
+                    }
+                }
+            }
+            return school;
+        }
+    }
+}
