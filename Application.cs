@@ -122,11 +122,13 @@ namespace StudentGrades
                     if (roleChoice == 1)
                     {
                         _school.RegisterStudent(registrationData.Name, registrationData.Email, registrationData.Password);
+                        DataStorage.Save(_school);
                         Console.WriteLine("\n Студент успешно зарегистрирован!");
                     }
                     else if (roleChoice == 2)
                     {
                         _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password);
+                        DataStorage.Save(_school);
                         Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
                     }
 
@@ -349,6 +351,7 @@ namespace StudentGrades
 
             if (isSuccess)
             {
+                DataStorage.Save(_school);
                 Console.WriteLine("\n Оценка успешно выставлена");
                 Console.ReadKey();
             }
@@ -401,6 +404,7 @@ namespace StudentGrades
             var selectedGroup = availableGroups[choice.Value - 1];
             if (_school.EnrollStudentToGroup(student, selectedGroup))
             {
+                DataStorage.Save(_school);
                 Console.WriteLine($"Вы успешно зачислены на курс {selectedGroup.Course.Name}");
             }
             else

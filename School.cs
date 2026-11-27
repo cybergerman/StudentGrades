@@ -22,6 +22,7 @@ namespace StudentGrades
         private GradeList _gradeList = new GradeList();
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
 
+        private readonly ReadOnlyCollection<Student> _studentsReadOnly;
         private readonly ReadOnlyDictionary<string, Course> _coursesReadOnly;
         private readonly ReadOnlyDictionary<int, Group> _groupsReadOnly;
         private readonly ReadOnlyCollection<Teacher> _teachersReadOnly;
@@ -32,6 +33,7 @@ namespace StudentGrades
         /// </summary>
         public School()
         {
+            _studentsReadOnly = _students.AsReadOnly();
             _coursesReadOnly = new ReadOnlyDictionary<string, Course>(_courses);
             _groupsReadOnly = new ReadOnlyDictionary<int, Group>(_groups);
             _teachersReadOnly = _teachers.AsReadOnly();
@@ -40,7 +42,7 @@ namespace StudentGrades
         /// <summary>
         /// Список студентов (только для чтения).
         /// </summary>
-        public IReadOnlyList<Student> Students => _students.AsReadOnly();
+        public IReadOnlyList<Student> Students => _studentsReadOnly;
 
         /// <summary>
         /// Словарь всех курсов школы (только для чтения).

@@ -6,7 +6,7 @@
     internal class DataSeeder
     {
         public static void Seed(School school)
-        {            
+        {
             //Студенты
             var chirkov = school.RegisterStudent("ярослав чирков", "chirkov@mail.ru", "chirkovstud");
             var ivanov = school.RegisterStudent("Иван Иванов", "ivan@mail.ru", "qwerty123");
@@ -42,8 +42,8 @@
 
 
             //Добавление оценок
-            school.AddGrade(ivanov, mathGroup1,annaSergeevna, 5);
-            school.AddGrade(petrov, mathGroup1,annaSergeevna, 4);
+            school.AddGrade(ivanov, mathGroup1, annaSergeevna, 5);
+            school.AddGrade(petrov, mathGroup1, annaSergeevna, 4);
         }
     }
 }

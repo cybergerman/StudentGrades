@@ -47,14 +47,14 @@
                 if (_nextId <= Id)
                 {
                     _nextId = Id + 1;
-                }                
+                }
             }
             else
             {
                 Id = _nextId++;
             }
 
-                Name = name;
+            Name = name;
             Email = email;
             Password = password;
         }

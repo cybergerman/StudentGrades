@@ -86,12 +86,12 @@ namespace StudentGrades
                 Console.WriteLine("Введите email в формате example@mail.ru (0 - отмена): ");
                 string input = Console.ReadLine();
 
-                if(input == null)
+                if (input == null)
                 {
                     return null;
                 }
-                
-                if(input.Trim() == "0")
+
+                if (input.Trim() == "0")
                 {
                     return null;
                 }
@@ -121,7 +121,7 @@ namespace StudentGrades
                     return null;
                 }
 
-                if(input.Trim() == "0")
+                if (input.Trim() == "0")
                 {
                     return null;
                 }
@@ -217,6 +217,10 @@ namespace StudentGrades
                         // Стираем символ(*) на экране ввода
                         Console.Write("\b \b");
                     }
+                    continue;
+                }
+                if (char.IsControl(keyInfo.KeyChar) && keyInfo.Key != ConsoleKey.Enter)
+                {
                     continue;
                 }
                 password += keyInfo.KeyChar;

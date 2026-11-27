@@ -1,9 +1,7 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using System.Text.Json;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text.Json.Serialization;
+using System;
 
 namespace StudentGrades
 {
@@ -30,7 +28,6 @@ namespace StudentGrades
                     Name = student.Name,
                     Email = student.Email,
                     Password = student.Password,
-                    GroupsIds = student.Groups.Select(g => g.Id).ToList()
                 });
             }
 
@@ -42,7 +39,6 @@ namespace StudentGrades
                     Name = teacher.Name,
                     Email = teacher.Email,
                     Password = teacher.Password,
-                    TaughtGroupsIds = teacher.TaughtGroups.Select(g => g.Id).ToList()
                 });
             }
 
@@ -102,7 +98,22 @@ namespace StudentGrades
             }
 
             string json = File.ReadAllText(FilePath);
-            var dto = JsonSerializer.Deserialize<SchoolDto>(json);
+            SchoolDto dto;
+
+            try
+            {
+                dto = JsonSerializer.Deserialize<SchoolDto>(json);
+            }
+            catch (JsonException)
+            {
+                Console.WriteLine("Ошибка: файл сохранения поврежден. Создаем новую школу.");
+                return null;
+            }
+
+            if (dto == null)
+            {
+                return null;
+            }
 
             var school = new School();
 
@@ -112,7 +123,7 @@ namespace StudentGrades
                 school.CreateCourse(courseDto.Name, courseDto.Description);
             }
 
-            //2. Восстанавливаем учителей (пароль дефолтный, так как мы его не сохраняли)
+            //2. Восстанавливаем учителей
             foreach (var teacherDto in dto.Teachers)
             {
                 school.LoadTeacher(teacherDto.Name, teacherDto.Email, teacherDto.Password, teacherDto.Id);
@@ -128,25 +139,26 @@ namespace StudentGrades
             foreach (var groupDto in dto.Groups)
             {
                 // Ищем курс и учителя по их именам/id
-                var course = school.Courses[groupDto.CourseName];
-                var teacher = school.Teachers.FirstOrDefault(t => t.Id == groupDto.TeacherId);
-
-                if (course != null && teacher != null)
+                if (school.Courses.TryGetValue(groupDto.CourseName, out var course))
                 {
-                    var group = school.LoadGroup(course, teacher, groupDto.TotalPlaces, groupDto.Id);
+                    var teacher = school.Teachers.FirstOrDefault(t => t.Id == groupDto.TeacherId);
 
-                    // Зачисляем студентов в эту группу.
-                    foreach (var studentId in groupDto.EnrolledStudentIds)
+                    if (teacher != null)
                     {
-                        var student = school.Students.FirstOrDefault(s => s.Id == studentId);
+                        var group = school.LoadGroup(course, teacher, groupDto.TotalPlaces, groupDto.Id);
 
-                        if (student != null)
+                        // Зачисляем студентов в эту группу.
+                        foreach (var studentId in groupDto.EnrolledStudentIds)
                         {
-                            school.EnrollStudentToGroup(student, group);
+                            var student = school.Students.FirstOrDefault(s => s.Id == studentId);
+
+                            if (student != null)
+                            {
+                                school.EnrollStudentToGroup(student, group);
+                            }
                         }
                     }
                 }
-
 
             }
 
@@ -170,5 +182,7 @@ namespace StudentGrades
             }
             return school;
         }
+
+
     }
 }
