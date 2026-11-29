@@ -7,6 +7,9 @@
     {
         public static void Seed(School school)
         {
+            //Администратор
+            var admin = school.RegisterAdmin("Главный админ", "admin@mail.ru", "admin123");
+
             //Студенты
             var chirkov = school.RegisterStudent("ярослав чирков", "chirkov@mail.ru", "chirkovstud");
             var ivanov = school.RegisterStudent("Иван Иванов", "ivan@mail.ru", "qwerty123");

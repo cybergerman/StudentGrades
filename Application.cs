@@ -89,6 +89,10 @@ namespace StudentGrades
             {
                 ShowTeacherMenu(teacher);
             }
+            else if (user is Admin admin)
+            {
+                ShowAdminMenu(admin);
+            }
         }
 
         /// <summary>
@@ -101,7 +105,7 @@ namespace StudentGrades
                 Console.Clear();
                 Console.WriteLine("---РЕГИСТРАЦИЯ---");
                 Console.WriteLine("Кого вы хотите зарегистрировать");
-                Console.WriteLine("1. Студента ");
+                Console.WriteLine("1. Студента");
                 Console.WriteLine("2. Преподавателя");
                 Console.WriteLine("0. Отмена");
 
@@ -142,10 +146,214 @@ namespace StudentGrades
                     Console.WriteLine("Нажмите любую клавишу, чтобы попробовать снова...");
                     Console.ReadKey();
                 }
-                
+
             }
         }
 
+        /// <summary>
+        /// Навигационное меню администратора.
+        /// </summary>
+        /// <param name="admin">Зарегистрированный администратор</param>
+        private void ShowAdminMenu(Admin admin)
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine($"=== ПАНЕЛЬ АДМИНИСТРАТОРА ({admin.Name}) ===");
+                Console.WriteLine("1. Управление курсами.");
+                Console.WriteLine("2. Управление группами.");
+                Console.WriteLine("0. Выйти из аккаунта.");
+
+                int? choice = ConsoleInput.ReadMenuChoice(2);
+
+                if (choice == null || choice == 0)
+                {
+                    return;
+                }
+                if (choice == 1)
+                {
+                    ShowAdminCoursesMenu();
+                }
+                else if (choice == 2)
+                {
+                    ShowAdminGroupsMenu();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Меню администрирования курсов
+        /// </summary>
+        private void ShowAdminCoursesMenu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("--- УПРАВЛЕНИЕ КУРСАМИ ---");
+
+                // Выводим существующие курсы
+                Console.WriteLine("Текущие курсы:");
+                foreach (var course in _school.Courses.Values)
+                {
+                    Console.WriteLine($"- {course.Name} ({course.Description})");
+                }
+                Console.WriteLine();
+
+                Console.WriteLine("1. Создать новый курс");
+                Console.WriteLine("0. Назад");
+
+                int? choice = ConsoleInput.ReadMenuChoice(1);
+                if (choice == null || choice == 0)
+                {
+                    return;
+                }
+
+                if (choice == 1)
+                {
+                    Console.Clear();
+                    Console.WriteLine("--- СОЗДАНИЕ КУРСА ---");
+
+                    Console.Write("Введите название курса: ");
+                    string name = ConsoleInput.GetNonEmptyString();
+                    if (name == null)
+                    {
+                        continue;
+                    }
+
+                    Console.Write("Введите описание курса: ");
+                    string description = ConsoleInput.GetNonEmptyString();
+                    if (description == null)
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        _school.CreateCourse(name, description);
+                        DataStorage.Save(_school);
+                        Console.WriteLine("\n Курс успешно сохранен!");
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine($"\n Ошибка: {ex.Message}");
+                    }
+                    Console.ReadKey();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Меню администрирования групп
+        /// </summary>
+        private void ShowAdminGroupsMenu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("--- УПРАВЛЕНИЕ ГРУППАМИ ---");
+
+                Console.WriteLine("Текущие группы:");
+                foreach (var group in _school.Groups.Values)
+                {
+                    Console.WriteLine($"- #{group.Id} | {group.Course.Name} " +
+                        $"(Ведет: {group.Teacher.Name}, мест: {group.VacantPlaces}/{group.TotalPlaces})");
+                }
+                Console.WriteLine();
+
+                Console.WriteLine("1. Создать новую группу");
+                Console.WriteLine("0. Назад");
+
+                int? choice = ConsoleInput.ReadMenuChoice(1);
+                if (choice == null || choice == 0)
+                {
+                    return;
+                }
+                if (choice == 1)
+                {
+                    CreateGroupMenu();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Меню создания группы
+        /// </summary>
+        private void CreateGroupMenu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("--- СОЗДАНИЕ ГРУППЫ ---");
+
+                // 1. Выбор курса
+                var courses = _school.Courses.Values.ToList();
+                if (courses.Count == 0)
+                {
+                    Console.WriteLine("Сначала создайте хотя бы один курс!");
+                    Console.ReadKey();
+                    return;
+                }
+
+                Console.WriteLine("Выберите курс:");
+                for (int i = 0; i < courses.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {courses[i].Name}");
+                }
+                int? courseChoice = ConsoleInput.ReadMenuChoice(courses.Count);
+                if (courseChoice == null || courseChoice == 0)
+                {
+                    return;
+                }
+                Course selectedCourse = courses[courseChoice.Value - 1];
+
+                // 2. Выбор преподавателя
+                var teachers = _school.Teachers.ToList();
+                if (teachers.Count == 0)
+                {
+                    Console.WriteLine("Сначала зарегистрируйте хотя бы одного преподавателя!");
+                    Console.ReadKey();
+                    return;
+                }
+
+                Console.WriteLine("\nВыберите преподавателя:");
+                for (int i = 0; i < teachers.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {teachers[i].Name}");
+                }
+                int? teacherChoice = ConsoleInput.ReadMenuChoice(teachers.Count);
+                if (teacherChoice == null || teacherChoice == 0)
+                {
+                    return;
+                }
+                Teacher selectedTeacher = teachers[teacherChoice.Value - 1];
+
+                while (true)
+                {
+                    // 3. Ввод количества места
+                    Console.WriteLine("\nВведите количество мест от (1 до 20):");
+                    int? places = ConsoleInput.ReadMenuChoice(20, 1, "Мест");
+                    if (places == null || places == 0)
+                    {
+                        return;
+                    }
+
+                    // 4. Создание
+                    try
+                    {
+                        _school.CreateGroup(selectedCourse, selectedTeacher, places.Value);
+                        DataStorage.Save(_school);
+                        Console.WriteLine($"\n Группа по курсу '{selectedCourse.Name}' успешно создана!");
+                        Console.ReadKey();
+                        break;
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine($"\n Ошибка: {ex.Message}");
+                    }
+                    Console.ReadKey();
+                }
+            }
+        }
         /// <summary>
         /// Навигационное меню студента.
         /// </summary>
@@ -223,7 +431,7 @@ namespace StudentGrades
                 Console.WriteLine("---МОИ ГРУППЫ");
                 // 1. Выводим список
                 for (int i = 0; i < teacher.TaughtGroups.Count; i++)
-                {                    
+                {
                     Group group = teacher.TaughtGroups[i];
                     Console.WriteLine($"{i + 1}. {group.Course.Name} (Группа #{group.Id})");
                 }

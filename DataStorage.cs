@@ -20,6 +20,17 @@ namespace StudentGrades
         {
             var dto = new SchoolDto();
 
+            foreach (var admin in school.Admins)
+            {
+                dto.Admins.Add(new AdminDto
+                {
+                    Id = admin.Id,
+                    Name = admin.Name,
+                    Email = admin.Email,
+                    Password = admin.Password,
+                });
+            }
+
             foreach (var student in school.Students)
             {
                 dto.Students.Add(new StudentDto
@@ -116,6 +127,12 @@ namespace StudentGrades
             }
 
             var school = new School();
+
+            //0. Восстанавливаем администраторов
+            foreach (var adminDto in dto.Admins)
+            {
+                school.LoadAdmin(adminDto.Name, adminDto.Email, adminDto.Password, adminDto.Id);
+            }
 
             //1. Восстанавливаем курсы
             foreach (var courseDto in dto.Courses)

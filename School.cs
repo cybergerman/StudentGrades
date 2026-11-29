@@ -13,7 +13,7 @@ namespace StudentGrades
     /// </summary>
     public class School
     {
-        //Список студентов
+        private List<Admin> _admins = new List<Admin>();
         private List<Student> _students = new List<Student>();
         //email -> User. Пароли зарегистрированных пользователей хранятся здесь
         private Dictionary<string, User> _usersByEmail = new Dictionary<string, User>(StringComparer.OrdinalIgnoreCase);
@@ -22,6 +22,7 @@ namespace StudentGrades
         private GradeList _gradeList = new GradeList();
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
 
+        private readonly ReadOnlyCollection<Admin> _adminsReadOnly;
         private readonly ReadOnlyCollection<Student> _studentsReadOnly;
         private readonly ReadOnlyDictionary<string, Course> _coursesReadOnly;
         private readonly ReadOnlyDictionary<int, Group> _groupsReadOnly;
@@ -33,11 +34,17 @@ namespace StudentGrades
         /// </summary>
         public School()
         {
+            _adminsReadOnly = _admins.AsReadOnly();
             _studentsReadOnly = _students.AsReadOnly();
             _coursesReadOnly = new ReadOnlyDictionary<string, Course>(_courses);
             _groupsReadOnly = new ReadOnlyDictionary<int, Group>(_groups);
             _teachersReadOnly = _teachers.AsReadOnly();
         }
+
+        /// <summary>
+        /// Список всех администраторов (только для чтения).
+        /// </summary>
+        public IReadOnlyList<Admin> Admins => _adminsReadOnly;
 
         /// <summary>
         /// Список студентов (только для чтения).
@@ -86,6 +93,12 @@ namespace StudentGrades
                 _teachers.Add(teacher);
                 newUser = teacher;
             }
+            else if (role == UserRole.Admin)
+            {
+                var admin = new Admin(name, email, password);
+                _admins.Add(admin);
+                newUser = admin;
+            }
             else
             {
                 return null;
@@ -96,6 +109,17 @@ namespace StudentGrades
 
             return newUser;
         }
+
+        /// <summary>
+        /// Регистрация администратора (Учебной части).
+        /// </summary>
+        /// <exception cref="ArgumentException">Выбрасывается, если данные не прошли валидацию.</exception>
+        /// <returns></returns>
+        internal Admin RegisterAdmin(string name, string email, string password)
+        {
+            return RegisterUser(name, email, password, UserRole.Admin) as Admin;
+        }
+
         /// <summary>
         /// Регистрация студента. Создание Student.
         /// </summary>
@@ -298,6 +322,22 @@ namespace StudentGrades
                 return new List<int>();
             }
             return _gradeList.GetGrades(student, group);
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированного администратора
+        /// </summary>
+        /// <param name="name">Имя зарегистрированного администратора</param>
+        /// <param name="email">Почта зарегистрированного администратора</param>
+        /// <param name="password">Пароль зарегистрированного администратора</param>
+        /// <param name="id">id зарегистрированного администратора</param>
+        /// <returns></returns>
+        internal Admin LoadAdmin(string name, string email, string password, int id)
+        {
+            var admin = new Admin(name, email, password, id);
+            _admins.Add(admin);
+            _usersByEmail[email] = admin;
+            return admin;
         }
 
         /// <summary>
