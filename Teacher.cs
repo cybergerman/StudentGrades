@@ -20,6 +20,11 @@ namespace StudentGrades
         public IReadOnlyList<Group> TaughtGroups => _taughtGroups.AsReadOnly();
 
         /// <summary>
+        /// Специализации преподавателя (определяет список доступных курсов)
+        /// </summary>
+        public List<string> Specializations { get; private set; }
+
+        /// <summary>
         /// Связать преподавателя со списком групп,
         /// в которых он преподает.
         /// </summary>
@@ -36,10 +41,11 @@ namespace StudentGrades
         /// <param name="email">email</param>
         /// <param name="password">Пароль</param>
         /// <param name="id">Id для загрузки</param>
-        public Teacher(string name, string email, string password, int? id = null)
+        /// <param name="specializations">Специализации преподавателя</param>
+        public Teacher(string name, string email, string password, List<string> specializations, int? id = null)
             : base(name, email, password, id)
         {
-            //Здесь можно добавить индивидуальные поля для Teacher
+            Specializations = specializations ?? new List<string>();
         }
     }
 }

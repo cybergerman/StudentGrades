@@ -1,4 +1,6 @@
-﻿namespace StudentGrades
+﻿using System.Collections.Generic;
+
+namespace StudentGrades
 {
     /// <summary>
     /// Заполнение школы тестовыми данными
@@ -16,12 +18,12 @@
             var petrov = school.RegisterStudent("Петр Петров", "petr@mail.ru", "qwerty123");
 
             //Преподаватели
-            var geralt = school.RegisterTeacher("Геральт Весемирович", "geralt@mail.ru", "qwerty123");
-            var severus = school.RegisterTeacher("Северус Снегг", "severus@mail.ru", "qwerty123");
-            var klichko = school.RegisterTeacher("Виталий Кличко", "klichko@mail.ru", "qwerty123");
-            var modnikova = school.RegisterTeacher("Татьяна Модникова", "modnikova@mail.ru", "qwerty123");
-            var danilSidorov = school.RegisterTeacher("Данил Сидоров", "danilsidorov@mail.ru", "qwerty123");
-            var annaSergeevna = school.RegisterTeacher("Анна Сергеевна", "anna@mail.ru", "qwerty123");
+            var geralt = school.RegisterTeacher("Геральт Весемирович", "geralt@mail.ru", "qwerty123", new List<string> { "Философия" });
+            var severus = school.RegisterTeacher("Северус Снегг", "severus@mail.ru", "qwerty123", new List<string> { "Музыка" });
+            var klichko = school.RegisterTeacher("Виталий Кличко", "klichko@mail.ru", "qwerty123", new List<string> { "Логика" });
+            var modnikova = school.RegisterTeacher("Татьяна Модникова", "modnikova@mail.ru", "qwerty123", new List<string> { "Английский" });
+            var danilSidorov = school.RegisterTeacher("Данил Сидоров", "danilsidorov@mail.ru", "qwerty123", new List<string> { "Математика", "Информатика" });
+            var annaSergeevna = school.RegisterTeacher("Анна Сергеевна", "anna@mail.ru", "qwerty123", new List<string> { "Математика", "Информатика" });
 
             //Курсы
             Course music = school.CreateCourse("Музыка", "История музыки и нотная грамота");

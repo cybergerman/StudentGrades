@@ -48,6 +48,7 @@ namespace StudentGrades
                 {
                     Id = teacher.Id,
                     Name = teacher.Name,
+                    Specializations = teacher.Specializations,
                     Email = teacher.Email,
                     Password = teacher.Password,
                 });
@@ -143,7 +144,7 @@ namespace StudentGrades
             //2. Восстанавливаем учителей
             foreach (var teacherDto in dto.Teachers)
             {
-                school.LoadTeacher(teacherDto.Name, teacherDto.Email, teacherDto.Password, teacherDto.Id);
+                school.LoadTeacher(teacherDto.Name, teacherDto.Email, teacherDto.Password, teacherDto.Specializations, teacherDto.Id);
             }
 
             //3. Восстанавливаем студентов

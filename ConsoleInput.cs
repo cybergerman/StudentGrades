@@ -227,5 +227,81 @@ namespace StudentGrades
                 Console.Write("*");
             }
         }
+
+        /// <summary>
+        /// Выбор специализаций для преподавателя
+        /// </summary>
+        /// <param name="availableSpecializations">Список зарегистрированных администратором специализаций</param>
+        /// <returns>Выбранные преподавателем специализации из доступных в школе</returns>
+        public static List<string> AskSpecializations(IReadOnlyList<string> availableSpecializations)
+        {
+            while (true)
+            {
+                Console.WriteLine("\nДоступные специализации");
+                for (int i = 0; i < availableSpecializations.Count; i++)
+                {
+                    Console.WriteLine($"{i + 1}. {availableSpecializations[i]}");
+                }
+
+                Console.WriteLine("Введите номера специализаций через запятую (например: 1,2) или 0 для отмены");
+                string input = Console.ReadLine();
+
+                if (input == null || input.Trim() == "0")
+                {
+                    return null;
+                }
+
+                var selectedSpecs = new List<string>();
+
+                // Разбиваем строку по запятой
+                var parts = input.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                bool hasError = false;
+
+                foreach (var part in parts)
+                {
+                    if (int.TryParse(part.Trim(), out int index))
+                    {
+                        if (index >= 1 && index <= availableSpecializations.Count)
+                        {
+                            string spec = availableSpecializations[index - 1];
+                            //Проверка на дубликат перед добавлением в список
+                            if (!selectedSpecs.Contains(spec))
+                            {
+                                selectedSpecs.Add(spec);
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Ошибка: номера {index} не существует (ожидается от 1 до {availableSpecializations.Count}).");
+                            hasError = true;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine($"Ошибка: '{part}' не является числом.");
+                        hasError = true;
+                        break;
+                    }
+
+                }
+
+                if (hasError)
+                {
+                    Console.WriteLine("Нажмите любую клавишу, чтобы попробовать снова...");
+                    Console.ReadKey();
+                    continue;
+                }
+
+                if (selectedSpecs.Count == 0)
+                {
+                    Console.WriteLine("Вы не выбрали ни одной специализации.");
+                    Console.ReadKey();
+                    continue;
+                }
+
+                return selectedSpecs;
+            }
+        }
     }
 }

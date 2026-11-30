@@ -131,7 +131,13 @@ namespace StudentGrades
                     }
                     else if (roleChoice == 2)
                     {
-                        _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password);
+                        // 1. Запрашиваем специализацию
+                        var specs = ConsoleInput.AskSpecializations(_school.Specializations);
+                        if (specs == null)
+                        {
+                            continue;
+                        }
+                        _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password, specs);
                         DataStorage.Save(_school);
                         Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
                     }
@@ -162,9 +168,10 @@ namespace StudentGrades
                 Console.WriteLine($"=== ПАНЕЛЬ АДМИНИСТРАТОРА ({admin.Name}) ===");
                 Console.WriteLine("1. Управление курсами.");
                 Console.WriteLine("2. Управление группами.");
+                Console.WriteLine("3. Управление специализациями.");
                 Console.WriteLine("0. Выйти из аккаунта.");
 
-                int? choice = ConsoleInput.ReadMenuChoice(2);
+                int? choice = ConsoleInput.ReadMenuChoice(3);
 
                 if (choice == null || choice == 0)
                 {
@@ -177,6 +184,10 @@ namespace StudentGrades
                 else if (choice == 2)
                 {
                     ShowAdminGroupsMenu();
+                }
+                else if (choice == 3)
+                {
+                    ShowSpecializationMenu();
                 }
             }
         }
@@ -285,72 +296,27 @@ namespace StudentGrades
                 Console.Clear();
                 Console.WriteLine("--- СОЗДАНИЕ ГРУППЫ ---");
 
-                // 1. Выбор курса
-                var courses = _school.Courses.Values.ToList();
-                if (courses.Count == 0)
-                {
-                    Console.WriteLine("Сначала создайте хотя бы один курс!");
-                    Console.ReadKey();
-                    return;
-                }
-
-                Console.WriteLine("Выберите курс:");
-                for (int i = 0; i < courses.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1}. {courses[i].Name}");
-                }
-                int? courseChoice = ConsoleInput.ReadMenuChoice(courses.Count);
-                if (courseChoice == null || courseChoice == 0)
+                // 1. Выбираем курс (если вернулся null - отмена)
+                Course selectedCourse = SelectCourse();
+                if (selectedCourse == null)
                 {
                     return;
                 }
-                Course selectedCourse = courses[courseChoice.Value - 1];
 
-                // 2. Выбор преподавателя
-                var teachers = _school.Teachers.ToList();
-                if (teachers.Count == 0)
-                {
-                    Console.WriteLine("Сначала зарегистрируйте хотя бы одного преподавателя!");
-                    Console.ReadKey();
-                    return;
-                }
-
-                Console.WriteLine("\nВыберите преподавателя:");
-                for (int i = 0; i < teachers.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1}. {teachers[i].Name}");
-                }
-                int? teacherChoice = ConsoleInput.ReadMenuChoice(teachers.Count);
-                if (teacherChoice == null || teacherChoice == 0)
+                // 2. Выбираем преподавателя для этого курса
+                Teacher selectedTeacher = SelectTeacherForCourse(selectedCourse);
+                if (selectedTeacher == null)
                 {
                     return;
                 }
-                Teacher selectedTeacher = teachers[teacherChoice.Value - 1];
 
-                while (true)
+                // 3. Вводим места и создаем
+                bool isCreated = AskPlacesAndCreateGroup(selectedCourse, selectedTeacher);
+
+                if (isCreated)
                 {
-                    // 3. Ввод количества места
-                    Console.WriteLine("\nВведите количество мест от (1 до 20):");
-                    int? places = ConsoleInput.ReadMenuChoice(20, 1, "Мест");
-                    if (places == null || places == 0)
-                    {
-                        return;
-                    }
-
-                    // 4. Создание
-                    try
-                    {
-                        _school.CreateGroup(selectedCourse, selectedTeacher, places.Value);
-                        DataStorage.Save(_school);
-                        Console.WriteLine($"\n Группа по курсу '{selectedCourse.Name}' успешно создана!");
-                        Console.ReadKey();
-                        break;
-                    }
-                    catch (ArgumentException ex)
-                    {
-                        Console.WriteLine($"\n Ошибка: {ex.Message}");
-                    }
-                    Console.ReadKey();
+                    Console.WriteLine("Новая группа успешно создана!");
+                    return;
                 }
             }
         }
@@ -625,5 +591,145 @@ namespace StudentGrades
             return;
         }
 
+
+        /// <summary>
+        /// Меню управления специализациями
+        /// </summary>
+        private void ShowSpecializationMenu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("--- УПРАВЛЕНИЕ СПЕЦИАЛИЗАЦИЯМИ ---");
+
+                Console.WriteLine("Текущие специализации");
+                foreach (var spec in _school.Specializations)
+                {
+                    Console.WriteLine($"- {spec}");
+                }
+                Console.WriteLine();
+
+                Console.WriteLine("1. Добавить новую специализацию");
+                Console.WriteLine("0. Назад");
+
+                int? choice = ConsoleInput.ReadMenuChoice(1);
+                if (choice == null || choice == 0)
+                {
+                    return;
+                }
+
+                if (choice == 1)
+                {
+                    string spec = ConsoleInput.GetNonEmptyString();
+                    if (spec == null)
+                    {
+                        continue;
+                    }
+                    try
+                    {
+                        _school.AddSpecialization(spec);
+                        DataStorage.Save(_school);
+                        Console.WriteLine($"\n Специализация '{spec}' успешно добавлена!");
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        Console.WriteLine($"\n Ошибка: {ex.Message}");
+                    }
+                    Console.ReadKey();
+                }
+            }
+        }
+
+        /// <summary>
+        /// Выбор курса из зарегистрированных в школе
+        /// </summary>
+        /// <returns>Курс, для создания группы</returns>
+        private Course SelectCourse()
+        {
+            var courses = _school.Courses.Values.ToList();
+            if (courses.Count == 0)
+            {
+                Console.WriteLine("Сначала создайте хотя бы один курс!");
+                Console.ReadKey();
+                return null;
+            }
+
+            Console.WriteLine("Выберите курс:");
+            for (int i = 0; i < courses.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {courses[i].Name}");
+            }
+
+            int? choice = ConsoleInput.ReadMenuChoice(courses.Count);
+            if (choice == null || choice == 0)
+            {
+                return null;
+            }
+            return courses[choice.Value - 1];
+        }
+
+        /// <summary>
+        /// Выбор преподавателей с фильтрацией по специализации
+        /// </summary>
+        /// <param name="course">Курс, для создания группы</param>
+        /// <returns>Преподаватель, с необходимой специализацией для ведения курса</returns>
+        private Teacher SelectTeacherForCourse(Course course)
+        {
+            var availableTeachers = _school.Teachers.Where(t => t.Specializations.Contains(course.Name)).ToList();
+
+            if (availableTeachers.Count == 0)
+            {
+                Console.WriteLine($"\nНет преподавателей со специализацией '{course.Name}'.");
+                Console.ReadKey();
+                return null;
+            }
+
+            Console.WriteLine("\nВыберите преподавателя:");
+            for (int i = 0; i < availableTeachers.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {availableTeachers[i].Name}");
+            }
+
+            int? choice = ConsoleInput.ReadMenuChoice(availableTeachers.Count);
+            if (choice == null || choice == 0)
+            {
+                return null;
+            }
+            return availableTeachers[choice.Value - 1];
+        }
+
+        /// <summary>
+        /// Запрашиваем количество мест в группе в указанном диапазоне
+        /// </summary>
+        /// <param name="course">Курс, для создания группы</param>
+        /// <param name="teacher">Преподаватель, с необходимой специализацией для ведения курса</param>
+        /// <returns>Результат проверки выбранного количества мест при создании группы </returns>
+        private bool AskPlacesAndCreateGroup(Course course, Teacher teacher)
+        {
+            while (true)
+            {
+                Console.WriteLine("\nВведите количество мест (от 1 до 20):");
+                int? places = ConsoleInput.ReadMenuChoice(20, 1, "Мест");
+
+                if (places == null || places == 0)
+                {
+                    return false;
+                }
+
+                try
+                {
+                    _school.CreateGroup(course, teacher, places.Value);
+                    DataStorage.Save(_school);
+                    Console.WriteLine($"\n Группа по курсу '{course.Name}' успешно создана!");
+                    Console.ReadKey();
+                    return true;
+                }
+                catch (ArgumentException ex)
+                {
+                    Console.WriteLine($"\n Ошибка: {ex.Message}");
+                    Console.ReadKey();
+                }
+            }
+        }
     }
 }

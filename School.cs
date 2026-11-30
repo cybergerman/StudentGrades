@@ -21,12 +21,14 @@ namespace StudentGrades
         private Dictionary<int, Group> _groups = new Dictionary<int, Group>();
         private GradeList _gradeList = new GradeList();
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
+        private List<string> _specializations = new List<string> { "Английский", "Информатика", "Логика", "Математика", "Музыка" };
 
         private readonly ReadOnlyCollection<Admin> _adminsReadOnly;
         private readonly ReadOnlyCollection<Student> _studentsReadOnly;
         private readonly ReadOnlyDictionary<string, Course> _coursesReadOnly;
         private readonly ReadOnlyDictionary<int, Group> _groupsReadOnly;
         private readonly ReadOnlyCollection<Teacher> _teachersReadOnly;
+        private readonly ReadOnlyCollection<string> _specializationsReadOnly;
 
         /// <summary>
         /// Инициализирует новый экземпляр школы.
@@ -39,6 +41,7 @@ namespace StudentGrades
             _coursesReadOnly = new ReadOnlyDictionary<string, Course>(_courses);
             _groupsReadOnly = new ReadOnlyDictionary<int, Group>(_groups);
             _teachersReadOnly = _teachers.AsReadOnly();
+            _specializationsReadOnly = _specializations.AsReadOnly();
         }
 
         /// <summary>
@@ -67,12 +70,17 @@ namespace StudentGrades
         public IReadOnlyList<Teacher> Teachers => _teachersReadOnly;
 
         /// <summary>
+        /// Список специализаций школы
+        /// </summary>
+        public IReadOnlyList<string> Specializations => _specializationsReadOnly;
+
+        /// <summary>
         /// Валидация пользовательских данных.
         /// Создание объекта Student или Teacher в зависимости от роли.
         /// Добавление пользователя в словарь email - пользователь.
         /// </summary>        
         /// <returns>Новый пользователь</returns>
-        private User RegisterUser(string name, string email, string password, UserRole role)
+        private User RegisterUser(string name, string email, string password, UserRole role, List<string> specializations = null)
         {
             name = name?.Trim();
             email = email?.Trim();
@@ -89,7 +97,7 @@ namespace StudentGrades
             }
             else if (role == UserRole.Teacher)
             {
-                var teacher = new Teacher(name, email, password);
+                var teacher = new Teacher(name, email, password, specializations ?? new List<string>());
                 _teachers.Add(teacher);
                 newUser = teacher;
             }
@@ -167,9 +175,9 @@ namespace StudentGrades
         /// </summary>
         /// <returns>Вызов метода регистрации пользователя как преподавателя.</returns>
         /// <exception cref="ArgumentException">Выбрасывается, если имя, email или пароль не прошли валидацию, либо email уже занят.</exception>
-        public Teacher RegisterTeacher(string name, string email, string password)
+        public Teacher RegisterTeacher(string name, string email, string password, List<string> specializations)
         {
-            return RegisterUser(name, email, password, UserRole.Teacher) as Teacher;
+            return RegisterUser(name, email, password, UserRole.Teacher, specializations) as Teacher;
         }
 
         /// <summary>
@@ -364,9 +372,9 @@ namespace StudentGrades
         /// <param name="password">Пароль зарегистрированного преподавателя</param>
         /// <param name="id">id зарегистрированного преподавателя</param>
         /// <returns>Зарегистрированный преподаватель</returns>
-        internal Teacher LoadTeacher(string name, string email, string password, int id)
+        internal Teacher LoadTeacher(string name, string email, string password, List<string> specializations, int id)
         {
-            var teacher = new Teacher(name, email, password, id);
+            var teacher = new Teacher(name, email, password, specializations, id);
             _teachers.Add(teacher);
             _usersByEmail[email] = teacher;
             return teacher;
@@ -386,6 +394,26 @@ namespace StudentGrades
             _groups.Add(group.Id, group);
             teacher.AddTaughtGroup(group);
             return group;
+        }
+
+        /// <summary>
+        /// Добавить новую специализацию в школу
+        /// </summary>
+        /// <param name="spec">Специализация для добавления</param>
+        /// <exception cref="ArgumentException">Специализация не может быть пустой. Проверка на дублирование</exception>
+        public void AddSpecialization(string spec)
+        {
+            spec = spec?.Trim();
+            if (string.IsNullOrWhiteSpace(spec))
+            {
+                throw new ArgumentException("Специализация не может быть пустой");
+            }
+            if (_specializations.Contains(spec, StringComparer.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException("Такая специализация уже существует");
+            }
+
+            _specializations.Add(spec);
         }
     }
 }
