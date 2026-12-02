@@ -19,6 +19,7 @@ namespace StudentGrades
         public static void Save(School school)
         {
             var dto = new SchoolDto();
+            dto.AvailableSpecializations = school.Specializations.ToList();
 
             foreach (var admin in school.Admins)
             {
@@ -118,6 +119,12 @@ namespace StudentGrades
             }
             catch (JsonException)
             {
+                string backupPath = FilePath + ".corrupted";
+                if (File.Exists(backupPath))
+                {
+                    File.Delete(backupPath);
+                }
+                File.Move(FilePath, backupPath);
                 Console.WriteLine("Ошибка: файл сохранения поврежден. Создаем новую школу.");
                 return null;
             }
@@ -129,31 +136,42 @@ namespace StudentGrades
 
             var school = new School();
 
-            //0. Восстанавливаем администраторов
+            // Восстанавливаем администраторов
             foreach (var adminDto in dto.Admins)
             {
                 school.LoadAdmin(adminDto.Name, adminDto.Email, adminDto.Password, adminDto.Id);
             }
+            if (school.Admins.Count == 0)
+            {
+                // Миграция
+                school.RegisterAdmin("Главный админ (восстановлен)", "admin@mail.ru", "admin123");
+            }
 
-            //1. Восстанавливаем курсы
+            // Восстанавливаем специализации
+            foreach (var spec in dto.AvailableSpecializations)
+            {
+                school.AddSpecialization(spec);
+            }
+
+            // Восстанавливаем курсы
             foreach (var courseDto in dto.Courses)
             {
                 school.CreateCourse(courseDto.Name, courseDto.Description);
             }
 
-            //2. Восстанавливаем учителей
+            // Восстанавливаем учителей
             foreach (var teacherDto in dto.Teachers)
             {
                 school.LoadTeacher(teacherDto.Name, teacherDto.Email, teacherDto.Password, teacherDto.Specializations, teacherDto.Id);
             }
 
-            //3. Восстанавливаем студентов
+            // Восстанавливаем студентов
             foreach (var studentDto in dto.Students)
             {
                 school.LoadStudent(studentDto.Name, studentDto.Email, studentDto.Password, studentDto.Id);
             }
 
-            //4. Восстанавливаем группы и связи
+            // Восстанавливаем группы и связи
             foreach (var groupDto in dto.Groups)
             {
                 // Ищем курс и учителя по их именам/id
@@ -177,10 +195,9 @@ namespace StudentGrades
                         }
                     }
                 }
-
             }
 
-            //5. Восстанавливаем оценки
+            // Восстанавливаем оценки
             foreach (var gradeDto in dto.Grades)
             {
                 var student = school.Students.FirstOrDefault(s => s.Id == gradeDto.StudentId);
@@ -195,6 +212,18 @@ namespace StudentGrades
                     foreach (var grade in gradeDto.Grades)
                     {
                         school.AddGrade(student, group, teacher, grade);
+                    }
+                }
+            }
+
+            // Миграция специализаций преподавателей
+            foreach (var teacher in school.Teachers)
+            {
+                if (teacher.Specializations.Count == 0 && teacher.TaughtGroups.Count > 0)
+                {
+                    foreach (var group in teacher.TaughtGroups)
+                    {
+                        teacher.AddSpecialization(group.Course.Name);
                     }
                 }
             }

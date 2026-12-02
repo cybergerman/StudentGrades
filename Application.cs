@@ -131,15 +131,10 @@ namespace StudentGrades
                     }
                     else if (roleChoice == 2)
                     {
-                        // 1. Запрашиваем специализацию
-                        var specs = ConsoleInput.AskSpecializations(_school.Specializations);
-                        if (specs == null)
-                        {
-                            continue;
-                        }
-                        _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password, specs);
+                        _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password, new List<string>());
                         DataStorage.Save(_school);
                         Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
+                        Console.WriteLine("Обратите внимание: для получения доступа к группам обратитесь к Администратору для подтверждения ваших специализаций.");
                     }
 
                     Console.WriteLine("Нажмите любую клавишу для возврата в меню...");
@@ -675,7 +670,7 @@ namespace StudentGrades
         /// <returns>Преподаватель, с необходимой специализацией для ведения курса</returns>
         private Teacher SelectTeacherForCourse(Course course)
         {
-            var availableTeachers = _school.Teachers.Where(t => t.Specializations.Contains(course.Name)).ToList();
+            var availableTeachers = _school.Teachers.Where(t => t.Specializations.Contains(course.Name,StringComparer.OrdinalIgnoreCase)).ToList();
 
             if (availableTeachers.Count == 0)
             {

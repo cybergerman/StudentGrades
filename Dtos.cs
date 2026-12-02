@@ -53,5 +53,6 @@ namespace StudentGrades
         public List<CourseDto> Courses { get; set; } = new List<CourseDto>();
         public List<GroupDto> Groups { get; set; } = new List<GroupDto>();
         public List<GradeEntryDto> Grades { get; set; } = new List<GradeEntryDto>();
+        public List<string> AvailableSpecializations { get; set; } = new List<string>();
     }
 }

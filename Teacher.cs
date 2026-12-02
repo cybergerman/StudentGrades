@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace StudentGrades
 {
@@ -32,6 +34,18 @@ namespace StudentGrades
         internal void AddTaughtGroup(Group group)
         {
             _taughtGroups.Add(group);
+        }
+
+        /// <summary>
+        /// Добавить специализацию преподавателю
+        /// </summary>
+        /// <param name="spec">Предлагаемая специализация. Не должна дублироваться</param>
+        internal void AddSpecialization(string spec)
+        {
+            if(!Specializations.Contains(spec, StringComparer.OrdinalIgnoreCase))
+            {
+                Specializations.Add(spec);
+            }
         }
 
         /// <summary>
