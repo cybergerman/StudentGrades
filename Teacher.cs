@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace StudentGrades
 {
@@ -20,6 +22,11 @@ namespace StudentGrades
         public IReadOnlyList<Group> TaughtGroups => _taughtGroups.AsReadOnly();
 
         /// <summary>
+        /// Специализации преподавателя (определяет список доступных курсов)
+        /// </summary>
+        public List<string> Specializations { get; private set; }
+
+        /// <summary>
         /// Связать преподавателя со списком групп,
         /// в которых он преподает.
         /// </summary>
@@ -30,14 +37,29 @@ namespace StudentGrades
         }
 
         /// <summary>
+        /// Добавить специализацию преподавателю
+        /// </summary>
+        /// <param name="spec">Предлагаемая специализация. Не должна дублироваться</param>
+        internal void AddSpecialization(string spec)
+        {
+            if(!Specializations.Contains(spec, StringComparer.OrdinalIgnoreCase))
+            {
+                Specializations.Add(spec);
+            }
+        }
+
+        /// <summary>
         /// Пользовательский конструктор, наследуемый от User.
         /// </summary>
         /// <param name="name">Имя</param>
         /// <param name="email">email</param>
         /// <param name="password">Пароль</param>
-        public Teacher(string name, string email, string password) : base(name, email, password)
+        /// <param name="id">Id для загрузки</param>
+        /// <param name="specializations">Специализации преподавателя</param>
+        public Teacher(string name, string email, string password, List<string> specializations, int? id = null)
+            : base(name, email, password, id)
         {
-            //Здесь можно добавить индивидуальные поля для Teacher
+            Specializations = specializations ?? new List<string>();
         }
     }
 }

@@ -34,6 +34,7 @@ namespace StudentGrades
             }
             return true;
         }
+
         /// <summary>
         /// Валидация email: пустая строка, наличие '.' и '@'
         /// </summary>

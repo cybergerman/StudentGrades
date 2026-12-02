@@ -13,7 +13,7 @@ namespace StudentGrades
     /// </summary>
     public class School
     {
-        //Список студентов
+        private List<Admin> _admins = new List<Admin>();
         private List<Student> _students = new List<Student>();
         //email -> User. Пароли зарегистрированных пользователей хранятся здесь
         private Dictionary<string, User> _usersByEmail = new Dictionary<string, User>(StringComparer.OrdinalIgnoreCase);
@@ -21,10 +21,14 @@ namespace StudentGrades
         private Dictionary<int, Group> _groups = new Dictionary<int, Group>();
         private GradeList _gradeList = new GradeList();
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
+        private List<string> _specializations = new List<string> { "Английский", "Информатика", "Логика", "Математика", "Музыка" };
 
+        private readonly ReadOnlyCollection<Admin> _adminsReadOnly;
+        private readonly ReadOnlyCollection<Student> _studentsReadOnly;
         private readonly ReadOnlyDictionary<string, Course> _coursesReadOnly;
         private readonly ReadOnlyDictionary<int, Group> _groupsReadOnly;
         private readonly ReadOnlyCollection<Teacher> _teachersReadOnly;
+        private readonly ReadOnlyCollection<string> _specializationsReadOnly;
 
         /// <summary>
         /// Инициализирует новый экземпляр школы.
@@ -32,10 +36,23 @@ namespace StudentGrades
         /// </summary>
         public School()
         {
+            _adminsReadOnly = _admins.AsReadOnly();
+            _studentsReadOnly = _students.AsReadOnly();
             _coursesReadOnly = new ReadOnlyDictionary<string, Course>(_courses);
             _groupsReadOnly = new ReadOnlyDictionary<int, Group>(_groups);
             _teachersReadOnly = _teachers.AsReadOnly();
+            _specializationsReadOnly = _specializations.AsReadOnly();
         }
+
+        /// <summary>
+        /// Список всех администраторов (только для чтения).
+        /// </summary>
+        public IReadOnlyList<Admin> Admins => _adminsReadOnly;
+
+        /// <summary>
+        /// Список студентов (только для чтения).
+        /// </summary>
+        public IReadOnlyList<Student> Students => _studentsReadOnly;
 
         /// <summary>
         /// Словарь всех курсов школы (только для чтения).
@@ -53,12 +70,17 @@ namespace StudentGrades
         public IReadOnlyList<Teacher> Teachers => _teachersReadOnly;
 
         /// <summary>
+        /// Список специализаций школы
+        /// </summary>
+        public IReadOnlyList<string> Specializations => _specializationsReadOnly;
+
+        /// <summary>
         /// Валидация пользовательских данных.
         /// Создание объекта Student или Teacher в зависимости от роли.
         /// Добавление пользователя в словарь email - пользователь.
         /// </summary>        
         /// <returns>Новый пользователь</returns>
-        private User RegisterUser(string name, string email, string password, UserRole role)
+        private User RegisterUser(string name, string email, string password, UserRole role, List<string> specializations = null)
         {
             name = name?.Trim();
             email = email?.Trim();
@@ -75,9 +97,15 @@ namespace StudentGrades
             }
             else if (role == UserRole.Teacher)
             {
-                var teacher = new Teacher(name, email, password);
+                var teacher = new Teacher(name, email, password, specializations ?? new List<string>());
                 _teachers.Add(teacher);
                 newUser = teacher;
+            }
+            else if (role == UserRole.Admin)
+            {
+                var admin = new Admin(name, email, password);
+                _admins.Add(admin);
+                newUser = admin;
             }
             else
             {
@@ -91,17 +119,13 @@ namespace StudentGrades
         }
 
         /// <summary>
-        /// Вызов ввода и валидации для регистрации студента.
+        /// Регистрация администратора (Учебной части).
         /// </summary>
-        /// <returns>Вызывает метод регистрации и передаёт ему аргументы</returns>
-        public Student RegisterStudent()
+        /// <exception cref="ArgumentException">Выбрасывается, если данные не прошли валидацию.</exception>
+        /// <returns></returns>
+        internal Admin RegisterAdmin(string name, string email, string password)
         {
-            UserData data = ConsoleInput.AskUserData(_usersByEmail);
-            if (data == null)
-            {
-                return null;
-            }
-            return RegisterStudent(data.Name, data.Email, data.Password);
+            return RegisterUser(name, email, password, UserRole.Admin) as Admin;
         }
 
         /// <summary>
@@ -151,25 +175,9 @@ namespace StudentGrades
         /// </summary>
         /// <returns>Вызов метода регистрации пользователя как преподавателя.</returns>
         /// <exception cref="ArgumentException">Выбрасывается, если имя, email или пароль не прошли валидацию, либо email уже занят.</exception>
-        public Teacher RegisterTeacher(string name, string email, string password)
+        public Teacher RegisterTeacher(string name, string email, string password, List<string> specializations)
         {
-            return RegisterUser(name, email, password, UserRole.Teacher) as Teacher;
-        }
-
-        /// <summary>
-        /// Регистрация преподавателя.
-        /// Вызов метода для ввода пользовательских данных
-        /// </summary>
-        /// <returns>Вызов метода регистрации преподавателя с проверенными аргументами,
-        /// или null</returns>
-        public Teacher RegisterTeacher()
-        {
-            UserData data = ConsoleInput.AskUserData(_usersByEmail);
-            if (data == null)
-            {
-                return null;
-            }
-            return RegisterTeacher(data.Name, data.Email, data.Password);
+            return RegisterUser(name, email, password, UserRole.Teacher, specializations) as Teacher;
         }
 
         /// <summary>
@@ -280,9 +288,10 @@ namespace StudentGrades
         /// </summary>
         /// <param name="student">Студент. Должен быть в списке EnrolledStudents. Не может быть пустым.</param>
         /// <param name="group">Группа(предмет). Должна быть в словаре _groups. Не может быть пустым</param>
-        /// <param name="grade">Оценка. Число от 2 до 5 включительно.</param>
+        /// <param name="teacher">Преподаватель группы.</param>
+        /// <param name="grade">Оценка. Число от 2 до 5 включительно.</param>        
         /// <returns>Результат добавления оценки студенту</returns>
-        public bool AddGrade(Student student, Group group, int grade)
+        public bool AddGrade(Student student, Group group, Teacher teacher, int grade)
         {
             if (student == null || group == null || grade < 2 || grade > 5)
             {
@@ -293,6 +302,10 @@ namespace StudentGrades
                 return false;
             }
             if (!_students.Contains(student))
+            {
+                return false;
+            }
+            if (group.Teacher != teacher)
             {
                 return false;
             }
@@ -317,6 +330,90 @@ namespace StudentGrades
                 return new List<int>();
             }
             return _gradeList.GetGrades(student, group);
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированного администратора
+        /// </summary>
+        /// <param name="name">Имя зарегистрированного администратора</param>
+        /// <param name="email">Почта зарегистрированного администратора</param>
+        /// <param name="password">Пароль зарегистрированного администратора</param>
+        /// <param name="id">id зарегистрированного администратора</param>
+        /// <returns></returns>
+        internal Admin LoadAdmin(string name, string email, string password, int id)
+        {
+            var admin = new Admin(name, email, password, id);
+            _admins.Add(admin);
+            _usersByEmail[email] = admin;
+            return admin;
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированного студента
+        /// </summary>
+        /// <param name="name">Имя зарегистрированного студента</param>
+        /// <param name="email">Почта зарегистрированного студента</param>
+        /// <param name="password">Пароль зарегистрированного студента</param>
+        /// <param name="id">id зарегистрированного студента</param>
+        /// <returns>Зарегистрированный студент</returns>
+        internal Student LoadStudent(string name, string email, string password, int id)
+        {
+            var student = new Student(name, email, password, id);
+            _students.Add(student);
+            _usersByEmail[email] = student;
+            return student;
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированного преподавателя
+        /// </summary>
+        /// <param name="name">Имя зарегистрированного преподавателя</param>
+        /// <param name="email">Почта зарегистрированного преподавателя</param>
+        /// <param name="password">Пароль зарегистрированного преподавателя</param>
+        /// <param name="id">id зарегистрированного преподавателя</param>
+        /// <returns>Зарегистрированный преподаватель</returns>
+        internal Teacher LoadTeacher(string name, string email, string password, List<string> specializations, int id)
+        {
+            var teacher = new Teacher(name, email, password, specializations, id);
+            _teachers.Add(teacher);
+            _usersByEmail[email] = teacher;
+            return teacher;
+        }
+
+        /// <summary>
+        /// Загрузка зарегистрированной группы
+        /// </summary>
+        /// <param name="course">Предмет зарегистрированной группы</param>
+        /// <param name="teacher">Преподаватель зарегистрированной группы</param>
+        /// <param name="totalPlaces">Всего мест</param>
+        /// <param name="id">id зарегистрированной группы</param>
+        /// <returns>Зарегистрированная группа</returns>
+        internal Group LoadGroup(Course course, Teacher teacher, int totalPlaces, int id)
+        {
+            var group = new Group(course, teacher, totalPlaces, id);
+            _groups.Add(group.Id, group);
+            teacher.AddTaughtGroup(group);
+            return group;
+        }
+
+        /// <summary>
+        /// Добавить новую специализацию в школу
+        /// </summary>
+        /// <param name="spec">Специализация для добавления</param>
+        /// <exception cref="ArgumentException">Специализация не может быть пустой. Проверка на дублирование</exception>
+        public void AddSpecialization(string spec)
+        {
+            spec = spec?.Trim();
+            if (string.IsNullOrWhiteSpace(spec))
+            {
+                throw new ArgumentException("Специализация не может быть пустой");
+            }
+            if (_specializations.Contains(spec, StringComparer.OrdinalIgnoreCase))
+            {
+                throw new ArgumentException("Такая специализация уже существует");
+            }
+
+            _specializations.Add(spec);
         }
     }
 }

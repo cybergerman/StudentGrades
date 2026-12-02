@@ -39,9 +39,21 @@
         /// <param name="name">Имя пользователя.</param>
         /// <param name="email">email пользователя.</param>
         /// <param name="password">Пароль пользователя.</param>
-        public User(string name, string email, string password)
+        public User(string name, string email, string password, int? id = null)
         {
-            Id = _nextId++;
+            if (id.HasValue)
+            {
+                Id = id.Value;
+                if (_nextId <= Id)
+                {
+                    _nextId = Id + 1;
+                }
+            }
+            else
+            {
+                Id = _nextId++;
+            }
+
             Name = name;
             Email = email;
             Password = password;
