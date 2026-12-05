@@ -76,6 +76,35 @@ namespace StudentGrades
         }
 
         /// <summary>
+        /// Запрашиваем строку с возможностью отмены через 0.
+        /// </summary>
+        /// <param name="prompt">Приглашение к вводу.</param>
+        /// <returns>Введённая строка или null, если ввод отменён.</returns>
+        public static string AskText(string prompt)
+        {
+            while (true)
+            {
+                Console.Write(prompt);
+                string input = Console.ReadLine();
+
+                if (input == null)
+                {
+                    return null;
+                }
+                if (input.Trim() == "0")
+                {
+                    return null;
+                }
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    return input.Trim();
+                }
+
+                Console.WriteLine("Недопустимое значение: строка не может быть пустой.");
+            }
+        }
+
+        /// <summary>
         /// Запрос пользователя ввести email для регистрации.
         /// </summary>
         /// <returns>Email или null, если ввод прерван.</returns>

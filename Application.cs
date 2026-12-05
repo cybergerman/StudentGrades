@@ -219,15 +219,13 @@ namespace StudentGrades
                     Console.Clear();
                     Console.WriteLine("--- СОЗДАНИЕ КУРСА ---");
 
-                    Console.Write("Введите название курса: ");
-                    string name = ConsoleInput.GetNonEmptyString();
+                    string name = ConsoleInput.AskText("Введите название курса (0 - отмена)");
                     if (name == null)
                     {
                         continue;
                     }
 
-                    Console.Write("Введите описание курса: ");
-                    string description = ConsoleInput.GetNonEmptyString();
+                    string description = ConsoleInput.AskText("Введите описание курса (0 - отмена)");
                     if (description == null)
                     {
                         continue;
@@ -615,7 +613,7 @@ namespace StudentGrades
 
                 if (choice == 1)
                 {
-                    string spec = ConsoleInput.GetNonEmptyString();
+                    string spec = ConsoleInput.AskText("Введите название специализации (0 - отмена)");
                     if (spec == null)
                     {
                         continue;
@@ -670,7 +668,7 @@ namespace StudentGrades
         /// <returns>Преподаватель, с необходимой специализацией для ведения курса</returns>
         private Teacher SelectTeacherForCourse(Course course)
         {
-            var availableTeachers = _school.Teachers.Where(t => t.Specializations.Contains(course.Name,StringComparer.OrdinalIgnoreCase)).ToList();
+            var availableTeachers = _school.Teachers.Where(t => t.Specializations.Contains(course.Name, StringComparer.OrdinalIgnoreCase)).ToList();
 
             if (availableTeachers.Count == 0)
             {
