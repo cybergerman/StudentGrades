@@ -8,7 +8,8 @@ namespace StudentGrades
     /// </summary>
     internal class Application
     {
-        private School _school;
+        private readonly School _school;
+        private readonly AuthMenu _authMenu;
 
         /// <summary>
         /// Пользовательский конструктор.
@@ -17,6 +18,7 @@ namespace StudentGrades
         public Application(School school)
         {
             _school = school;
+            _authMenu = new AuthMenu(school);
         }
 
         /// <summary>
@@ -40,114 +42,12 @@ namespace StudentGrades
                 }
                 if (choice == 1)
                 {
-                    Login();
+                    User user = _authMenu.ShowLogin();
                 }
                 if (choice == 2)
                 {
-                    Register();
+                    _authMenu.ShowRegister();
                 }
-            }
-        }
-
-        /// <summary>
-        /// Логин. Ввод email и пароля.
-        /// </summary>
-        private void Login()
-        {
-            Console.Clear();
-            Console.WriteLine("---ВХОД---");
-
-            Console.Write("Email: ");
-            string email = ConsoleInput.GetNonEmptyString();
-            if (email == null)
-            {
-                return;
-            }
-
-            Console.Write("Пароль: ");
-            string password = ConsoleInput.GetHiddenPassword();
-            if (password == null)
-            {
-                return;
-            }
-
-            User user = _school.Authenticate(email, password);
-
-            if (user == null)
-            {
-                Console.WriteLine("\nОшибка: неверный email или пароль");
-                Console.WriteLine("Нажмите любую клавишу для возврата...");
-                Console.ReadKey();
-                return;
-            }
-
-            if (user is Student student)
-            {
-                ShowStudentMenu(student);
-            }
-            else if (user is Teacher teacher)
-            {
-                ShowTeacherMenu(teacher);
-            }
-            else if (user is Admin admin)
-            {
-                ShowAdminMenu(admin);
-            }
-        }
-
-        /// <summary>
-        /// Регистрация нового пользователя.
-        /// </summary>
-        private void Register()
-        {
-            while (true)
-            {
-                Console.Clear();
-                Console.WriteLine("---РЕГИСТРАЦИЯ---");
-                Console.WriteLine("Кого вы хотите зарегистрировать");
-                Console.WriteLine("1. Студента");
-                Console.WriteLine("2. Преподавателя");
-                Console.WriteLine("0. Отмена");
-
-                int? roleChoice = ConsoleInput.ReadMenuChoice(2);
-                if (roleChoice == null || roleChoice == 0)
-                {
-                    return;
-                }
-
-                UserData registrationData = ConsoleInput.AskUserData();
-                if (registrationData == null)
-                {
-                    return;
-                }
-
-                try
-                {
-                    if (roleChoice == 1)
-                    {
-                        _school.RegisterStudent(registrationData.Name, registrationData.Email, registrationData.Password);
-                        DataStorage.Save(_school);
-                        Console.WriteLine("\n Студент успешно зарегистрирован!");
-                    }
-                    else if (roleChoice == 2)
-                    {
-                        _school.RegisterTeacher(registrationData.Name, registrationData.Email, registrationData.Password, new List<string>());
-                        DataStorage.Save(_school);
-                        Console.WriteLine("\n Преподаватель успешно зарегистрирован!");
-                        Console.WriteLine("Обратите внимание: для получения доступа к группам обратитесь к Администратору для подтверждения ваших специализаций.");
-                    }
-
-                    Console.WriteLine("Нажмите любую клавишу для возврата в меню...");
-                    Console.ReadKey();
-                    return;
-                }
-                catch (ArgumentException ex)
-                {
-                    Console.WriteLine(ex.Message);
-                    Console.WriteLine("Нажмите любую клавишу, чтобы попробовать снова...");
-                    Console.ReadKey();
-                }
-
             }
         }
 
@@ -724,5 +624,26 @@ namespace StudentGrades
                 }
             }
         }
+
+        /// <summary>
+        /// Распределение пользователя по меню в зависимости от роли
+        /// </summary>
+        /// <param name="user">Пользователь после Login</param>
+        private void Navigate(User user)
+        {
+            if (user is Student student)
+            {
+                ShowStudentMenu(student);
+            }
+            else if (user is Teacher teacher)
+            {
+                ShowTeacherMenu(teacher);
+            }
+            else if (user is Admin admin)
+            {
+                ShowAdminMenu(admin);
+            }
+        }
+
     }
 }
