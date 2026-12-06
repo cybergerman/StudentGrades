@@ -24,14 +24,14 @@ namespace StudentGrades
             Console.Clear();
             Console.WriteLine("---ВХОД---");
 
-            Console.Write("Email: ");
+            Console.WriteLine("Email: ");
             string email = ConsoleInput.GetNonEmptyString();
             if (email == null)
             {
                 return null;
             }
 
-            Console.Write("Пароль: ");
+            Console.WriteLine("Пароль: ");
             string password = ConsoleInput.GetHiddenPassword();
             if (password == null)
             {
