@@ -148,11 +148,20 @@ namespace StudentGrades
             }
 
             // Восстанавливаем специализации
-            foreach (var spec in dto.AvailableSpecializations)
+            if (dto.AvailableSpecializations != null && dto.AvailableSpecializations.Count > 0)
             {
-                school.AddSpecialization(spec);
+                foreach (var spec in dto.AvailableSpecializations)
+                {
+                    school.AddSpecialization(spec);
+                }
             }
-
+            else
+            {
+               foreach(var spec in Defaults.Specializations)
+                {
+                    school.AddSpecialization(spec);
+                }
+            }
             // Восстанавливаем курсы
             foreach (var courseDto in dto.Courses)
             {

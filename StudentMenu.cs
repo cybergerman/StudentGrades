@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace StudentGrades
 {
@@ -20,29 +18,32 @@ namespace StudentGrades
 
         public void Show(Student student)
         {
-            Console.Clear();
-            Console.WriteLine($"Привет, студент {student.Name}");
-            Console.WriteLine("1. Показать мои оценки.");
-            Console.WriteLine("2. Записаться на новый курс.");
-            Console.WriteLine("0. Выйти из аккаунта.");
-
-            int? choice = ConsoleInput.ReadMenuChoice(2);
-            if (choice == null || choice == 0)
+            while (true)
             {
-                return;
-            }
+                Console.Clear();
+                Console.WriteLine($"Привет, студент {student.Name}");
+                Console.WriteLine("1. Показать мои оценки.");
+                Console.WriteLine("2. Записаться на новый курс.");
+                Console.WriteLine("0. Выйти из аккаунта.");
 
-            if (choice == 1)
-            {
-                ShowGrades(student);
-            }
-            if(choice == 2)
-            {
+                int? choice = ConsoleInput.ReadMenuChoice(2);
+                if (choice == null || choice == 0)
+                {
+                    return;
+                }
 
+                if (choice == 1)
+                {
+                    ShowGrades(student);
+                }
+                if (choice == 2)
+                {
+                    EnrollToCourse(student);
+                }
             }
         }
 
-        public void ShowGrades(Student student)
+        private void ShowGrades(Student student)
         {
             Console.Clear();
             Console.WriteLine("---МОИ ОЦЕНКИ---");
@@ -78,7 +79,50 @@ namespace StudentGrades
             Console.Clear();
             Console.WriteLine("---ДОСТУПНЫЕ КУРСЫ---");
 
+            List<Group> availableGroups = new List<Group>();
+            // Посмотреть список всех групп (кроме тех, в которых студент уже учится)
+            foreach (var group in _school.Groups.Values)
+            {
+                if (!student.Groups.Contains(group) && group.VacantPlaces > 0)
+                {
+                    availableGroups.Add(group);
+                }
+            }
 
+            if (availableGroups.Count == 0)
+            {
+                Console.WriteLine("Нет доступных курсов со свободными местами");
+                Console.ReadKey();
+                return;
+            }
+
+            for (int i = 0; i < availableGroups.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {availableGroups[i].Course.Name} (Группа #{availableGroups[i].Id})");
+                Console.WriteLine($"   Описание: {availableGroups[i].Course.Description}");
+            }
+
+            int? choice = ConsoleInput.ReadMenuChoice(availableGroups.Count, 1, "Выберите курс для записи.");
+
+            if (choice == null || choice == 0)
+            {
+                return;
+            }
+
+            var selectedGroup = availableGroups[choice.Value - 1];
+            if (_school.EnrollStudentToGroup(student, selectedGroup))
+            {
+                DataStorage.Save(_school);
+                Console.WriteLine($"Вы успешно зачислены на курс {selectedGroup.Course.Name}");
+            }
+            else
+            {
+                Console.WriteLine("Нет свободных мест");
+            }
+
+            Console.WriteLine("Нажмите любую клавишу для возврата...");
+            Console.ReadKey();
+            return;
         }
     }
 }

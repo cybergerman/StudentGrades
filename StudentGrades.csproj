@@ -80,6 +80,7 @@
     <Compile Include="ConsoleInput.cs" />
     <Compile Include="DataSeeder.cs" />
     <Compile Include="DataStorage.cs" />
+    <Compile Include="Defaults.cs" />
     <Compile Include="Dtos.cs" />
     <Compile Include="InputValidator.cs" />
     <Compile Include="Course.cs" />

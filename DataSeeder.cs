@@ -9,6 +9,13 @@ namespace StudentGrades
     {
         public static void Seed(School school)
         {
+
+            // Специализации
+            foreach(var spec in Defaults.Specializations)
+            {
+                school.AddSpecialization(spec);
+            }
+
             //Администратор
             var admin = school.RegisterAdmin("Главный админ", "admin@mail.ru", "admin123");
 

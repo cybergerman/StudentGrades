@@ -21,7 +21,7 @@ namespace StudentGrades
         private Dictionary<int, Group> _groups = new Dictionary<int, Group>();
         private GradeList _gradeList = new GradeList();
         private Dictionary<string, Course> _courses = new Dictionary<string, Course>(StringComparer.OrdinalIgnoreCase);
-        private List<string> _specializations = new List<string> { "Английский", "Информатика", "Логика", "Математика", "Музыка" };
+        private List<string> _specializations = new List<string>();
 
         private readonly ReadOnlyCollection<Admin> _adminsReadOnly;
         private readonly ReadOnlyCollection<Student> _studentsReadOnly;

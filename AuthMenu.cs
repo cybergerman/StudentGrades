@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace StudentGrades
 {
@@ -21,7 +18,7 @@ namespace StudentGrades
         /// <summary>
         /// Вход по email и паролю.
         /// </summary>
-        /// <returns>Авторизованный пользователь или null, если </returns>
+        /// <returns>Авторизованный пользователь или null, если вход отменен или не удался. </returns>
         public User ShowLogin()
         {
             Console.Clear();
