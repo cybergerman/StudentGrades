@@ -92,6 +92,7 @@
     <Compile Include="Student.cs" />
     <Compile Include="StudentMenu.cs" />
     <Compile Include="Teacher.cs" />
+    <Compile Include="TeacherMenu.cs" />
     <Compile Include="User.cs" />
     <Compile Include="UserData.cs" />
     <Compile Include="UserRole.cs" />
