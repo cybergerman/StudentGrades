@@ -96,20 +96,16 @@ namespace StudentGrades
                 return;
             }
 
-            for (int i = 0; i < availableGroups.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {availableGroups[i].Course.Name} (Группа #{availableGroups[i].Id})");
-                Console.WriteLine($"   Описание: {availableGroups[i].Course.Description}");
-            }
+            Group selectedGroup = MenuHelper.SelectFromList(
+                availableGroups,
+                g => $"{g.Course.Name} (Группа #{g.Id})\n    Описание: {g.Course.Description}",
+                "Выберите курс для записи");
 
-            int? choice = ConsoleInput.ReadMenuChoice(availableGroups.Count, 1, "Выберите курс для записи.");
-
-            if (choice == null || choice == 0)
+            if (selectedGroup == null)
             {
                 return;
             }
 
-            var selectedGroup = availableGroups[choice.Value - 1];
             if (_school.EnrollStudentToGroup(student, selectedGroup))
             {
                 DataStorage.Save(_school);
@@ -122,7 +118,6 @@ namespace StudentGrades
 
             Console.WriteLine("Нажмите любую клавишу для возврата...");
             Console.ReadKey();
-            return;
         }
     }
 }

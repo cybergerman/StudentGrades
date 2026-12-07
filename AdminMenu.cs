@@ -68,19 +68,15 @@ namespace StudentGrades
 
                 // Показываем список преподавателей
                 Console.WriteLine("Наши преподаватели:");
-                for (int i = 0; i < _school.Teachers.Count; i++)
-                {
-                    Console.WriteLine($"{i + 1}. {_school.Teachers[i].Name}");
-                }
-
-                int? choice = ConsoleInput.ReadMenuChoice(_school.Teachers.Count, 1, "Выберите преподавателя");
-
-                if (choice == null || choice == 0)
+                Teacher selectedTeacher = MenuHelper.SelectFromList(
+                    _school.Teachers,
+                    t => t.Name,
+                    "Выберите преподавателя");
+                if (selectedTeacher == null)
                 {
                     return;
                 }
 
-                Teacher selectedTeacher = _school.Teachers[choice.Value - 1];
                 ShowTeacherCard(selectedTeacher);
             }
         }
@@ -161,18 +157,14 @@ namespace StudentGrades
             }
 
             Console.WriteLine("\nДоступные специализации:");
-            for (int i = 0; i < available.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {available[i]}");
-            }
-
-            int? choice = ConsoleInput.ReadMenuChoice(available.Count, 1, "Выберите специализацию");
-            if (choice == null || choice == 0)
+            string spec = MenuHelper.SelectFromList(
+                available,
+                s => s,
+                "Выберите специализацию");
+            if (spec == null)
             {
                 return;
             }
-
-            string spec = available[choice.Value - 1];
             teacher.AddSpecialization(spec);
             DataStorage.Save(_school);
 
@@ -369,18 +361,10 @@ namespace StudentGrades
                 return null;
             }
 
-            Console.WriteLine("Выберите курс:");
-            for (int i = 0; i < courses.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {courses[i].Name}");
-            }
-
-            int? choice = ConsoleInput.ReadMenuChoice(courses.Count);
-            if (choice == null || choice == 0)
-            {
-                return null;
-            }
-            return courses[choice.Value - 1];
+            return MenuHelper.SelectFromList(
+                courses,
+                c => c.Name,
+                "Выберите курс");
         }
 
         /// <summary>
@@ -390,7 +374,9 @@ namespace StudentGrades
         /// <returns>Преподаватель, с необходимой специализацией для ведения курса</returns>
         private Teacher SelectTeacherForCourse(Course course)
         {
-            var availableTeachers = _school.Teachers.Where(t => t.Specializations.Contains(course.Name, StringComparer.OrdinalIgnoreCase)).ToList();
+            var availableTeachers = _school.Teachers.Where
+                (t => t.Specializations.Contains
+                (course.Name, StringComparer.OrdinalIgnoreCase)).ToList();
 
             if (availableTeachers.Count == 0)
             {
@@ -399,18 +385,10 @@ namespace StudentGrades
                 return null;
             }
 
-            Console.WriteLine("\nВыберите преподавателя:");
-            for (int i = 0; i < availableTeachers.Count; i++)
-            {
-                Console.WriteLine($"{i + 1}. {availableTeachers[i].Name}");
-            }
-
-            int? choice = ConsoleInput.ReadMenuChoice(availableTeachers.Count);
-            if (choice == null || choice == 0)
-            {
-                return null;
-            }
-            return availableTeachers[choice.Value - 1];
+            return MenuHelper.SelectFromList(
+                availableTeachers,
+                t => t.Name,
+                "Выберите преподавателя");
         }
 
         /// <summary>

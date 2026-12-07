@@ -56,25 +56,15 @@ namespace StudentGrades
             {
                 Console.Clear();
                 Console.WriteLine("---МОИ ГРУППЫ");
-                // 1. Выводим список
-                for (int i = 0; i < teacher.TaughtGroups.Count; i++)
-                {
-                    Group group = teacher.TaughtGroups[i];
-                    Console.WriteLine($"{i + 1}. {group.Course.Name} (Группа #{group.Id})");
-                }
-
-                Console.WriteLine("0. Назад");
-
-                // 2. Запрашиваем выбор
-                int? choice = ConsoleInput.ReadMenuChoice(teacher.TaughtGroups.Count);
-
-                if (choice == null || choice == 0)
+                //  Выводим список
+                Group selectedGroup = MenuHelper.SelectFromList(
+                    teacher.TaughtGroups,
+                    g => $"{g.Course.Name} (Группа #{g.Id})",
+                    "Выберите группу");
+                if (selectedGroup == null)
                 {
                     return;
                 }
-
-                // 3. Получаем группу
-                Group selectedGroup = teacher.TaughtGroups[choice.Value - 1];
 
                 ShowGroupStudents(teacher, selectedGroup);
             }
@@ -87,7 +77,7 @@ namespace StudentGrades
         /// <param name="group">Группа преподавателя</param>
         private void ShowGroupStudents(Teacher teacher, Group group)
         {
-            // 1. Проверка на пустоту
+            // Проверка на пустоту
             if (group.EnrolledStudents.Count == 0)
             {
                 Console.WriteLine("В этой группе пока нет студентов");
@@ -100,29 +90,23 @@ namespace StudentGrades
             {
                 Console.Clear();
                 Console.WriteLine($"---СТУДЕНТЫ ГРУППЫ {group.Course.Name} (Группа # {group.Id})");
-                // 2. Вывод списка оценок
-                for (int i = 0; i < group.EnrolledStudents.Count; i++)
-                {
-                    Student student = group.EnrolledStudents[i];
-                    var studentGrades = _school.GetGrades(student, group);
 
-                    // Формируем красивую строку оценок
-                    string gradesText = studentGrades.Count > 0 ? string.Join(", ", studentGrades) : "оценок нет";
-                    Console.WriteLine($"{i + 1}. {student.Name} | Оценки: {gradesText}");
-                }
-                Console.WriteLine("\n0. Назад");
-
-                // 3. Меню выбора
-                int? choice = ConsoleInput.ReadMenuChoice(group.EnrolledStudents.Count);
-                if (choice == null || choice == 0)
+                // Вывод списка оценок
+                Student selectedStudent = MenuHelper.SelectFromList(
+                    group.EnrolledStudents,
+                    s =>
                 {
-                    return;// Возврат в список групп
+                    var grades = _school.GetGrades(s, group);
+                    string gradesText = grades.Count > 0 ? string.Join(", ", grades) : "оценок нет";
+                    return $"{s.Name} | Оценки: {gradesText}";
+                }, "Выберите студента");
+
+                if (selectedStudent == null)
+                {
+                    return;
                 }
 
-                // 4. Получаем выбранного студента
-                Student selectedStudent = group.EnrolledStudents[choice.Value - 1];
-
-                //5. Выставляем оценку студенту
+                // Выставляем оценку студенту
                 GradeStudent(group, selectedStudent, teacher);
             }
         }
