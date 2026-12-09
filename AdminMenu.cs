@@ -62,7 +62,7 @@ namespace StudentGrades
                 if (_school.Teachers.Count == 0)
                 {
                     Console.WriteLine("В школе пока не зарегистрировано ни одного преподавателя...");
-                    Console.ReadKey();
+                    MenuHelper.Pause();
                     return;
                 }
 
@@ -125,7 +125,7 @@ namespace StudentGrades
             if (teacher.TaughtGroups.Count == 0)
             {
                 Console.WriteLine("Преподаватель пока не ведёт ни одной группы");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return;
             }
 
@@ -137,7 +137,7 @@ namespace StudentGrades
                     $"мест: {group.VacantPlaces}/{group.TotalPlaces})");
             }
 
-            Console.ReadKey();
+            MenuHelper.Pause();
         }
         /// <summary>
         /// Добавить специализацию преподавателю
@@ -152,7 +152,7 @@ namespace StudentGrades
             if (available.Count == 0)
             {
                 Console.WriteLine("\nУ преподавателя уже есть все специализации школы.");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return;
             }
 
@@ -169,7 +169,7 @@ namespace StudentGrades
             DataStorage.Save(_school);
 
             Console.WriteLine($"\nСпециализация '{spec}' назначена преподавателю {teacher.Name}.");
-            Console.ReadKey();
+            MenuHelper.Pause();
         }
 
         /// <summary>
@@ -226,7 +226,7 @@ namespace StudentGrades
                     {
                         Console.WriteLine($"\n Ошибка: {ex.Message}");
                     }
-                    Console.ReadKey();
+                    MenuHelper.Pause();
                 }
             }
         }
@@ -293,7 +293,6 @@ namespace StudentGrades
 
                 if (isCreated)
                 {
-                    Console.WriteLine("Новая группа успешно создана!");
                     return;
                 }
             }
@@ -342,7 +341,7 @@ namespace StudentGrades
                     {
                         Console.WriteLine($"\n Ошибка: {ex.Message}");
                     }
-                    Console.ReadKey();
+                    MenuHelper.Pause();
                 }
             }
         }
@@ -357,7 +356,7 @@ namespace StudentGrades
             if (courses.Count == 0)
             {
                 Console.WriteLine("Сначала создайте хотя бы один курс!");
-                Console.ReadKey();
+                MenuHelper.Pause("Нажмите любую клавишу для возврата");
                 return null;
             }
 
@@ -381,14 +380,11 @@ namespace StudentGrades
             if (availableTeachers.Count == 0)
             {
                 Console.WriteLine($"\nНет преподавателей со специализацией '{course.Name}'.");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return null;
             }
 
-            return MenuHelper.SelectFromList(
-                availableTeachers,
-                t => t.Name,
-                "Выберите преподавателя");
+            return MenuHelper.SelectFromList(availableTeachers, t => t.Name, "Выберите преподавателя");
         }
 
         /// <summary>
@@ -414,13 +410,13 @@ namespace StudentGrades
                     _school.CreateGroup(course, teacher, places.Value);
                     DataStorage.Save(_school);
                     Console.WriteLine($"\n Группа по курсу '{course.Name}' успешно создана!");
-                    Console.ReadKey();
+                    MenuHelper.Pause();
                     return true;
                 }
                 catch (ArgumentException ex)
                 {
                     Console.WriteLine($"\n Ошибка: {ex.Message}");
-                    Console.ReadKey();
+                    MenuHelper.Pause();
                 }
             }
         }

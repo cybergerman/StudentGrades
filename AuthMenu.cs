@@ -24,8 +24,7 @@ namespace StudentGrades
             Console.Clear();
             Console.WriteLine("---ВХОД---");
 
-            Console.WriteLine("Email: ");
-            string email = ConsoleInput.GetNonEmptyString();
+            string email = ConsoleInput.AskText("Email (0 - отмена): ");
             if (email == null)
             {
                 return null;
@@ -42,8 +41,7 @@ namespace StudentGrades
             if (user == null)
             {
                 Console.WriteLine("\nОшибка: неверный email или пароль");
-                Console.WriteLine("Нажмите любую клавишу для возврата...");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return null;
             }
 
@@ -92,15 +90,13 @@ namespace StudentGrades
                         Console.WriteLine("Обратите внимание: для получения доступа к группам обратитесь к Администратору для подтверждения ваших специализаций.");
                     }
 
-                    Console.WriteLine("Нажмите любую клавишу для возврата в меню...");
-                    Console.ReadKey();
+                    MenuHelper.Pause("Нажмите любую клавишу для возврата в меню...");
                     return;
                 }
                 catch (ArgumentException ex)
                 {
                     Console.WriteLine(ex.Message);
-                    Console.WriteLine("Нажмите любую клавишу, чтобы попробовать снова...");
-                    Console.ReadKey();
+                    MenuHelper.Pause("Нажмите любую клавишу, чтобы попробовать снова...");
                 }
             }
         }

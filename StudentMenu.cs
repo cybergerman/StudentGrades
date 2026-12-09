@@ -51,8 +51,7 @@ namespace StudentGrades
             if (student.Groups.Count == 0)
             {
                 Console.WriteLine("Вы пока не зачислены ни в одну группу.");
-                Console.WriteLine("Нажмите любую клавишу для возврата.");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return;
             }
 
@@ -70,8 +69,7 @@ namespace StudentGrades
                 Console.WriteLine($"Группа #{group.Id} | Предмет {group.Course.Name} | Оценки: {gradeText}{averageText}");
             }
 
-            Console.WriteLine("Нажмите любую клавишу для возврата");
-            Console.ReadKey();
+            MenuHelper.Pause();
         }
 
         private void EnrollToCourse(Student student)
@@ -92,7 +90,7 @@ namespace StudentGrades
             if (availableGroups.Count == 0)
             {
                 Console.WriteLine("Нет доступных курсов со свободными местами");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return;
             }
 
@@ -116,8 +114,7 @@ namespace StudentGrades
                 Console.WriteLine("Нет свободных мест");
             }
 
-            Console.WriteLine("Нажмите любую клавишу для возврата...");
-            Console.ReadKey();
+            MenuHelper.Pause();
         }
     }
 }

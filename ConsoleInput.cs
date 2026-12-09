@@ -317,15 +317,14 @@ namespace StudentGrades
 
                 if (hasError)
                 {
-                    Console.WriteLine("Нажмите любую клавишу, чтобы попробовать снова...");
-                    Console.ReadKey();
+                    MenuHelper.Pause("Нажмите любую клавишу, чтобы попробовать снова...");
                     continue;
                 }
 
                 if (selectedSpecs.Count == 0)
                 {
                     Console.WriteLine("Вы не выбрали ни одной специализации.");
-                    Console.ReadKey();
+                    MenuHelper.Pause("Нажмите любую клавишу, чтобы попробовать снова...");
                     continue;
                 }
 

@@ -30,8 +30,7 @@ namespace StudentGrades
         /// <param name="formatter">Функция превращения элемента в строку</param>
         /// <param name="prompt">Приглашение к вводу. По умолчанию: "Выберите пункт"</param>
         /// <returns>Выбранный элемент или null, если пользователь отменил выбор.</returns>
-        public static T SelectFromList<T>(IReadOnlyList<T> items,
-            Func<T, string> formatter, string prompt = "Выберите пункт") where T : class
+        public static T SelectFromList<T>(IReadOnlyList<T> items, Func<T, string> formatter, string prompt = "Выберите пункт") where T : class
         {
             if (items == null || items.Count == 0)
             {
@@ -46,6 +45,16 @@ namespace StudentGrades
                 return null;
             }
             return items[choice.Value - 1];
+        }
+
+        /// <summary>
+        /// Выводит подсказку и ждёт нажатия любой клавиши
+        /// </summary>
+        /// <param name="message"></param>
+        public static void Pause(string message = "Нажмите любую клавишу...")
+        {
+            Console.WriteLine(message);
+            Console.ReadKey();
         }
     }
 }

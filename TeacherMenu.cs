@@ -48,7 +48,7 @@ namespace StudentGrades
             {
                 Console.Clear();
                 Console.WriteLine("У вас ещё нет своих групп");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return;
             }
 
@@ -80,16 +80,16 @@ namespace StudentGrades
             // Проверка на пустоту
             if (group.EnrolledStudents.Count == 0)
             {
+                Console.Clear();
                 Console.WriteLine("В этой группе пока нет студентов");
-                Console.WriteLine("Нажмите любую клавишу для возврата...");
-                Console.ReadKey();
+                MenuHelper.Pause();
                 return;
             }
 
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine($"---СТУДЕНТЫ ГРУППЫ {group.Course.Name} (Группа # {group.Id})");
+                Console.WriteLine($"--- СТУДЕНТЫ ГРУППЫ {group.Course.Name} (Группа # {group.Id}) ---");
 
                 // Вывод списка оценок
                 Student selectedStudent = MenuHelper.SelectFromList(
@@ -137,12 +137,12 @@ namespace StudentGrades
             {
                 DataStorage.Save(_school);
                 Console.WriteLine("\n Оценка успешно выставлена");
-                Console.ReadKey();
+                MenuHelper.Pause();
             }
             else
             {
                 Console.WriteLine("\n Ошибка: не удалось выставить оценку. Оценка должна быть от 2 до 5");
-                Console.ReadKey();
+                MenuHelper.Pause();
             }
         }
     }
