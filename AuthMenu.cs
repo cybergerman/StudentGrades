@@ -22,7 +22,7 @@ namespace StudentGrades
         public User ShowLogin()
         {
             Console.Clear();
-            Console.WriteLine("---ВХОД---");
+            Console.WriteLine("--- ВХОД ---");
 
             string email = ConsoleInput.AskText("Email (0 - отмена): ");
             if (email == null)
@@ -56,7 +56,7 @@ namespace StudentGrades
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("---РЕГИСТРАЦИЯ---");
+                Console.WriteLine("--- РЕГИСТРАЦИЯ ---");
                 Console.WriteLine("Кого вы хотите зарегистрировать");
                 Console.WriteLine("1. Студента");
                 Console.WriteLine("2. Преподавателя");

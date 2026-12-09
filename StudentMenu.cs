@@ -46,7 +46,7 @@ namespace StudentGrades
         private void ShowGrades(Student student)
         {
             Console.Clear();
-            Console.WriteLine("---МОИ ОЦЕНКИ---");
+            Console.WriteLine("--- МОИ ОЦЕНКИ ---");
 
             if (student.Groups.Count == 0)
             {
@@ -75,7 +75,7 @@ namespace StudentGrades
         private void EnrollToCourse(Student student)
         {
             Console.Clear();
-            Console.WriteLine("---ДОСТУПНЫЕ КУРСЫ---");
+            Console.WriteLine("--- ДОСТУПНЫЕ КУРСЫ ---");
 
             List<Group> availableGroups = new List<Group>();
             // Посмотреть список всех групп (кроме тех, в которых студент уже учится)

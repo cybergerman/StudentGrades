@@ -55,7 +55,7 @@ namespace StudentGrades
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("---МОИ ГРУППЫ");
+                Console.WriteLine("--- МОИ ГРУППЫ ---");
                 //  Выводим список
                 Group selectedGroup = MenuHelper.SelectFromList(
                     teacher.TaughtGroups,
@@ -89,7 +89,7 @@ namespace StudentGrades
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine($"--- СТУДЕНТЫ ГРУППЫ {group.Course.Name} (Группа # {group.Id}) ---");
+                Console.WriteLine($"--- СТУДЕНТЫ ГРУППЫ {group.Course.Name} (Группа #{group.Id}) ---");
 
                 // Вывод списка оценок
                 Student selectedStudent = MenuHelper.SelectFromList(
@@ -120,7 +120,7 @@ namespace StudentGrades
         private void GradeStudent(Group group, Student student, Teacher teacher)
         {
             Console.Clear();
-            Console.WriteLine("---ВЫСТАВЛЕНИЕ ОЦЕНКИ---");
+            Console.WriteLine("--- ВЫСТАВЛЕНИЕ ОЦЕНКИ ---");
             Console.WriteLine($"Студент: {student.Name}");
             Console.WriteLine($"Предмет: {group.Course.Name} (Группа #{group.Id})");
 

@@ -57,7 +57,7 @@ namespace StudentGrades
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("---УПРАВЛЕНИЕ ПРЕПОДАВАТЕЛЯМИ---");
+                Console.WriteLine("--- УПРАВЛЕНИЕ ПРЕПОДАВАТЕЛЯМИ ---");
 
                 if (_school.Teachers.Count == 0)
                 {
@@ -90,7 +90,7 @@ namespace StudentGrades
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine($"---ПРЕПОДАВАТЕЛЬ: {teacher.Name} ---");
+                Console.WriteLine($"--- ПРЕПОДАВАТЕЛЬ: {teacher.Name} ---");
                 Console.WriteLine($"Специализации: {(teacher.Specializations.Count > 0 ? string.Join(", ", teacher.Specializations) : "нет")}");
                 Console.WriteLine($"Групп: {teacher.TaughtGroups.Count}");
                 Console.WriteLine();
