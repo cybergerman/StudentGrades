@@ -3,15 +3,26 @@ using System.Linq;
 
 namespace StudentGrades
 {
+    /// <summary>
+    /// Меню администратора
+    /// </summary>
     internal class AdminMenu
     {
         private readonly School _school;
 
+        /// <summary>
+        /// Создаёт меню администратора
+        /// </summary>
+        /// <param name="school">Школа, с которой работает администратор.</param>
         public AdminMenu(School school)
         {
             _school = school;
         }
 
+        /// <summary>
+        /// Главное меню администратора
+        /// </summary>
+        /// <param name="admin">Администратор, прошедший логин</param>
         public void Show(Admin admin)
         {
             while (true)
@@ -68,10 +79,7 @@ namespace StudentGrades
 
                 // Показываем список преподавателей
                 Console.WriteLine("Наши преподаватели:");
-                Teacher selectedTeacher = MenuHelper.SelectFromList(
-                    _school.Teachers,
-                    t => t.Name,
-                    "Выберите преподавателя");
+                Teacher selectedTeacher = MenuHelper.SelectFromList(_school.Teachers, t => t.Name, "Выберите преподавателя");
                 if (selectedTeacher == null)
                 {
                     return;
@@ -117,6 +125,10 @@ namespace StudentGrades
             }
         }
 
+        /// <summary>
+        /// Показать группы преподавателя
+        /// </summary>
+        /// <param name="teacher">Выбранный преподаватель</param>
         private void ShowTeacherGroups(Teacher teacher)
         {
             Console.Clear();
@@ -129,14 +141,7 @@ namespace StudentGrades
                 return;
             }
 
-            for (int i = 0; i < teacher.TaughtGroups.Count; i++)
-            {
-                Group group = teacher.TaughtGroups[i];
-                Console.WriteLine($"{i + 1}. " +
-                    $"{group.Course.Name} (Группа #{group.Id}, " +
-                    $"мест: {group.VacantPlaces}/{group.TotalPlaces})");
-            }
-
+            MenuHelper.PrintList(teacher.TaughtGroups, g => $"{g.Course.Name} (Группа #{g.Id}, мест: {g.VacantPlaces}/{g.TotalPlaces})");
             MenuHelper.Pause();
         }
         /// <summary>
@@ -145,9 +150,9 @@ namespace StudentGrades
         /// <param name="teacher">Выбранный преподаватель</param>
         private void AddSpecialization(Teacher teacher)
         {
-            var available = _school.Specializations.Where
-                (s => !teacher.Specializations.Contains
-                (s, StringComparer.OrdinalIgnoreCase)).ToList();
+            var available = _school.Specializations
+                .Where(s => !teacher.Specializations.Contains(s, StringComparer.OrdinalIgnoreCase))
+                .ToList();
 
             if (available.Count == 0)
             {
@@ -157,10 +162,7 @@ namespace StudentGrades
             }
 
             Console.WriteLine("\nДоступные специализации:");
-            string spec = MenuHelper.SelectFromList(
-                available,
-                s => s,
-                "Выберите специализацию");
+            string spec = MenuHelper.SelectFromList(available, s => s, "Выберите специализацию");
             if (spec == null)
             {
                 return;
@@ -244,8 +246,7 @@ namespace StudentGrades
                 Console.WriteLine("Текущие группы:");
                 foreach (var group in _school.Groups.Values)
                 {
-                    Console.WriteLine($"- #{group.Id} | {group.Course.Name} " +
-                        $"(Ведет: {group.Teacher.Name}, мест: {group.VacantPlaces}/{group.TotalPlaces})");
+                    Console.WriteLine($"- #{group.Id} | {group.Course.Name} (Ведет: {group.Teacher.Name}, мест: {group.VacantPlaces}/{group.TotalPlaces})");
                 }
                 Console.WriteLine();
 
@@ -360,10 +361,7 @@ namespace StudentGrades
                 return null;
             }
 
-            return MenuHelper.SelectFromList(
-                courses,
-                c => c.Name,
-                "Выберите курс");
+            return MenuHelper.SelectFromList(courses, c => c.Name, "Выберите курс");
         }
 
         /// <summary>
@@ -373,9 +371,9 @@ namespace StudentGrades
         /// <returns>Преподаватель, с необходимой специализацией для ведения курса</returns>
         private Teacher SelectTeacherForCourse(Course course)
         {
-            var availableTeachers = _school.Teachers.Where
-                (t => t.Specializations.Contains
-                (course.Name, StringComparer.OrdinalIgnoreCase)).ToList();
+            var availableTeachers = _school.Teachers
+                .Where(t => t.Specializations.Contains(course.Name, StringComparer.OrdinalIgnoreCase))
+                .ToList();
 
             if (availableTeachers.Count == 0)
             {

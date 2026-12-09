@@ -32,7 +32,7 @@ namespace StudentGrades
             while (true)
             {
                 Console.Clear();
-                Console.WriteLine("===ЭЛЕКТРОННЫЙ ЖУРНАЛ===");
+                Console.WriteLine("=== ЭЛЕКТРОННЫЙ ЖУРНАЛ ===");
                 Console.WriteLine("1. Войти");
                 Console.WriteLine("2. Зарегистрироваться");
                 Console.WriteLine("0. Выход");

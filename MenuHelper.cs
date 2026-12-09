@@ -9,7 +9,7 @@ namespace StudentGrades
     internal static class MenuHelper
     {
         /// <summary>
-        /// Выводим нумерованный список элементов.
+        /// Выводит нумерованный список элементов.
         /// </summary>
         /// <typeparam name="T">Тип элементов списка</typeparam>
         /// <param name="items">Элементы для вывода</param>
@@ -50,7 +50,7 @@ namespace StudentGrades
         /// <summary>
         /// Выводит подсказку и ждёт нажатия любой клавиши
         /// </summary>
-        /// <param name="message"></param>
+        /// <param name="message">Сообщение с подсказкой</param>
         public static void Pause(string message = "Нажмите любую клавишу...")
         {
             Console.WriteLine(message);

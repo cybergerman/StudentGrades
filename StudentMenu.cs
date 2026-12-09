@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace StudentGrades
@@ -11,11 +10,19 @@ namespace StudentGrades
     {
         private readonly School _school;
 
+        /// <summary>
+        /// Создает меню студента
+        /// </summary>
+        /// <param name="school">Школа, с которой работает студент</param>
         public StudentMenu(School school)
         {
             _school = school;
         }
 
+        /// <summary>
+        /// Главное меню студента
+        /// </summary>
+        /// <param name="student">Студент, прошедший логин</param>
         public void Show(Student student)
         {
             while (true)
@@ -43,6 +50,10 @@ namespace StudentGrades
             }
         }
 
+        /// <summary>
+        /// Меню просмотра оценок
+        /// </summary>
+        /// <param name="student">Студент, прошедший логин</param>
         private void ShowGrades(Student student)
         {
             Console.Clear();
@@ -72,20 +83,16 @@ namespace StudentGrades
             MenuHelper.Pause();
         }
 
+        /// <summary>
+        /// Меню записи на курс
+        /// </summary>
+        /// <param name="student">Студент, прошедший логин</param>
         private void EnrollToCourse(Student student)
         {
             Console.Clear();
             Console.WriteLine("--- ДОСТУПНЫЕ КУРСЫ ---");
 
-            List<Group> availableGroups = new List<Group>();
-            // Посмотреть список всех групп (кроме тех, в которых студент уже учится)
-            foreach (var group in _school.Groups.Values)
-            {
-                if (!student.Groups.Contains(group) && group.VacantPlaces > 0)
-                {
-                    availableGroups.Add(group);
-                }
-            }
+            var availableGroups = _school.Groups.Values.Where(g => !student.Groups.Contains(g) && g.VacantPlaces > 0).ToList();
 
             if (availableGroups.Count == 0)
             {
@@ -94,10 +101,7 @@ namespace StudentGrades
                 return;
             }
 
-            Group selectedGroup = MenuHelper.SelectFromList(
-                availableGroups,
-                g => $"{g.Course.Name} (Группа #{g.Id})\n    Описание: {g.Course.Description}",
-                "Выберите курс для записи");
+            Group selectedGroup = MenuHelper.SelectFromList(availableGroups, g => $"{g.Course.Name} (Группа #{g.Id})\n  Описание: {g.Course.Description}", "Выберите курс для записи");
 
             if (selectedGroup == null)
             {

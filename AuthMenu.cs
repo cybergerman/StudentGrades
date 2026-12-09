@@ -10,6 +10,10 @@ namespace StudentGrades
     {
         private readonly School _school;
 
+        /// <summary>
+        /// Создаёт меню авторизации
+        /// </summary>
+        /// <param name="school">Школа, с которой работает пользователь</param>
         public AuthMenu(School school)
         {
             _school = school;

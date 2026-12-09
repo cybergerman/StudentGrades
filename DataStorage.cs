@@ -157,11 +157,12 @@ namespace StudentGrades
             }
             else
             {
-               foreach(var spec in Defaults.Specializations)
+                foreach (var spec in Defaults.Specializations)
                 {
                     school.AddSpecialization(spec);
                 }
             }
+
             // Восстанавливаем курсы
             foreach (var courseDto in dto.Courses)
             {
@@ -217,7 +218,6 @@ namespace StudentGrades
                     //Нужен преподаватель группы, потому что AddGrade проверяет принадлежность преподавателя к группе
                     var teacher = group.Teacher;
 
-                    //
                     foreach (var grade in gradeDto.Grades)
                     {
                         school.AddGrade(student, group, teacher, grade);
@@ -238,7 +238,5 @@ namespace StudentGrades
             }
             return school;
         }
-
-
     }
 }

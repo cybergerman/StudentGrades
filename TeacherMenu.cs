@@ -2,10 +2,17 @@
 
 namespace StudentGrades
 {
+    /// <summary>
+    /// Меню преподавателя
+    /// </summary>
     internal class TeacherMenu
     {
         private readonly School _school;
 
+        /// <summary>
+        /// Создает меню преподавателя
+        /// </summary>
+        /// <param name="school">Школа, с которой работает преподаватель.</param>
         public TeacherMenu(School school)
         {
             _school = school;
