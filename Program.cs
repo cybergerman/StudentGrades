@@ -6,7 +6,6 @@ namespace StudentGrades
     {
         static void Main(string[] args)
         {
-
             //1. Пытаемся загрузить данные
             var school = DataStorage.Load();
 
@@ -30,8 +29,7 @@ namespace StudentGrades
             Console.WriteLine("Сохранение данных в файл");
             DataStorage.Save(school);
             Console.WriteLine("Данные успешно сохранены!");
-            Console.ReadKey();
-
+            MenuHelper.Pause();
         }
     }
 }

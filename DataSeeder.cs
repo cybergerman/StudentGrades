@@ -9,6 +9,12 @@ namespace StudentGrades
     {
         public static void Seed(School school)
         {
+            // Специализации
+            foreach (var spec in Defaults.Specializations)
+            {
+                school.AddSpecialization(spec);
+            }
+
             //Администратор
             var admin = school.RegisterAdmin("Главный админ", "admin@mail.ru", "admin123");
 
@@ -38,13 +44,11 @@ namespace StudentGrades
             var mathGroup2 = school.CreateGroup(math, annaSergeevna, 5);
             var mathGroup3 = school.CreateGroup(math, annaSergeevna, 1);
 
-
             //Зачисление студентов в группу
             school.EnrollStudentToGroup(petrov, mathGroup1);
             school.EnrollStudentToGroup(ivanov, mathGroup1);
             school.EnrollStudentToGroup(petrov, mathGroup2);
             school.EnrollStudentToGroup(ivanov, mathGroup3);
-
 
             //Добавление оценок
             school.AddGrade(ivanov, mathGroup1, annaSergeevna, 5);

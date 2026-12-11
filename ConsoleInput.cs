@@ -76,6 +76,35 @@ namespace StudentGrades
         }
 
         /// <summary>
+        /// Запрашиваем строку с возможностью отмены через 0.
+        /// </summary>
+        /// <param name="prompt">Приглашение к вводу.</param>
+        /// <returns>Введённая строка или null, если ввод отменён.</returns>
+        public static string AskText(string prompt)
+        {
+            while (true)
+            {
+                Console.WriteLine(prompt);
+                string input = Console.ReadLine();
+
+                if (input == null)
+                {
+                    return null;
+                }
+                if (input.Trim() == "0")
+                {
+                    return null;
+                }
+                if (!string.IsNullOrWhiteSpace(input))
+                {
+                    return input.Trim();
+                }
+
+                Console.WriteLine("Недопустимое значение: строка не может быть пустой.");
+            }
+        }
+
+        /// <summary>
         /// Запрос пользователя ввести email для регистрации.
         /// </summary>
         /// <returns>Email или null, если ввод прерван.</returns>
@@ -288,15 +317,14 @@ namespace StudentGrades
 
                 if (hasError)
                 {
-                    Console.WriteLine("Нажмите любую клавишу, чтобы попробовать снова...");
-                    Console.ReadKey();
+                    MenuHelper.Pause("Нажмите любую клавишу, чтобы попробовать снова...");
                     continue;
                 }
 
                 if (selectedSpecs.Count == 0)
                 {
                     Console.WriteLine("Вы не выбрали ни одной специализации.");
-                    Console.ReadKey();
+                    MenuHelper.Pause("Нажмите любую клавишу, чтобы попробовать снова...");
                     continue;
                 }
 
