@@ -333,6 +333,39 @@ namespace StudentGrades
         }
 
         /// <summary>
+        /// Вычисляет средний балл группы.
+        /// </summary>
+        /// <param name="group">Группа, для которой считается средний балл</param>
+        /// <returns>Средний балл группы(сумма/кол-во оценок); 0, если оценок нет.</returns>
+        public double GetGroupAverage(Group group)
+        {
+            if (group == null)
+            {
+                return 0;
+            }
+
+            int totalSum = 0;
+            int totalCount = 0;
+
+            foreach (Student student in group.EnrolledStudents)
+            {
+                var grades = GetGrades(student, group);
+
+                foreach (var grade in grades)
+                {
+                    totalSum += grade;
+                    totalCount++;
+                }
+            }
+
+            if (totalCount == 0)
+            {
+                return 0;
+            }
+            return (double)totalSum / totalCount;
+        }
+
+        /// <summary>
         /// Загрузка зарегистрированного администратора
         /// </summary>
         /// <param name="name">Имя зарегистрированного администратора</param>

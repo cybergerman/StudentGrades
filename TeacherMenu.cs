@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace StudentGrades
 {
@@ -64,10 +65,7 @@ namespace StudentGrades
                 Console.Clear();
                 Console.WriteLine("--- МОИ ГРУППЫ ---");
                 //  Выводим список
-                Group selectedGroup = MenuHelper.SelectFromList(
-                    teacher.TaughtGroups,
-                    g => $"{g.Course.Name} (Группа #{g.Id})",
-                    "Выберите группу");
+                Group selectedGroup = MenuHelper.SelectFromList(teacher.TaughtGroups, g => $"{g.Course.Name} (Группа #{g.Id})", "Выберите группу");
                 if (selectedGroup == null)
                 {
                     return;
@@ -97,7 +95,11 @@ namespace StudentGrades
             {
                 Console.Clear();
                 Console.WriteLine($"--- СТУДЕНТЫ ГРУППЫ {group.Course.Name} (Группа #{group.Id}) ---");
-
+                double avgGroupGrade = _school.GetGroupAverage(group);
+                if (avgGroupGrade > 0)
+                {
+                    Console.WriteLine($"Средний балл группы: {avgGroupGrade:F2}");
+                }
                 // Вывод списка оценок
                 Student selectedStudent = MenuHelper.SelectFromList(
                     group.EnrolledStudents,
@@ -105,7 +107,16 @@ namespace StudentGrades
                 {
                     var grades = _school.GetGrades(s, group);
                     string gradesText = grades.Count > 0 ? string.Join(", ", grades) : "оценок нет";
-                    return $"{s.Name} | Оценки: {gradesText}";
+
+                    if (grades.Count > 0)
+                    {
+                        string averageText = $" | Средний балл: {grades.Average():F1}";
+                        return $"{s.Name} | Оценки: {gradesText}{averageText}";
+                    }
+                    else
+                    {
+                        return $"{s.Name} | Оценки: {gradesText}";
+                    }
                 }, "Выберите студента");
 
                 if (selectedStudent == null)
